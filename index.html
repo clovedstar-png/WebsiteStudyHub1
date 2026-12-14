@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final/Form · Finals Study</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2034%2034%27%3E%3Cpath%20d=%27M10%202h23l-8%2030H2z%27%20fill=%27%23a3e635%27/%3E%3Cpath%20d=%27M14.6%208.5h11.2l-1.1%204.1h-6.7l-.9%203.4h5.7l-1.1%204.1h-5.7L14.3%2026H9.7z%27%20fill=%27%230b0e06%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="A personal finals study hub with a matte dark-gray, Apple-style dock of squircle app icons. Study notes, interactive graphers and self-quizzes for Integrated Math 1 (inequalities, systems, exponentials, statistics) and 9th grade honors biology, plus a builder for adding Spanish vocab and quiz questions. Works like a flashcard and quiz app with score tracking, retry-missed, and JSON backup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0c0d10;--card:#101216;--card2:#171a1f;--cta:#1b1f25;--well:rgba(255,255,255,.03);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);--ink:#f3f5ef;--body:#c8cbc4;--mute:#8d918a;--dim:#5c605a;--lime:#a3e635;--lime2:#c4f06a;--limeD:#5f8f12;--math:#a3e635;--sci:#2dd4bf;--spa:#fbbf24;--ov:#a3e635;--ok:#86efac;--no:#f87171;--ac:var(--lime);--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1);--r:12px;--sh:0 10px 30px rgba(0,0,0,.45);--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+html,body{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-padding-bottom:150px}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:clip;padding-bottom:calc(160px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#0b0d07}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+h1,h2,h3,h4{margin:0;line-height:1.05}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(40px,6vw,72px);line-height:.92}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h3{font-size:23px;font-weight:700;letter-spacing:.02em}
+h4{font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+p{margin:.4em 0}
+sub,sup{line-height:0}
+.mute{color:var(--mute)} .small{font-size:14px} .tiny{font-size:13px;color:var(--mute)}
+main{max-width:1180px;margin:0 auto;padding:28px 18px 0}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px;transition:transform .45s var(--spring),box-shadow .45s var(--ease),border-color .3s,background .3s}
+.lift:hover{transform:translateY(-3px);background:#14171c;border-color:color-mix(in srgb,var(--ac) 35%,transparent);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:16px}
+/* buttons: skewed plate behind straight text, clean 1px rim, offset ghost rim on hover */
+.btn{position:relative;isolation:isolate;min-height:44px;padding:0 20px;border:0;border-radius:0;background:none;font:700 15px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);transition:transform .3s var(--spring),color .2s}
+.btn::before,.btn::after{content:"";position:absolute;inset:0 5px;z-index:-1;transform:skewX(-12deg);border-radius:3px;transition:background .2s,border-color .2s,box-shadow .3s,inset .3s var(--ease),opacity .3s}
+.btn::before{background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.btn::after{border:1px solid transparent;opacity:0}
+.btn:hover::before{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.34)}
+.btn:hover::after{inset:-4px 0;border-color:rgba(255,255,255,.14);opacity:1}
+.btn:active{transform:scale(.95)}
+.btn:active::before{background:rgba(163,230,53,.18);border-color:var(--lime)}
+.btn.pri{color:#0b0e06}
+.btn.pri::before{background:var(--lime);border-color:var(--lime2);box-shadow:0 6px 22px rgba(163,230,53,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.pri:hover::before{background:var(--lime2);box-shadow:0 8px 30px rgba(163,230,53,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.pri:hover::after{border-color:rgba(163,230,53,.55)}
+.btn.pri:active::before{background:#8fd11f}
+.btn.sm{min-height:36px;padding:0 15px;font-size:13.5px;letter-spacing:.1em}
+.btn.ghost::before{background:transparent;border-color:transparent}
+.btn.ghost:hover::before{background:rgba(255,255,255,.05);border-color:var(--line2)}
+.btn.danger{color:#fca5a5}.btn.danger::before{border-color:rgba(248,113,113,.4)}.btn.danger:hover::before{background:rgba(248,113,113,.1);border-color:#f87171}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--ac) 13%,transparent);color:color-mix(in srgb,var(--ac) 85%,white);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
+.pill.gray{background:rgba(255,255,255,.05);color:var(--mute);border-color:var(--line)}
+input[type=text],input[type=number],input[type=search],select,textarea{background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,230,53,.14);outline:none}
+textarea{min-height:96px;resize:vertical;line-height:1.45}
+label.f{display:block;font-size:14px;color:var(--mute);font-weight:600}
+label.f>input,label.f>select,label.f>textarea{margin-top:6px;color:var(--ink);font-weight:400}
+input[type=range]{width:100%;accent-color:var(--lime);height:28px}
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.subhead{display:flex;gap:16px;align-items:center}
+/* tabs: underline style, lime bar marks the selected one */
+.seg{display:inline-flex;border-bottom:1px solid var(--line2);gap:0;flex-wrap:wrap}
+.seg button{position:relative;border:0;background:transparent;color:var(--mute);min-height:44px;padding:0 18px;font:700 15px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;transition:color .2s,background .25s}
+.seg button::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:scaleX(0);transition:transform .45s var(--ease)}
+.seg button:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.seg button.on{color:var(--lime)}
+.seg button.on::after{transform:none}
+.seg button:active{background:rgba(163,230,53,.08)}
+.seg small{font:500 10px var(--mono);color:var(--dim);margin-right:6px;vertical-align:super;letter-spacing:0}
+.seg button.on small{color:var(--limeD)}
+/* icon tiles */
+.sq{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#1b1e24,#111317);border:1px solid var(--line2);box-shadow:0 6px 16px rgba(0,0,0,.4);flex:none;color:var(--ac)}
+.sq svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sq.lg{width:68px;height:68px}
+.sq.math{color:var(--math)} .sq.science{color:var(--sci)} .sq.spanish{color:var(--spa)} .sq.overview{color:var(--ov)}
+/* dock */
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;gap:12px;padding:10px 14px 12px;border-radius:20px;background:rgba(12,13,16,.94);border:1px solid var(--line2);box-shadow:0 18px 48px rgba(0,0,0,.65);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.app{position:relative;border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px}
+.app .sq{transition:transform .5s var(--spring),box-shadow .3s,border-color .3s}
+.app:hover .sq{transform:translateY(-9px) scale(1.12)}
+.app:active .sq{transform:scale(.9)}
+.app.on .sq{border-color:currentColor;box-shadow:0 0 0 1px currentColor,0 8px 26px color-mix(in srgb,currentColor 30%,transparent)}
+.app .tip{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(6px);background:#15171b;border:1px solid var(--line2);padding:5px 10px;border-radius:6px;font:700 13px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s var(--ease)}
+.app:hover .tip{opacity:1;transform:translateX(-50%)}
+.app .dot{width:18px;height:3px;border-radius:2px;background:transparent;transition:background .3s}
+.app.on .dot{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+@media(max-width:420px){.dock{gap:8px;padding:8px 10px 10px}.dock .sq{width:50px;height:50px}}
+/* animation */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes panel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+main.anim{animation:panel .55s var(--ease)}
+main.anim .rise{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+.fade{animation:fadeUp .45s var(--ease) both}
+/* accordion (study guide cards) */
+.acc{padding:0;overflow:hidden}
+.acc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--ac);opacity:.35;transition:opacity .3s}
+.acc.open::before,.acc:hover::before{opacity:1}
+.acc-h{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.acc-t{flex:1;text-align:left;background:none;border:0;padding:0;display:flex;align-items:center;gap:12px;min-height:44px}
+.acc-t b{font:italic 800 21px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.acc-t .chev{width:22px;height:22px;flex:none;stroke:var(--ac);fill:none;stroke-width:2.4;transition:transform .45s var(--spring)}
+.acc.open .chev{transform:rotate(90deg)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-in{overflow:hidden}
+.acc-in>div{padding:0 22px 22px}
+.chk{width:auto;border-radius:6px;min-height:36px;padding:0 12px;font:700 12.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--line2);color:var(--mute);display:inline-flex;gap:6px;align-items:center;transition:.3s var(--spring)}
+.chk:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chk:active{transform:scale(.94)}
+.chk.on{color:var(--lime);border-color:rgba(163,230,53,.5);background:rgba(163,230,53,.1)}
+.chk svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.6}
+.notes ul{margin:.3em 0 .8em;padding-left:1.25em}.notes li{margin:.28em 0}
+.notes h4{margin-top:14px;color:var(--ink)}
+.k{background:rgba(0,0,0,.25);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:8px;padding:10px 14px;margin:10px 0;font-weight:500}
+.ex{background:color-mix(in srgb,var(--ac) 6%,transparent);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent);border-radius:10px;padding:12px 16px;margin:12px 0}
+.ex b.lab{display:block;color:color-mix(in srgb,var(--ac) 80%,white);font-size:14px;margin-bottom:4px}
+.warn{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);border-radius:10px;padding:10px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+/* visual note blocks */
+.nt{display:grid;gap:18px}
+.nt .lbl{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.idea{margin:0;padding:16px 18px;border-radius:10px;background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%);border:1px solid color-mix(in srgb,var(--ac) 25%,transparent);font-size:clamp(17px,2vw,20px);font-weight:600;line-height:1.4;color:var(--ink)}
+.idea .lbl{display:block;margin-bottom:8px}
+.idea b{color:color-mix(in srgb,var(--ac) 75%,white)}
+.nh{margin:0 0 -6px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.tile{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--well);border:1px solid var(--line);transition:border-color .25s,transform .35s var(--spring)}
+.tile:hover{border-color:color-mix(in srgb,var(--ac) 40%,transparent);transform:translateY(-2px)}
+.tile .gl{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 12%,#0b0c0e);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);color:var(--ac);font:italic 800 20px/1 var(--disp);white-space:nowrap}
+.tile b{display:block;font-size:15px;line-height:1.3}
+.tile span:not(.gl){display:block;color:var(--body);font-size:14px;line-height:1.45;margin-top:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding:38px 14px 14px;border-radius:10px;background:var(--well);border:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--body)}
+.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:14px;top:10px;font:italic 800 22px/1 var(--disp);color:var(--ac)}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-7px;top:18px;width:12px;height:12px;border-top:2px solid var(--dim);border-right:2px solid var(--dim);transform:rotate(45deg);background:var(--card);z-index:1}
+.fx{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.fm{padding:14px 16px;border-radius:10px;background:#0b0c0f;border:1px dashed color-mix(in srgb,var(--ac) 45%,transparent)}
+.fm small{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.fm div{font:600 clamp(17px,2vw,21px)/1.35 var(--mono);color:var(--ink)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.vc{padding:14px 16px;border-radius:10px;background:var(--well);border:1px solid var(--line);border-top:3px solid var(--ac)}
+.vc.vc1{border-top-color:#2dd4bf}
+.vc b{display:block;font:italic 800 19px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.vc span{color:var(--body);font-size:14.5px;line-height:1.45}
+.vsx{align-self:center;font:italic 800 16px var(--disp);color:var(--dim)}
+@media(max-width:600px){.vs{grid-template-columns:minmax(0,1fr)}.vsx{justify-self:center}}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{padding:8px 14px;border-radius:6px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);font-weight:600;font-size:14.5px}
+.flow i{font-style:normal;color:var(--ac);font-weight:700}
+.cases{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.case{display:grid;gap:4px;padding:14px;border-radius:10px;background:var(--well);border:1px solid var(--line)}
+.case svg{width:100%;height:64px;margin-bottom:6px;background:#0b0c0f;border-radius:6px}
+.case b{font:italic 800 20px/1 var(--disp);text-transform:uppercase}
+.case .n{color:var(--ac);font-weight:700}
+.case span{font-size:14px;color:var(--body)}
+.case small{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.callout{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:10px}
+.callout p{margin:0;font-size:15px;line-height:1.5}
+.callout .lbl{flex:none;padding:5px 8px;border-radius:4px;margin-top:1px}
+.trapc{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.3)}
+.trapc .lbl{color:#0d0606;background:#f87171}
+.memc{background:rgba(255,255,255,.03);border:1px solid var(--line2)}
+.memc .lbl{color:#0b0e06;background:var(--ac)}
+.exc{padding:16px;border-radius:10px;background:#0c0d10;border:1px solid var(--line2)}
+.exh{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.exh .tag{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--line2);border-radius:4px;color:var(--body)}
+.exq{margin:0 0 12px;font-size:16px;font-weight:600;line-height:1.45}
+.exs{margin:0 0 4px;padding:0;list-style:none;counter-reset:ex;display:grid;gap:6px}
+.exs li{display:none;counter-increment:ex;padding:8px 12px 8px 40px;position:relative;border-radius:8px;background:var(--well);font-size:15px;color:var(--body);animation:fadeUp .4s var(--ease)}
+.exs li::before{content:counter(ex);position:absolute;left:10px;top:8px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac);font:700 12px/1 var(--mono)}
+.exs li.on{display:block}
+.exa{display:none;margin-top:8px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);animation:pop .45s var(--spring)}
+.exc.done .exa{display:block}
+.exc.done .exb{display:none}
+.exb{margin-top:10px}
+.boxv svg{width:100%;display:block;max-width:560px}
+.ph .phbar{height:18px;border-radius:4px;background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#a3e635 50%,#2dd4bf,#3b82f6,#7c3aed)}
+.ph .phl{display:flex;justify-content:space-between;margin-top:6px;font:600 12px var(--mono);color:var(--mute)}
+/* progress */
+.bar{height:6px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--ac);width:0;transition:width 1s var(--ease);box-shadow:0 0 10px color-mix(in srgb,var(--ac) 60%,transparent)}
+.stat{font:italic 800 38px/1 var(--disp)}
+/* quiz */
+.qtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qprompt{font-size:clamp(19px,2.4vw,23px);font-weight:600;line-height:1.35;margin:10px 0 18px}
+.chs{display:grid;gap:10px}
+.ch{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;min-height:54px;border-radius:10px;border:1px solid var(--line2);background:var(--well);font-size:16px;transition:transform .35s var(--spring),background .25s,border-color .25s}
+.ch:hover:not([disabled]){transform:translateX(4px);background:rgba(163,230,53,.06);border-color:rgba(163,230,53,.5)}
+.ch:active:not([disabled]){transform:scale(.98)}
+.ch .lt{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line2);font:700 13px var(--mono);color:var(--mute);flex:none;transition:.25s}
+.ch:hover:not([disabled]) .lt{background:var(--lime);color:#0b0e06;border-color:var(--lime)}
+.ch[disabled]{cursor:default}
+.ch.right{background:rgba(134,239,172,.1);border-color:rgba(134,239,172,.6);animation:pop .45s var(--spring)}
+.ch.right .lt{background:#86efac;color:#06210f;border-color:#86efac}
+.ch.wrong{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.55);animation:shake .45s}
+.ch.wrong .lt{background:#f87171;color:#200606;border-color:#f87171}
+.ch.dim{opacity:.5}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;animation:pop .5s var(--spring)}
+.fb.ok{background:rgba(134,239,172,.08);border:1px solid rgba(134,239,172,.35)}
+.fb.no{background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.32)}
+.fb .v{font:italic 800 22px/1 var(--disp);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.fb.ok .v{color:var(--ok)} .fb.no .v{color:#fca5a5}
+.fb ol{margin:8px 0 0;padding-left:1.3em}.fb li{margin:.3em 0}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}.inrow input{flex:1 1 220px}
+.inrow input.ok{border-color:rgba(134,239,172,.6);background:rgba(134,239,172,.08)}
+.inrow input.no{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.07);animation:shake .45s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{min-height:38px;padding:0 15px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-weight:600;font-size:14px;transition:.3s var(--spring)}
+.chipb:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.chipb.on{color:var(--lime);background:rgba(163,230,53,.12);border-color:rgba(163,230,53,.5)}
+.chipb:active{transform:scale(.94)}
+/* flip */
+.flip{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;width:100%;text-align:left;display:block}
+.flip-in{display:grid;transition:transform .8s var(--spring);transform-style:preserve-3d;min-height:250px}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:26px;border:1px solid var(--line2);background:#14161a;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.face.back{transform:rotateY(180deg);background:#121510;border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.face .big{font-size:clamp(20px,2.6vw,26px);font-weight:650;line-height:1.3}
+.face .hint{font:600 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.face ol{margin:4px 0 0;padding-left:1.2em;color:var(--mute)}
+/* ring */
+.ring{width:132px;height:132px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(255,255,255,.07)}
+.ring .fg{stroke:var(--ac);stroke-linecap:butt;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s var(--ease);filter:drop-shadow(0 0 6px rgba(163,230,53,.5))}
+/* explorers */
+canvas{width:100%;display:block;border-radius:10px;background:#0d0e11;border:1px solid var(--line);touch-action:manipulation}
+#sysCv{aspect-ratio:1;cursor:crosshair}
+#expCv{aspect-ratio:16/11}
+.ib{border-radius:10px;padding:12px 14px;background:var(--well);border:1px solid var(--line)}
+.ib.c1{border-left:3px solid #60a5fa}.ib.c2{border-left:3px solid #fbbf24}
+.sl{display:grid;grid-template-columns:28px minmax(0,1fr) 54px;gap:10px;align-items:center}
+.sl b{font-weight:600;color:var(--mute)}
+.sl output{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;font-family:var(--mono)}
+.eq{font:600 17px var(--mono)}
+.res{display:grid;gap:6px}
+.okc{color:var(--ok)} .noc{color:#fca5a5}
+.datachips{display:flex;flex-wrap:wrap;gap:6px}
+.dchip{min-height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--well);font:600 14px var(--mono);transition:.3s var(--spring)}
+.dchip.out{border-color:rgba(248,113,113,.5);color:#fca5a5}
+.dchip:hover{border-color:rgba(248,113,113,.6);text-decoration:line-through}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:8px}
+.sgrid div{background:var(--well);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.sgrid small{display:block;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sgrid b{font:italic 800 24px/1.1 var(--disp)}
+#boxSvg svg{display:block;width:100%}
+/* empty + modal + toast */
+.empty{text-align:center;padding:48px 22px}
+.empty .sq{margin:0 auto 18px}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,5,6,.78);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.modal.on{opacity:1;pointer-events:auto}
+.sheet{width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#111317;border:1px solid var(--line2);border-top:2px solid var(--lime);border-radius:12px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(20px) scale(.97);transition:transform .5s var(--spring)}
+.modal.on .sheet{transform:none}
+.form{display:grid;gap:14px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.toast{position:fixed;left:50%;bottom:116px;transform:translateX(-50%) translateY(20px);background:#15181c;border:1px solid var(--line2);border-left:3px solid var(--lime);padding:10px 18px;border-radius:6px;z-index:60;opacity:0;pointer-events:none;transition:.45s var(--spring);font-weight:600;font-size:15px;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.list{display:grid;gap:8px}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;background:var(--well);border:1px solid var(--line)}
+.li>div{flex:1}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.hist .bar{height:5px}
+details summary{cursor:pointer;color:var(--mute);font-weight:600;min-height:36px;display:flex;align-items:center}
+.vt td:last-child{width:44px}
+/* backdrop: grain + faint grid + one lime glow */
+.bgart{position:fixed;inset:0;z-index:-2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/64px 64px,radial-gradient(900px 500px at 8% -10%,rgba(163,230,53,.07),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(45,212,191,.04),transparent 60%),var(--bg)}
+#motes{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;width:100%;height:100%;background:none;border:0;border-radius:0}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(7,8,10,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tb{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;min-height:44px;color:var(--ink)}
+.brand .logo{width:34px;height:34px;display:grid;place-items:center;flex:none}
+.brand .logo svg{width:34px;height:34px}
+.wm{font:italic 800 25px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.wm i{color:var(--lime);font-style:inherit;margin:0 1px}
+.search{flex:1 1 140px;position:relative;display:block}
+.tb>.row{flex-wrap:nowrap}
+@media(min-width:1100px){.tb{flex-wrap:nowrap;max-width:1340px}}
+@media(max-width:1250px){.xpchip .tiny{display:none}}
+.search svg{position:absolute;left:12px;top:50%;width:17px;height:17px;transform:translateY(-50%);stroke:var(--dim);fill:none;stroke-width:2}
+.search input{padding-left:36px;min-height:40px;font-size:15px;border-radius:6px}
+.topbar .seg{border-bottom:0}
+.seg.sm button{min-height:40px;padding:0 11px;font-size:14px}
+.xpchip{display:flex;align-items:center;gap:8px;padding:6px 11px;border-radius:6px;background:var(--well);border:1px solid var(--line2);font:600 12px var(--mono);white-space:nowrap}
+.xpchip .fl{color:#fb923c;display:inline-flex;gap:4px;align-items:center}.xpchip .fl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.xpbar{width:64px;height:5px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.xpbar i{display:block;height:100%;background:var(--lime);border-radius:2px;transition:width .8s var(--spring)}
+.bump{animation:pop .6s var(--spring)}
+@media(max-width:820px){.topbar .seg{display:none}}
+@media(max-width:640px){.topbar{position:static}}
+/* hero: HUD frame, giant condensed headline */
+.hero{position:relative;display:grid;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(700px 360px at 85% 30%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 70%),#0d0f12;margin-bottom:16px;box-shadow:var(--sh)}
+.hero::before,.hero::after{content:"";position:absolute;width:22px;height:22px;z-index:2;pointer-events:none}
+.hero::before{left:12px;top:12px;border-left:2px solid var(--lime);border-top:2px solid var(--lime)}
+.hero::after{right:12px;bottom:12px;border-right:2px solid var(--lime);border-bottom:2px solid var(--lime)}
+.hslide{grid-area:1/1;position:relative;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s}
+.hslide.on{opacity:1;visibility:visible}
+.hart{position:absolute;inset:0 0 0 40%;opacity:.6;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.hart svg{width:100%;height:100%;display:block}
+.hc{position:relative;padding:38px 36px 40px;max-width:700px}
+.hc h1{font-size:clamp(38px,5.4vw,66px);margin:6px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hslide.on .hc>*{animation:fadeUp .7s var(--ease) both}.hslide.on .hc>*:nth-child(2){animation-delay:.06s}.hslide.on .hc>*:nth-child(3){animation-delay:.12s}.hslide.on .hc>*:nth-child(4){animation-delay:.18s}.hslide.on .hc>*:nth-child(5){animation-delay:.24s}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.bdg{font:600 12px/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:4px;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--body)}
+.bdg.star{color:#0b0e06;background:var(--lime);border-color:var(--lime)}
+.syn{color:var(--body);font-size:16.5px;margin:14px 0 24px;max-width:560px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hdots{position:absolute;right:44px;bottom:16px;display:flex;gap:2px;z-index:3}
+.hdots button{width:30px;height:26px;border:0;background:none;padding:0;display:grid;place-items:center}
+.hdots span{width:14px;height:3px;border-radius:1px;background:rgba(255,255,255,.22);transition:width .5s var(--spring),background .3s}
+.hdots .on span{width:28px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+/* alert strip */
+.strip{display:flex;gap:12px;align-items:center;padding:11px 16px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin-bottom:22px;font-size:14.5px;color:var(--body)}
+.strip .tag{flex:none;font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#0b0e06;background:var(--lime);padding:6px 8px;border-radius:3px;white-space:nowrap}
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.qgrid,.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.ggrid{align-items:start}
+.qgrid>.card,.bento>.stack>.card{overflow:hidden}
+.qgrid>.card::before,.bento>.stack>.card::before{content:"";position:absolute;left:0;top:0;width:44px;height:2px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.qgrid>.card{display:flex;flex-direction:column}.qgrid>.card>.push{margin-top:auto}
+.desc{color:var(--body);font-size:14.5px;line-height:1.5;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ggrid .acc.open,.ggrid .feat{grid-column:1/-1}
+@media(max-width:900px){.bento{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.qgrid,.ggrid{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)!important}.feat .fart{display:none}.hart{inset:0;opacity:.18}.hc{padding:30px 22px 34px}}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pillb{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--mute);font-weight:600;font-size:13.5px;transition:transform .35s var(--spring),background .25s,color .2s,border-color .2s}
+.pillb:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}.pillb:active{transform:scale(.94)}
+.pillb.on{background:rgba(163,230,53,.13);color:var(--lime);border-color:rgba(163,230,53,.5)}
+.pillb .cnt{color:var(--dim);font:500 11px var(--mono);margin-left:3px}
+.pillb.on .cnt{color:var(--limeD)}
+.pq{display:grid;gap:4px;margin-top:12px}
+.pq-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 8px 8px 0;border-radius:8px;transition:background .2s}
+.pq-row:hover{background:var(--well)}
+.rank{font:italic 800 36px/1 var(--disp);color:transparent;-webkit-text-stroke:1.3px var(--dim);text-align:center}
+.pq-row:nth-child(-n+3) .rank{-webkit-text-stroke:1.3px var(--lime);text-shadow:0 0 14px rgba(163,230,53,.25)}
+.pq-row:first-child .rank{color:var(--lime);-webkit-text-stroke:0}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:center;border-color:rgba(163,230,53,.35);background:linear-gradient(100deg,rgba(163,230,53,.06),transparent 60%),var(--card)}
+.fart svg{width:100%;display:block;border-radius:8px;border:1px solid var(--line)}
+.prev{color:var(--body);font-size:14.5px;line-height:1.5;padding:0 18px 16px 52px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acc.open .prev{display:none}
+.sres{display:grid;gap:6px;text-align:left;justify-items:start;width:100%}
+.timer{font:italic 800 30px/1 var(--disp);min-width:52px;text-align:right}
+.timer.low{color:var(--no)}
+.bar.t i{transition:width .2s linear}
+@media(max-width:600px){.acc-h{flex-wrap:wrap;row-gap:6px}.acc-t{flex:1 1 100%}.acc-h .chk{margin-left:34px}.prev{padding-left:18px}}
+@media(max-width:600px){main{padding-top:18px}.card{padding:16px}.acc-h{padding:12px 14px}.acc-in>div{padding:0 16px 16px}table{font-size:13px}.hist{grid-template-columns:minmax(0,1fr) 70px 40px}.steps li:not(:last-child)::after{display:none}}
+@media(max-width:600px){.seg button{padding:0 11px;font-size:14px;letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bgart" aria-hidden="true"></div><canvas id="motes" aria-hidden="true"></canvas>
+<header class="topbar" id="topbar"></header>
+<main id="main"><p class="mute">Loading Final/Form…</p></main>
+<nav class="dock" id="dock" aria-label="Sections"></nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const minus=n=>String(n).replace('-','−');
+const r2=n=>Math.round(n*100)/100;
+const ICON={
+ overview:'<svg viewBox="0 0 24 24"><path d="M3.5 8V3.5H8M16 3.5h4.5V8M20.5 16v4.5H16M8 20.5H3.5V16"/><path d="M13.2 6.5L9 13h3.6l-1.4 4.5 4.6-6.6h-3.6z"/></svg>',
+ math:'<svg viewBox="0 0 24 24"><path d="M17.5 5H6.5l6 7-6 7h11"/><path d="M17.5 5v2.2M17.5 19v-2.2"/></svg>',
+ science:'<svg viewBox="0 0 24 24"><path d="M7 3c0 5 10 6.5 10 11.5 0 2.6-1 4.6-2 6.5"/><path d="M17 3c0 5-10 6.5-10 11.5 0 2.6 1 4.6 2 6.5"/><path d="M8.6 7h6.8M8.4 17.5h7.2M10.2 12.2h3.6"/></svg>',
+ spanish:'<svg viewBox="0 0 24 24"><path d="M3.5 4.5h17v12h-8l-5 4v-4h-4z"/><path d="M9 14v-4.6l6 4.6V9.4"/><path d="M9 7.2c1-.9 2-.9 3 0s2 .9 3 0"/></svg>'
+};
+const LOGO='<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M10 2h23l-8 30H2z" fill="#a3e635"/><path d="M14.6 8.5h11.2l-1.1 4.1h-6.7l-.9 3.4h5.7l-1.1 4.1h-5.7L14.3 26H9.7z" fill="#0b0e06"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const XS='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const CK='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- curriculum: MATH ---------- */
+const MATH_TOPICS={'6.1':'6-1 to 6-3 · Linear & compound inequalities','6.4':'6-4 · Absolute value inequalities','6.5':'6-5 · Two-variable inequalities','7.1':'7-1 · Classifying systems','7.2':'7-2 to 7-4 · Substitution & elimination','7.5':'7-5 · Systems of inequalities','8.1':'8-1 & 8-2 · Exponential functions','8.3':'8-3 & 8-4 · Growth, decay & interest','8.5':'8-5 & 8-6 · Geometric sequences','9.1':'9-1 to 9-3 · Center, spread & percentiles','9.4':'9-4 to 9-6 · Shape, five-number summary & box plots','9.7':'9-7 · Two-way frequency tables'};
+const MODS={6:'Module 6 · Linear & Absolute Value Inequalities',7:'Module 7 · Systems of Equations & Inequalities',8:'Module 8 · Exponential Functions & Geometric Sequences',9:'Module 9 · Statistics & Data Analysis'};
+const mc=(id,topic,d,q,c,a,s)=>({id,topic,d,t:'mc',q,c,a,s});
+const fi=(id,topic,d,q,a,show,s,tol)=>({id,topic,d,t:'in',q,a,show,s,tol});
+const fc=(id,topic,q,show,s)=>({id,topic,d:1,t:'flip',q,show,s:s||[]});
+const MATH_QS=[
+mc('m1','6.1',1,`Solve −3x + 5 &gt; 17.`,[`x &gt; −4`,`x &lt; −4`,`x &lt; 4`,`x &gt; 4`],1,[`Subtract 5: −3x &gt; 12.`,`Divide by −3 — dividing by a negative <b>flips</b> the sign: x &lt; −4.`,`Graph: open circle at −4, shade left.`]),
+mc('m2','6.1',1,`Which inequality is graphed with a <b>closed</b> circle at 2 and shading to the right?`,[`x &gt; 2`,`x ≥ 2`,`x &lt; 2`,`x ≤ 2`],1,[`Closed circle → endpoint included → ≤ or ≥.`,`Shading right → greater than → x ≥ 2.`]),
+mc('m3','6.1',1,`Solve 2 &lt; x + 3 ≤ 7.`,[`−1 &lt; x ≤ 4`,`5 &lt; x ≤ 10`,`x &lt; −1 or x ≥ 4`,`−1 ≤ x &lt; 4`],0,[`Subtract 3 from all three parts: 2 − 3 &lt; x ≤ 7 − 3.`,`−1 &lt; x ≤ 4 — an AND (intersection): one segment.`,`Open circle at −1, closed circle at 4.`]),
+mc('m4','6.1',2,`What is the solution of x &gt; 3 OR x &lt; 5?`,[`3 &lt; x &lt; 5`,`No solution (∅)`,`All real numbers (ℝ)`,`x &gt; 5`],2,[`OR = union: a number works if it satisfies <i>either</i> part.`,`Every number is greater than 3 or less than 5 (most are both).`,`The union covers the whole number line → ℝ.`]),
+mc('m5','6.1',2,`FPS model: F = 150 − 15q (q = quality preset). For which q is F ≥ 60?`,[`q ≥ 6`,`q ≤ 6`,`q ≤ −6`,`q ≥ 14`],1,[`150 − 15q ≥ 60`,`Subtract 150: −15q ≥ −90.`,`Divide by −15 and flip: q ≤ 6.`]),
+mc('m6','6.4',1,`Solve |x − 2| &lt; 5.`,[`−3 &lt; x &lt; 7`,`x &lt; −3 or x &gt; 7`,`−7 &lt; x &lt; 3`,`x &lt; 7`],0,[`"Less ThAND": |u| &lt; a → −a &lt; u &lt; a.`,`−5 &lt; x − 2 &lt; 5.`,`Add 2 to every part: −3 &lt; x &lt; 7.`]),
+mc('m7','6.4',1,`What is the solution of |x| &lt; −4?`,[`−4 &lt; x &lt; 4`,`All real numbers`,`No solution (∅)`,`x &lt; −4`],2,[`Absolute value is a distance, so it is never negative.`,`No distance is less than −4 → no solution.`,`Compare: |x| &gt; −4 is true for every x → ℝ.`]),
+fi('m8','6.4',2,`Solve 3|x + 1| − 2 &gt; 10. The solution is x &lt; −5 or x &gt; ___. Enter the missing boundary.`,3,`x &lt; −5 or x &gt; 3`,[`Isolate first: 3|x + 1| &gt; 12 → |x + 1| &gt; 4.`,`"GreatOR": x + 1 &lt; −4 OR x + 1 &gt; 4.`,`x &lt; −5 OR x &gt; 3.`]),
+mc('m9','6.4',1,`GPU temperature must stay within 8 °C of 70 °C: |T − 70| ≤ 8. Solution?`,[`62 ≤ T ≤ 78`,`T ≤ 62 or T ≥ 78`,`−78 ≤ T ≤ −62`,`T ≤ 78`],0,[`≤ → "Less ThAND": −8 ≤ T − 70 ≤ 8.`,`Add 70: 62 ≤ T ≤ 78.`]),
+mc('m10','6.5',1,`How do you graph y &lt; 2x + 1?`,[`Solid line, shade above`,`Dashed line, shade below`,`Dashed line, shade above`,`Solid line, shade below`],1,[`Strict &lt; → dashed boundary.`,`"y less than" → shade below the line.`,`Check (0,0): 0 &lt; 1 ✓, and the origin is below the line.`]),
+mc('m11','6.5',2,`Rewrite 2x − 3y &lt; 6 in slope-intercept form.`,[`y &lt; (2/3)x − 2`,`y &gt; (2/3)x − 2`,`y &gt; −(2/3)x + 2`,`y &lt; −(2/3)x − 2`],1,[`Subtract 2x: −3y &lt; −2x + 6.`,`Divide by −3 and <b>flip</b>: y &gt; (2/3)x − 2.`,`Dashed line, shade above.`]),
+mc('m12','6.5',1,`Roblox budget: 10x + 25y ≤ 500. Is (20, 10) affordable?`,[`Yes — 450 ≤ 500`,`No — 550 &gt; 500`,`Only if the line is dashed`,`Yes — it lies exactly on the line`],0,[`10(20) + 25(10) = 200 + 250 = 450.`,`450 ≤ 500 ✓ → it's in the shaded region.`]),
+mc('m13','7.1',1,`Classify: y = 2x + 3 and y = 2x − 1.`,[`Consistent &amp; independent`,`Consistent &amp; dependent`,`Inconsistent`,`Cannot tell`],2,[`Same slope (2), different intercepts (3 vs −1).`,`Parallel lines never meet → no solution → inconsistent.`]),
+mc('m14','7.1',2,`Classify: y = 3x + 1 and 6x − 2y = −2.`,[`Consistent &amp; independent`,`Consistent &amp; dependent`,`Inconsistent`,`Cannot tell`],1,[`Rewrite: −2y = −6x − 2 → y = 3x + 1.`,`Same slope AND same intercept → the same line.`,`Infinitely many solutions → consistent &amp; dependent.`]),
+mc('m15','7.1',1,`A system with exactly one solution has lines with…`,[`the same slope and intercept`,`different slopes`,`the same slope, different intercepts`,`no slope`],1,[`Different slopes → the lines must cross exactly once → consistent &amp; independent.`]),
+fi('m16','7.2',1,`Dumbbells: the heavier one is 10 lb more (y = x + 10) and together they weigh 60 lb (x + y = 60). Find x, the lighter dumbbell's weight.`,25,`x = 25 lb (y = 35 lb)`,[`Substitute: x + (x + 10) = 60.`,`2x + 10 = 60 → 2x = 50 → x = 25.`,`y = 35. Check: 25 + 35 = 60 ✓`]),
+fi('m17','7.2',2,`Roblox game passes: 2v + 3b = 1300 and v + b = 550. Use elimination to find b.`,200,`b = 200 (v = 350)`,[`Multiply the 2nd equation by 2: 2v + 2b = 1100.`,`Subtract from the 1st: b = 1300 − 1100 = 200.`,`v + 200 = 550 → v = 350.`]),
+mc('m18','7.2',2,`While eliminating you end with 0 = 7. What does that mean?`,[`x = 7`,`Infinitely many solutions`,`No solution — the lines are parallel`,`You made an error; this can't happen`],2,[`Both variables cancelled and a false statement remains.`,`No (x, y) can make it true → no solution (inconsistent).`,`If you got 0 = 0 instead, there would be infinitely many.`]),
+mc('m19','7.5',1,`The solution set of a system of linear inequalities is…`,[`the region shaded by the first inequality`,`the overlapping (double-shaded) region`,`only the intersection point of the lines`,`all points on either boundary line`],1,[`Each inequality has its own shaded half-plane.`,`A solution must satisfy both → it lies where the shadings overlap.`]),
+mc('m20','7.5',1,`System: y &gt; x and y ≤ −x + 4. Is (1, 2) a solution?`,[`Yes — it satisfies both`,`Only inequality 1`,`Only inequality 2`,`Neither`],0,[`Inequality 1: 2 &gt; 1 ✓`,`Inequality 2: 2 ≤ −1 + 4 = 3 ✓`,`True for both → inside the overlap → solution.`]),
+mc('m21','7.5',2,`System: y &gt; x and y ≤ −x + 4. Is (2, 2) a solution?`,[`Yes — it's on a boundary, so it counts`,`No — it's on the dashed line y = x`,`Yes — it satisfies y ≤ −x + 4`,`No — it's outside both regions`],1,[`Inequality 1: 2 &gt; 2 is false — (2, 2) is on the dashed line y = x.`,`Inequality 2: 2 ≤ 2 ✓ (on the solid line).`,`A solution must satisfy both; dashed-line points never count.`]),
+mc('m22','7.5',2,`System: y ≥ x + 2 and y &lt; 4. Is (1, 3) a solution?`,[`Yes — on the solid line and inside the other region`,`No — boundary points never count`,`No — 3 &lt; 4 fails`,`Only if both lines are dashed`],0,[`Inequality 1: 3 ≥ 1 + 2 = 3 ✓ (equal is allowed — solid line).`,`Inequality 2: 3 &lt; 4 ✓`,`Both true → solution. Solid boundary points inside the other region ARE solutions.`]),
+mc('m23','7.5',2,`Which system has NO solution?`,[`y &gt; 2x + 3 and y &lt; 2x − 1`,`y &gt; 2x + 3 and y &gt; 2x − 1`,`y &lt; x and y &gt; −x`,`y ≥ 0 and x ≥ 0`],0,[`Both boundaries have slope 2 → parallel.`,`One shades above the higher line, the other below the lower line.`,`The shaded regions never overlap → ∅.`]),
+fi('m24','7.5',3,`Workout plan: x = sets of curls, y = sets of presses, with x + y ≤ 10 and y ≥ 2x. What is the greatest whole number of curl sets x?`,3,`x = 3 (with y = 6 or 7)`,[`Use the smallest allowed y: y = 2x.`,`x + 2x ≤ 10 → 3x ≤ 10 → x ≤ 3.33.`,`Greatest whole number: 3. Check (3, 6): 9 ≤ 10 ✓ and 6 ≥ 6 ✓.`]),
+mc('m25','7.5',1,`Which boundary line is drawn <b>dashed</b>?`,[`y ≥ −x + 1`,`y ≤ 3x`,`y &gt; 0.5x − 2`,`x + y ≤ 4`],2,[`Dashed = strict inequality (&lt; or &gt;).`,`Only y &gt; 0.5x − 2 is strict.`]),
+mc('m26','8.1',1,`f(x) = 3(0.8)<sup>x</sup> is…`,[`growth, initial value 0.8`,`decay, initial value 3`,`growth, initial value 3`,`decay, initial value 0.8`],1,[`a = 3 is the initial value (f(0) = 3).`,`b = 0.8 is between 0 and 1 → decay (loses 20% per step).`]),
+mc('m27','8.1',2,`For g(x) = 2 · 3<sup>x − 1</sup> + 4, what are the asymptote and range?`,[`y = 4; y &gt; 4`,`y = 0; y &gt; 0`,`y = 1; y &gt; 1`,`y = 4; y &lt; 4`],0,[`k = 4 shifts up 4 → asymptote y = 4.`,`a = 2 &gt; 0 → the curve stays above: range y &gt; 4.`,`h = 1 shifts right; it doesn't change the range.`]),
+mc('m28','8.1',2,`How does g(x) = −2<sup>x</sup> compare to f(x) = 2<sup>x</sup>?`,[`Reflected over the y-axis`,`Reflected over the x-axis`,`Shifted down 2`,`Turns into decay, same side of the x-axis`],1,[`−2<sup>x</sup> means −(2<sup>x</sup>): every output's sign flips.`,`Negating outputs (−a) reflects over the x-axis. Range becomes y &lt; 0.`,`A reflection over the y-axis would be 2<sup>−x</sup>.`]),
+fi('m29','8.3',1,`An RTX 3060 bought for $330 loses 15% of its value each year. Value after 2 years? (nearest cent)`,238.43,`$238.43`,[`Decay: V = 330(1 − 0.15)<sup>t</sup> = 330(0.85)<sup>t</sup>.`,`(0.85)² = 0.7225.`,`330 × 0.7225 = 238.425 ≈ $238.43.`],0.6),
+fi('m30','8.3',2,`$1,000 is invested at 6% compounded monthly. Value after 1 year? (nearest cent)`,1061.68,`$1,061.68`,[`A = P(1 + r/n)<sup>nt</sup> = 1000(1 + 0.06/12)<sup>12</sup>.`,`= 1000(1.005)<sup>12</sup> ≈ 1000(1.0616778).`,`≈ $1,061.68`],0.6),
+mc('m31','8.3',3,`y = 500(1.02)<sup>4t</sup> (t in years). Effective annual growth rate?`,[`2%`,`8%`,`≈ 8.24%`,`≈ 102%`],2,[`Rewrite: (1.02)<sup>4t</sup> = ((1.02)<sup>4</sup>)<sup>t</sup>.`,`(1.02)<sup>4</sup> ≈ 1.0824.`,`Yearly factor 1.0824 → ≈ 8.24% per year (more than 4 × 2% because of compounding).`]),
+mc('m32','8.3',1,`Roblox game visits: V = 5000(1.08)<sup>t</sup> per week. What does 1.08 mean?`,[`Visits grow 8% per week`,`Visits grow 108% per week`,`Visits grow by 8 per week`,`Visits decay 8% per week`],0,[`Growth factor = 1 + r → r = 0.08 = 8% per week.`]),
+fi('m33','8.5',1,`Geometric sequence 3, 6, 12, 24, … Find a<sub>8</sub>.`,384,`384`,[`r = 6 / 3 = 2.`,`a<sub>n</sub> = 3 · 2<sup>n−1</sup>.`,`a<sub>8</sub> = 3 · 2<sup>7</sup> = 3 · 128 = 384.`]),
+fi('m34','8.5',2,`Texel density: a texture starts at 4096 px and each mip level halves it: a<sub>n</sub> = 4096 · (1/2)<sup>n−1</sup>. Find a<sub>5</sub>.`,256,`256 px`,[`n − 1 = 4, so multiply by (1/2)<sup>4</sup> = 1/16.`,`4096 / 16 = 256 px.`]),
+mc('m35','8.5',1,`Which sequence is geometric?`,[`2, 6, 18, 54`,`2, 6, 10, 14`,`1, 4, 9, 16`,`5, 10, 20, 35`],0,[`Ratios: 6/2 = 3, 18/6 = 3, 54/18 = 3 → constant ratio → geometric.`,`2, 6, 10, 14 has a constant <i>difference</i> → arithmetic.`]),
+mc('m36','8.5',1,`Explicit formula for a<sub>1</sub> = 5, r = 3?`,[`a<sub>n</sub> = 5 · 3<sup>n</sup>`,`a<sub>n</sub> = 3 · 5<sup>n−1</sup>`,`a<sub>n</sub> = 5 · 3<sup>n−1</sup>`,`a<sub>n</sub> = 5 + 3(n − 1)`],2,[`Explicit geometric: a<sub>n</sub> = a<sub>1</sub> · r<sup>n−1</sup>.`,`a<sub>1</sub> = 5, r = 3 → a<sub>n</sub> = 5 · 3<sup>n−1</sup>.`,`5 + 3(n − 1) would be arithmetic.`]),
+mc('m37','8.5',2,`Recursive formula for 7, 14, 28, 56, …?`,[`a<sub>1</sub> = 7, a<sub>n</sub> = a<sub>n−1</sub> + 7`,`a<sub>1</sub> = 7, a<sub>n</sub> = 2 · a<sub>n−1</sub> for n ≥ 2`,`a<sub>n</sub> = 7 · 2<sup>n</sup>`,`a<sub>1</sub> = 2, a<sub>n</sub> = 7 · a<sub>n−1</sub>`],1,[`Ratio r = 14 / 7 = 2.`,`Recursive form names the first term and the rule: a<sub>1</sub> = 7, a<sub>n</sub> = 2 · a<sub>n−1</sub>, n ≥ 2.`]),
+mc('m38','8.5',1,`The domain of a geometric sequence is…`,[`all real numbers`,`natural numbers {1, 2, 3, …}`,`x &gt; 0`,`all integers`],1,[`Terms are numbered 1st, 2nd, 3rd… → discrete natural numbers.`,`That's why a sequence graphs as separate dots, not a curve.`]),
+mc('m39','9.1',1,`FPS samples at 1080p: 62, 64, 65, 66, 120. Which best describes typical FPS?`,[`Mean, 75.4`,`Median, 65`,`Mode, none`,`Range, 58`],1,[`Mean = 377 / 5 = 75.4 — pulled up by the outlier 120.`,`Median = 65 — resistant to outliers.`,`With an outlier, the median is the better center.`]),
+fi('m40','9.1',1,`Your score beats 24 of the 30 scores in class. What is your percentile rank?`,80,`80th percentile`,[`Percentile rank = (values below ÷ total) × 100.`,`24 / 30 = 0.8 → 80.`]),
+fi('m41','9.1',2,`Data: 2, 4, 4, 4, 5, 5, 7, 9 (mean 5). Find the population standard deviation σ.`,2,`σ = 2`,[`Squared deviations: 9, 1, 1, 1, 0, 0, 4, 16 → sum 32.`,`Divide by n = 8: 4.`,`σ = √4 = 2.`]),
+fi('m42','9.4',1,`A box plot has Q<sub>1</sub> = 12 and Q<sub>3</sub> = 27. Find the IQR.`,15,`15`,[`IQR = Q<sub>3</sub> − Q<sub>1</sub> = 27 − 12 = 15.`]),
+mc('m43','9.4',1,`Mean = 48, median = 40. The distribution is most likely…`,[`symmetric`,`skewed right`,`skewed left`,`bimodal`],1,[`Mean &gt; median → a long right tail pulls the mean up → skewed right.`]),
+mc('m44','9.4',1,`What percent of the data lies between Q<sub>1</sub> and the median?`,[`10%`,`25%`,`50%`,`75%`],1,[`A box plot splits data into four quarters of 25% each.`,`Q<sub>1</sub> → median is the second quarter: 25%.`]),
+mc('m45','9.4',2,`Data: 5, 10, 12, 15, 18, 20, 22, 40 with Q<sub>1</sub> = 11 and Q<sub>3</sub> = 21. Is 40 an outlier?`,[`Yes — it's above Q<sub>3</sub> + 1.5·IQR = 36`,`No — it's within the range`,`No — the upper fence is 51`,`Yes — anything above Q<sub>3</sub> is an outlier`],0,[`IQR = 21 − 11 = 10.`,`Upper fence = 21 + 1.5(10) = 36.`,`40 &gt; 36 → outlier.`]),
+mc('m46','9.4',1,`Which summary should you use for skewed data with outliers?`,[`Mean &amp; standard deviation`,`Five-number summary &amp; IQR`,`Mode only`,`Range only`],1,[`Median and IQR are resistant to outliers.`,`Mean and σ suit symmetric data.`]),
+fi('m47','9.7',1,`60 students: 18 gamers in Honors, 22 gamers not in Honors, 12 non-gamers in Honors, 8 non-gamers not in Honors. Joint relative frequency of "gamer AND Honors"? (decimal)`,0.3,`18 / 60 = 0.30`,[`Joint relative frequency = joint ÷ grand total.`,`18 / 60 = 0.3.`],0.005),
+fi('m48','9.7',2,`Same 60 students (18 gamers in Honors, 22 gamers not). Of the gamers, what fraction are in Honors? (decimal)`,0.45,`18 / 40 = 0.45`,[`"Of the gamers" → condition on the gamer row total: 18 + 22 = 40.`,`Conditional relative frequency = 18 / 40 = 0.45.`],0.005),
+mc('m49','9.7',1,`A marginal frequency is…`,[`a count inside the table`,`a row or column total`,`joint ÷ grand total`,`joint ÷ row total`],1,[`Marginal = in the margins: the row and column totals.`]),
+fc('f1','6.4',`Absolute value inequality rules`,`Less Th<b>AND</b>: |x| &lt; a → −a &lt; x &lt; a<br>Great<b>OR</b>: |x| &gt; a → x &lt; −a or x &gt; a`,[`Isolate |…| first.`,`If a &lt; 0: |x| &lt; a → ∅ and |x| &gt; a → ℝ.`]),
+fc('f2','7.5',`How do you find the solution of a system of inequalities?`,`Graph both, shade both — the solution is the double-shaded overlap.`,[`Solid (≤, ≥) boundary points can count; dashed (&lt;, &gt;) never do.`,`Check any point in BOTH inequalities.`]),
+fc('f3','8.3',`Compound interest formula`,`A = P(1 + r/n)<sup>nt</sup>`,[`P = principal, r = rate as a decimal, n = compounds per year, t = years.`]),
+fc('f4','8.5',`Explicit vs. recursive geometric formulas`,`Explicit: a<sub>n</sub> = a<sub>1</sub> · r<sup>n−1</sup><br>Recursive: a<sub>1</sub> given, a<sub>n</sub> = r · a<sub>n−1</sub> (n ≥ 2)`),
+fc('f5','9.4',`Outlier fences`,`Low: Q<sub>1</sub> − 1.5·IQR · High: Q<sub>3</sub> + 1.5·IQR`,[`IQR = Q<sub>3</sub> − Q<sub>1</sub>.`]),
+fc('f6','9.7',`Joint vs. conditional relative frequency`,`Joint = joint ÷ grand total<br>Conditional = joint ÷ row or column total`),
+fc('f7','6.1',`When do you flip the inequality sign?`,`When you multiply or divide both sides by a negative number.`),
+fc('f8','7.1',`Three types of linear systems`,`Different slopes → 1 solution (consistent, independent)<br>Same line → infinitely many (consistent, dependent)<br>Parallel → none (inconsistent)`)
+];
+
+/* ---------- curriculum: SCIENCE ---------- */
+const SCI_TOPICS={water:'Biochemistry, Water & pH',macro:'Macromolecules & Enzymes',cells:'Cell Structure & Organelles',membrane:'Cell Membrane & Transport',resp:'Cellular Respiration & Energy',cycle:'Cell Cycle, Mitosis & Nondisjunction'};
+/* ---------- note builder: each note is a set of visual blocks, not a wall of text ---------- */
+const Tl=(h,...items)=>({k:'tiles',h,items}), St=(h,...items)=>({k:'steps',h,items}), Fx=(h,...items)=>({k:'f',h,items}), Vs=(h,a,b)=>({k:'vs',h,items:[a,b]}), Ex=(tag,q,steps,a)=>({k:'ex',tag,q,steps,a}), Trap=t=>({k:'trap',t}), Mem=t=>({k:'mem',t}), Flow=(h,...items)=>({k:'flow',h,items}), Raw=(h,html)=>({k:'html',h,html});
+const MINI={
+ one:'<svg viewBox="0 0 80 60"><path d="M6 54L74 6" stroke="#a3e635" stroke-width="3"/><path d="M6 8L74 52" stroke="#2dd4bf" stroke-width="3"/><circle cx="40" cy="30" r="5" fill="#fff"/></svg>',
+ same:'<svg viewBox="0 0 80 60"><path d="M6 54L74 6" stroke="#a3e635" stroke-width="6"/><path d="M6 54L74 6" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="6 5"/></svg>',
+ par:'<svg viewBox="0 0 80 60"><path d="M6 44L60 6" stroke="#a3e635" stroke-width="3"/><path d="M20 56L74 18" stroke="#2dd4bf" stroke-width="3"/></svg>'
+};
+const MATH_NOTES=[
+{id:'n6.1',topic:'6.1',idea:'Solve it like an equation, but <b>flip the sign</b> any time you multiply or divide by a negative.',b:[
+ Tl('The three rules',['○','Open circle','&lt; or &gt; · the endpoint is NOT included'],['●','Closed circle','≤ or ≥ · the endpoint IS included'],['⇄','Flip rule','× or ÷ by a negative → flip it. −2x ≥ 8 → x ≤ −4']),
+ Vs('Compound inequalities',['AND · intersection','Both must be true. One segment: a &lt; x &lt; b. Do every step to all three parts.'],['OR · union','Either can be true. Two rays pointing apart, or the whole line.']),
+ Tl('Special answers',['ℝ','All real numbers','x &gt; 3 OR x &lt; 5 · or x cancels and leaves something true (1 &gt; 0)'],['∅','No solution','x &lt; 1 AND x &gt; 4 · or x cancels and leaves something false (1 &lt; 0)']),
+ Ex('RTX 3060 · 1080p','Your FPS is F = 150 − 15q, where q is the quality preset. Which presets keep F ≥ 60?',['Set it up: 150 − 15q ≥ 60','Subtract 150: −15q ≥ −90','Divide by −15 and <b>flip</b>: q ≤ 6'],'<b>q ≤ 6</b> · closed circle at 6, shade left'),
+ Ex('GPU temperature','Keep T above 55 °C (not equal) and at most 80 °C.',['"Above 55, not equal" → 55 &lt; T','"At most 80" → T ≤ 80','Both at once → AND'],'<b>55 &lt; T ≤ 80</b> · open at 55, closed at 80'),
+ Trap('Only × or ÷ by a negative flips the sign. Adding or subtracting a negative never does.')]},
+{id:'n6.4',topic:'6.4',idea:'Get the <b>|absolute value|</b> alone first, then split it into two inequalities.',b:[
+ St('Every time, in this order','Isolate |…| (undo the outside +, −, ×, ÷)','Look at the right side: is it negative?','Split: &lt; becomes AND, &gt; becomes OR','Solve both parts'),
+ Vs('The memory trick',['Less Th<b>AND</b>','|x| &lt; a → −a &lt; x &lt; a · one segment'],['Great<b>OR</b>','|x| &gt; a → x &lt; −a or x &gt; a · two rays']),
+ Trap('Negative on the right side? |x| &lt; −4 → <b>no solution ∅</b> (a distance can\'t be negative). |x| &gt; −4 → <b>all real numbers ℝ</b>. Check this only after isolating.'),
+ Ex('GPU tolerance','The temperature must stay within 8 °C of 70 °C: |T − 70| ≤ 8.',['≤ means AND: −8 ≤ T − 70 ≤ 8','Add 70 to all three parts'],'<b>62 ≤ T ≤ 78</b>'),
+ Ex('Isolate first','Solve 3|x + 1| − 2 &gt; 10.',['Add 2: 3|x + 1| &gt; 12','Divide by 3: |x + 1| &gt; 4','&gt; means OR: x + 1 &lt; −4 or x + 1 &gt; 4'],'<b>x &lt; −5 or x &gt; 3</b>')]},
+{id:'n6.5',topic:'6.5',idea:'Draw the line, then shade a side. Two choices decide everything: <b>solid or dashed</b>, <b>above or below</b>.',b:[
+ St('How to graph it','Solve for y (flip if you divide by a negative)','Draw the line: solid for ≤ ≥, dashed for &lt; &gt;','Shade: y &gt; above, y &lt; below','Check with the point (0, 0)'),
+ Tl('Read the symbol',['━','Solid line','≤ or ≥ · points on the line count'],['┅','Dashed line','&lt; or &gt; · points on the line don\'t'],['↑','Shade above','y &gt; or y ≥'],['↓','Shade below','y &lt; or y ≤']),
+ Mem('Test point: plug in (0, 0). True → shade the side with the origin. False → the other side. If the line goes through (0, 0), use (1, 0).'),
+ Ex('Flip check','Graph 2x − 3y &lt; 6.',['Subtract 2x: −3y &lt; −2x + 6','Divide by −3 and flip: y &gt; (2/3)x − 2','Dashed line, y-intercept −2, slope 2/3'],'<b>Shade above</b>. Check (0, 0): 0 &lt; 6 ✓'),
+ Ex('Roblox budget','Items cost 10 Robux (x) and 25 Robux (y). You have 500: 10x + 25y ≤ 500. Can you afford (20, 10)?',['10(20) + 25(10) = 200 + 250 = 450','450 ≤ 500 ✓'],'<b>Yes</b>, it\'s inside the shaded region')]},
+{id:'n7.1',topic:'7.1',idea:'Write both lines as <b>y = mx + b</b>, then compare the slopes and intercepts.',b:[
+ {k:'cases',items:[['one','Cross once','Exactly 1 solution','Different slopes','Consistent &amp; independent'],['same','Same line','Infinitely many','Same slope, same b','Consistent &amp; dependent'],['par','Parallel','No solution','Same slope, different b','Inconsistent']]},
+ Mem('"Consistent" just means at least one solution.'),
+ Ex('Hidden twin','Classify y = 3x + 1 and 6x − 2y = −2.',['Subtract 6x: −2y = −6x − 2','Divide by −2: y = 3x + 1','Same slope AND same intercept'],'<b>Same line</b> → consistent &amp; dependent')]},
+{id:'n7.2',topic:'7.2',idea:'Knock out one variable, solve for the other, then plug it back in.',b:[
+ Vs('Pick your method',['Substitution','Use it when a variable is already alone (y = …). Plug that expression into the other equation.'],['Elimination','Use it in Ax + By = C form. Multiply so one variable cancels when you add or subtract.']),
+ Tl('Weird endings',['0 = 0','Infinitely many','Everything cancels and it\'s true'],['0 = 7','No solution','Everything cancels and it\'s false'],['✓','Check both','Put your answer into both original equations']),
+ Ex('Dumbbells · substitution','The heavier dumbbell is 10 lb more (y = x + 10). Together they weigh 60 lb (x + y = 60).',['Swap y for x + 10: x + (x + 10) = 60','2x + 10 = 60 → 2x = 50 → x = 25','y = 25 + 10 = 35'],'<b>25 lb and 35 lb</b>'),
+ Ex('Roblox passes · elimination','2v + 3b = 1300 and v + b = 550.',['Multiply the 2nd by 2: 2v + 2b = 1100','Subtract it from the 1st: b = 200','v + 200 = 550 → v = 350'],'<b>b = 200, v = 350</b> · check: 700 + 600 = 1300 ✓')]},
+{id:'n7.5',topic:'7.5',hot:1,idea:'Shade both inequalities. The answer is <b>where the shading overlaps</b>.',b:[
+ St('Four steps','Write each one as y = mx + b','Draw each line: solid ≤ ≥ · dashed &lt; &gt;','Shade each one\'s side','The overlap is the answer: test a point in both'),
+ Tl('Boundary rules (these are on the test)',['✓','Solid line, inside the other region','IS a solution'],['✗','On a dashed line','NOT a solution, even if the other one works'],['2/2','Pass both','Passing only one inequality isn\'t enough'],['∥','Parallel, shading apart','No solution']),
+ Ex('Test points','System: y &gt; x and y ≤ −x + 4.',['(1, 2): 2 &gt; 1 ✓ and 2 ≤ 3 ✓ → solution','(2, 2): 2 &gt; 2 ✗. It\'s on the dashed line → not a solution','(0, 4): 4 &gt; 0 ✓ and 4 ≤ 4 ✓. On the solid line → solution'],'<b>(1, 2) and (0, 4)</b> work. <b>(2, 2)</b> doesn\'t.'),
+ Ex('Workout plan','x = minutes of cardio, y = minutes of lifting. x + y ≤ 60 and y ≥ 2x. Is 15 cardio + 40 lifting a valid plan?',['First: 15 + 40 = 55 ≤ 60 ✓','Second: 40 ≥ 2(15) = 30 ✓'],'<b>Yes</b>, it\'s in the overlap. Try it in the 7-5 grapher.')]},
+{id:'n8.1',topic:'8.1',idea:'In <b>f(x) = a · bˣ</b>, a is where it starts and b decides growth or decay.',b:[
+ Fx('The formulas',['Basic','f(x) = a · b<sup>x</sup>'],['Transformed','g(x) = a · b<sup>x − h</sup> + k']),
+ Vs('Read the base b',['Growth · b &gt; 1','The curve rises: 2<sup>x</sup>, 1.08<sup>x</sup>'],['Decay · 0 &lt; b &lt; 1','The curve falls: 0.5<sup>x</sup>, 0.85<sup>x</sup>']),
+ Tl('What each letter does',['h','Slide sideways','x − h → right h'],['k','Slide up or down','Asymptote becomes y = k'],['−a','Flip over the x-axis','Range becomes y &lt; k'],['b⁻ˣ','Flip over the y-axis','Growth ↔ decay']),
+ Mem('Domain is always all real numbers. Only the range moves: y &gt; k (or y &lt; k if a is negative).'),
+ Ex('Decode it','Describe g(x) = 2 · 3<sup>x − 1</sup> + 4.',['h = 1 → shift right 1','k = 4 → shift up 4, asymptote y = 4','a = 2 &gt; 0 → stays above it · b = 3 → growth'],'Asymptote <b>y = 4</b>, range <b>y &gt; 4</b>, growth')]},
+{id:'n8.3',topic:'8.3',idea:'Multiply by the same factor every period: <b>1 + r</b> to grow, <b>1 − r</b> to shrink.',b:[
+ Fx('The formulas',['Growth','y = a(1 + r)<sup>t</sup>'],['Decay','y = a(1 − r)<sup>t</sup>'],['Compound interest','A = P(1 + r/n)<sup>nt</sup>']),
+ Tl('Plugging in',['%→.','Rate as a decimal','15% → 0.15'],['n','Times per year','12 monthly · 4 quarterly · 365 daily'],['≈','Effective yearly rate','(1.01)<sup>12t</sup> = 1.1268<sup>t</sup> → 12.68% a year']),
+ Ex('RTX 3060 resale','Bought for $330, it loses 15% a year. Value after 3 years?',['Decay factor: 1 − 0.15 = 0.85','V = 330(0.85)<sup>3</sup>','330 × 0.614125'],'<b>≈ $202.66</b>'),
+ Ex('Roblox game','5,000 visits a week, growing 8% each week. Visits after 4 weeks?',['Growth factor: 1.08','V = 5000(1.08)<sup>4</sup> = 5000 × 1.3605'],'<b>≈ 6,802 visits</b>'),
+ Ex('Savings','$500 at 4% compounded monthly for 3 years.',['r/n = 0.04/12 · nt = 36','A = 500(1.00333)<sup>36</sup>'],'<b>≈ $563.64</b>'),
+ Trap('Compound interest: divide r by n AND multiply t by n. Forgetting either one is the #1 mistake.')]},
+{id:'n8.5',topic:'8.5',idea:'Geometric: <b>multiply</b> by the same r each time. Arithmetic: <b>add</b> the same d.',b:[
+ Vs('Spot the type',['Geometric · ×r','3, 6, 12, 24 … (r = 2)'],['Arithmetic · +d','3, 6, 9, 12 … (d = 3)']),
+ Fx('Geometric formulas',['Explicit','a<sub>n</sub> = a<sub>1</sub> · r<sup>n−1</sup>'],['Recursive','a<sub>1</sub> given · a<sub>n</sub> = r · a<sub>n−1</sub>']),
+ Mem('A sequence is <b>dots</b> (n = 1, 2, 3 …). An exponential function is a <b>smooth curve</b>. The dots sit on the curve.'),
+ Ex('Texel density · mipmaps','A 4096 px texture halves at every mip level. Size at level 6?',['a<sub>1</sub> = 4096, r = 1/2','a<sub>6</sub> = 4096 · (1/2)<sup>5</sup> = 4096 ÷ 32'],'<b>128 px</b>'),
+ Ex('Dumbbell plan','Plan A adds 5 lb a week (20, 25, 30). Plan B adds 10% a week (20, 22, 24.2).',['A: same amount added → arithmetic, d = 5','B: same factor multiplied → geometric, r = 1.1'],'<b>A is arithmetic, B is geometric</b>'),
+ Trap('The exponent is <b>n − 1</b>, not n. The first term gets r<sup>0</sup> = 1.')]},
+{id:'n9.1',topic:'9.1',idea:'Mean, median and mode tell you the <b>center</b>. Standard deviation tells you the <b>spread</b>.',b:[
+ Tl('The four numbers',['x̄','Mean','Sum ÷ count · gets pulled by outliers'],['M','Median','Middle of sorted data · ignores outliers'],['Mo','Mode','The value that shows up most'],['σ','Standard deviation','Typical distance from the mean']),
+ Fx('Percentile rank',['Formula','(values below ÷ total) × 100']),
+ Ex('1080p FPS log','58, 60, 60, 62, 64, 140 (one loading spike). What\'s typical?',['Mean = 444 ÷ 6 = 74','Median = (60 + 62) ÷ 2 = 61','The spike drags the mean up'],'<b>Median, 61</b>, describes normal gameplay'),
+ Ex('Find σ','2, 4, 4, 4, 5, 5, 7, 9 (mean 5).',['Square each distance from 5 → they add to 32','32 ÷ 8 = 4','√4'],'<b>σ = 2</b>')]},
+{id:'n9.4',topic:'9.4',idea:'Pick your summary by shape: <b>symmetric</b> → mean and σ · <b>skewed</b> → five-number summary.',b:[
+ Raw('The box plot',`<div class="boxv"><svg viewBox="0 0 520 96" role="img" aria-label="Box plot split into four 25 percent quarters"><path d="M30 48H130M390 48H490M30 34v28M490 34v28" stroke="#8b8f88" stroke-width="2"/><rect x="130" y="24" width="260" height="48" fill="rgba(163,230,53,.1)" stroke="#a3e635" stroke-width="2"/><path d="M250 24v48" stroke="#fff" stroke-width="3"/>${[['Min',30],['Q₁',130],['Median',250],['Q₃',390],['Max',490]].map(([l,x])=>`<text x="${x}" y="92" text-anchor="middle" fill="#c9ccc6" font-size="13">${l}</text>`).join('')}${[80,190,320,440].map(x=>`<text x="${x}" y="16" text-anchor="middle" fill="#a3e635" font-size="12" font-family="JetBrains Mono,monospace">25%</text>`).join('')}</svg></div>`),
+ Vs('Skew = where the tail points',['Skewed right','Long tail right · mean &gt; median'],['Skewed left','Long tail left · mean &lt; median']),
+ Fx('Spread and outliers',['IQR','Q<sub>3</sub> − Q<sub>1</sub>'],['Outlier fences','Q<sub>1</sub> − 1.5·IQR &nbsp;·&nbsp; Q<sub>3</sub> + 1.5·IQR']),
+ Ex('Dumbbell weights (lb)','5, 10, 12, 15, 18, 20, 22, 40. Is 40 an outlier?',['Median 16.5 · lower half → Q<sub>1</sub> = 11 · upper half → Q<sub>3</sub> = 21','IQR = 21 − 11 = 10','Upper fence = 21 + 1.5(10) = 36'],'<b>Yes</b>: 40 &gt; 36')]},
+{id:'n9.7',topic:'9.7',idea:'Joint = one cell. Marginal = a total. Conditional = divide by the total you\'re <b>given</b>.',b:[
+ Tl('Vocabulary',['▦','Joint frequency','A count inside the table'],['Σ','Marginal frequency','A row or column total'],['÷N','Joint relative','cell ÷ grand total'],['÷row','Conditional relative','cell ÷ its row or column total']),
+ Raw('Example table · 50 students',`<table class="stack"><thead><tr><th></th><th>Lifts</th><th>Doesn't lift</th><th>Total</th></tr></thead><tbody><tr><td>Plays Roblox</td><td>12</td><td>18</td><td>30</td></tr><tr><td>Doesn't play</td><td>8</td><td>12</td><td>20</td></tr><tr><td>Total</td><td>20</td><td>30</td><td>50</td></tr></tbody></table>`),
+ Ex('Conditional','Of the Roblox players, what fraction lift?',['"Of the Roblox players" → the total is the Roblox row: 30','Roblox AND lifts = 12','12 ÷ 30'],'<b>0.4</b> (12 ÷ 50 = 0.24 would be the joint relative)'),
+ Trap('The word "of" names the total you divide by. "Of the lifters" → divide by 20, not 50.')]}
+];
+
+const SCI_NOTES=[
+{id:'sn-water',topic:'water',idea:'Water is <b>polar</b>, so it forms hydrogen bonds, and that explains almost all of its special properties.',b:[
+ Tl('Why water is weird',['δ±','Polarity','O pulls electrons close → O is δ−, each H is δ+'],['H··O','Hydrogen bond','δ+ H of one molecule sticks to δ− O of another'],['W↔W','Cohesion','Water sticks to water → surface tension'],['W→|','Adhesion','Water sticks to other things → climbs xylem'],['°C','High specific heat','Takes a lot of heat to warm up → steady temperatures'],['▽','Ice floats','Less dense than liquid → insulates lakes']),
+ Raw('The pH scale',`<div class="ph"><div class="phbar"></div><div class="phl"><span>0 · acid</span><span>7 · neutral</span><span>14 · base</span></div></div>`),
+ Tl('',['10×','Each pH step','pH 3 has 100× the H⁺ of pH 5'],['⇌','Buffer','Resists pH change by soaking up extra H⁺ or OH⁻']),
+ Ex('Your blood','Exercise dumps acid into your blood. Why doesn\'t the pH crash?',['The bicarbonate buffer (HCO₃⁻ / H₂CO₃) grabs the extra H⁺','So pH barely moves'],'Blood stays near <b>pH 7.4</b>')]},
+{id:'sn-macro',topic:'macro',idea:'Four big molecules, each built from its own <b>monomer</b>. Enzymes speed up reactions by lowering activation energy.',b:[
+ Tl('The big four',['C','Carbohydrates','Monosaccharides (glucose) · quick energy, cellulose'],['L','Lipids','Glycerol + fatty acids · long-term energy, membranes'],['P','Proteins','Amino acids + peptide bonds · enzymes, structure'],['N','Nucleic acids','Nucleotides · DNA and RNA store genetic info']),
+ Vs('Build vs. break',['Dehydration synthesis','Builds polymers · water comes OUT'],['Hydrolysis','Breaks polymers · water goes IN']),
+ Mem('Hydro-lysis = "water-splitting": you add water to split the bond.'),
+ Tl('Enzymes',['Eₐ↓','Lower activation energy','Speed reactions up and aren\'t used up'],['⌂','Active site','Fits one specific substrate'],['✕','Denaturation','Heat or extreme pH bends the shape → it stops working'])]},
+{id:'sn-cells',topic:'cells',idea:'Prokaryotes are simple with <b>no nucleus</b>. Eukaryotes have a nucleus and membrane-bound organelles.',b:[
+ Vs('Two kinds of cells',['Prokaryotic','Bacteria · no nucleus, no membrane organelles · DNA floats in the cytoplasm · small'],['Eukaryotic','Plants, animals, fungi, protists · nucleus + membrane-bound organelles']),
+ Flow('How a protein is made and shipped','Nucleus','Ribosome','Rough ER','Golgi','Vesicle','Membrane'),
+ Tl('Organelle jobs',['⚡','Mitochondria','Cellular respiration → ATP'],['☀','Chloroplast','Photosynthesis (plants only)'],['●','Ribosome','Builds proteins'],['▤','Golgi','Packages and ships'],['~','Smooth ER','Lipids and detox'],['◌','Lysosome','Digests waste']),
+ Mem('Plant cells add three extras: a <b>cell wall</b>, <b>chloroplasts</b> and a <b>big central vacuole</b>.')]},
+{id:'sn-membrane',topic:'membrane',idea:'Passive transport goes downhill for free. Active transport goes uphill and <b>costs ATP</b>.',b:[
+ Tl('The membrane',['○~','Phospholipid bilayer','Heads love water (outside), tails hide inside'],['⇵','Selectively permeable','Lets some things through, not others']),
+ Vs('Two ways across',['Passive · no ATP','High → low · diffusion, facilitated diffusion (through a protein), osmosis (water)'],['Active · uses ATP','Low → high · pumps (Na⁺/K⁺), endocytosis in, exocytosis out']),
+ Raw('Where the water goes',`<table class="stack"><thead><tr><th>Outside is…</th><th>Water</th><th>Animal cell</th><th>Plant cell</th></tr></thead><tbody><tr><td><b>Hypertonic</b> (more solute)</td><td>Leaves</td><td>Shrinks</td><td>Plasmolysis</td></tr><tr><td><b>Hypotonic</b> (less solute)</td><td>Enters</td><td>Swells, may burst</td><td>Turgid (firm)</td></tr><tr><td><b>Isotonic</b></td><td>No net change</td><td>Normal</td><td>Flaccid</td></tr></tbody></table>`),
+ Mem('Water follows solute: it always moves toward the side with more stuff dissolved.')]},
+{id:'sn-resp',topic:'resp',idea:'Glucose + oxygen → carbon dioxide, water and <b>~36 ATP</b>, in three stages.',b:[
+ Fx('The equation',['Cellular respiration','C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + ~36 ATP']),
+ Tl('The three stages',['1','Glycolysis','Cytoplasm · glucose → 2 pyruvate · net 2 ATP · no O₂ needed'],['2','Krebs cycle','Mitochondrial matrix · releases CO₂ · NADH, FADH₂, 2 ATP'],['3','Electron transport chain','Inner membrane · ~32–34 ATP · O₂ is the final electron acceptor']),
+ Vs('No oxygen? Fermentation',['Lactic acid','Muscles in a sprint, yogurt bacteria'],['Alcoholic','Yeast → ethanol + CO₂ (bread rises)']),
+ Mem('Food energy is counted in Calories (kcal). About 38% of glucose\'s energy becomes ATP; the rest is heat.')]},
+{id:'sn-cycle',topic:'cycle',idea:'Cells divide because they get too big to feed themselves. Mitosis goes <b>P · M · A · T</b>.',b:[
+ Mem('As a cell grows, volume (cubed) outruns surface area (squared). SA:V drops, materials can\'t get in fast enough, so it divides.'),
+ Flow('The cell cycle','G₁ · grow','S · copy DNA','G₂ · prep','Mitosis','Cytokinesis'),
+ Tl('PMAT',['P','Prophase','Chromosomes condense, spindle forms, nucleus breaks down'],['M','Metaphase','Line up in the Middle'],['A','Anaphase','Chromatids pulled Apart'],['T','Telophase','Two new nuclei form']),
+ Vs('Cytokinesis',['Animal cell','A cleavage furrow pinches it in two'],['Plant cell','A cell plate builds a new wall']),
+ Vs('Nondisjunction: chromosomes fail to separate',['Monosomy','2n − 1 = <b>45</b> · e.g. Turner syndrome (45,X)'],['Trisomy','2n + 1 = <b>47</b> · e.g. Down syndrome (trisomy 21)'])]}
+];
+const nh=h=>h?`<h4 class="nh">${h}</h4>`:'';
+function blockHTML(b){
+ if(b.k==='tiles')return nh(b.h)+`<div class="tiles">${b.items.map(([g,t,x])=>`<div class="tile"><span class="gl">${g}</span><div><b>${t}</b><span>${x}</span></div></div>`).join('')}</div>`;
+ if(b.k==='steps')return nh(b.h)+`<ol class="steps">${b.items.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ if(b.k==='f')return nh(b.h)+`<div class="fx">${b.items.map(([l,f])=>`<div class="fm"><small>${l}</small><div>${f}</div></div>`).join('')}</div>`;
+ if(b.k==='vs')return nh(b.h)+`<div class="vs">${b.items.map(([t,x],i)=>`<div class="vc vc${i}"><b>${t}</b><span>${x}</span></div>`).join('<span class="vsx">VS</span>')}</div>`;
+ if(b.k==='flow')return nh(b.h)+`<div class="flow">${b.items.map(x=>`<span>${x}</span>`).join('<i aria-hidden="true">→</i>')}</div>`;
+ if(b.k==='cases')return `<div class="cases">${b.items.map(([m,t,n,s,c])=>`<div class="case">${MINI[m]}<b>${t}</b><span class="n">${n}</span><span>${s}</span><small>${c}</small></div>`).join('')}</div>`;
+ if(b.k==='ex')return `<div class="exc"><div class="exh"><span class="lbl">Example</span><span class="tag">${b.tag}</span></div><p class="exq">${b.q}</p><ol class="exs">${b.steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="exa"><span class="lbl">Answer</span> ${b.a}</div><div class="row exb"><button class="btn sm" data-act="exstep">Show step 1 of ${b.steps.length}</button><button class="btn sm ghost" data-act="exall">Show answer</button></div></div>`;
+ if(b.k==='trap')return `<div class="callout trapc"><span class="lbl">Trap</span><p>${b.t}</p></div>`;
+ if(b.k==='mem')return `<div class="callout memc"><span class="lbl">Remember</span><p>${b.t}</p></div>`;
+ return nh(b.h)+b.html;
+}
+[...MATH_NOTES,...SCI_NOTES].forEach(n=>{n.html=`<div class="nt"><p class="idea"><span class="lbl">Big idea</span>${n.idea}</p>${n.b.map(blockHTML).join('')}</div>`});
+
+const SCI_QS=[
+mc('s1','water',1,`Why is water a polar molecule?`,[`Oxygen pulls shared electrons closer, so O is partly negative and H partly positive`,`It is held together by ionic bonds`,`Hydrogen is more electronegative than oxygen`,`It is a straight molecule with evenly shared charge`],0,[`O is more electronegative than H.`,`Unequal sharing → δ− on O, δ+ on each H; the bent shape keeps the charges separated.`]),
+fi('s2','water',1,`A solution that resists changes in pH is called a ___.`,['buffer','buffers'],`Buffer`,[`Buffers absorb extra H⁺ or OH⁻.`,`Example: the bicarbonate buffer keeps blood near pH 7.4.`]),
+mc('s3','water',1,`Water beads into a dome on a penny. Which property?`,[`Adhesion`,`Cohesion (surface tension)`,`High specific heat`,`Capillary action`],1,[`Water molecules hydrogen-bond to each other → cohesion → surface tension holds the dome.`]),
+mc('s4','water',1,`Water climbs up thin plant xylem tubes mainly because of…`,[`adhesion to the tube walls (with cohesion)`,`high specific heat`,`ice being less dense`,`water being nonpolar`],0,[`Adhesion pulls water up the walls; cohesion drags the column along: capillary action.`]),
+mc('s5','water',1,`Why do large lakes keep fairly steady temperatures?`,[`Water's high specific heat`,`Water is nonpolar`,`Cohesion`,`Buffers`],0,[`Breaking many hydrogen bonds absorbs lots of heat before temperature rises.`]),
+mc('s6','water',2,`A pH 3 solution has how many times more H⁺ than a pH 5 solution?`,[`2×`,`20×`,`100×`,`1000×`],2,[`Each pH step is a 10× change.`,`5 − 3 = 2 steps → 10 × 10 = 100×.`]),
+fi('s7','macro',1,`Amino acids are linked together by ___ bonds.`,['peptide','peptide bond','peptide bonds'],`Peptide bonds`,[`A peptide bond forms between amino acids by dehydration synthesis.`,`Chains of amino acids = polypeptides → proteins.`]),
+mc('s8','macro',1,`Dehydration synthesis (condensation)…`,[`builds polymers and releases water`,`breaks polymers by adding water`,`only happens in lipids`,`denatures enzymes`],0,[`Monomers join; an H and an OH leave as H₂O.`,`Opposite: hydrolysis uses water to break polymers.`]),
+mc('s9','macro',1,`Digesting starch into glucose uses which reaction?`,[`Hydrolysis`,`Dehydration synthesis`,`Denaturation`,`Osmosis`],0,[`Breaking a polymer into monomers → add water → hydrolysis.`]),
+mc('s10','macro',1,`How do enzymes speed up reactions?`,[`They lower the activation energy (E<sub>a</sub>)`,`They raise the temperature`,`They are used up in the reaction`,`They add energy to the products`],0,[`Enzymes are catalysts: they lower E<sub>a</sub> and are reused.`]),
+mc('s11','macro',2,`An enzyme stops working at 70 °C. Why?`,[`It denatured — its active site changed shape`,`It ran out of substrate`,`It turned into a lipid`,`Activation energy dropped to zero`],0,[`High heat breaks the bonds holding the protein's shape.`,`The active site no longer fits the substrate → denatured.`]),
+mc('s12','macro',1,`The monomer of nucleic acids is the…`,[`nucleotide`,`amino acid`,`monosaccharide`,`fatty acid`],0,[`Nucleotide = phosphate + sugar + nitrogen base.`]),
+mc('s13','macro',2,`Which macromolecule is the main long-term energy store and forms cell membranes?`,[`Lipids`,`Carbohydrates`,`Proteins`,`Nucleic acids`],0,[`Fats store more energy per gram; phospholipids build the membrane.`]),
+mc('s14','cells',1,`Prokaryotic cells lack…`,[`a nucleus and membrane-bound organelles`,`ribosomes`,`DNA`,`a cell membrane`],0,[`All cells have DNA, ribosomes, cytoplasm and a membrane.`,`Only eukaryotes have a nucleus and membrane-bound organelles.`]),
+mc('s15','cells',2,`What is the correct protein pathway?`,[`Nucleus → Ribosome → Rough ER → Golgi → Vesicle → Membrane`,`Golgi → Nucleus → Ribosome → ER → Membrane`,`Ribosome → Golgi → Nucleus → ER → Vesicle`,`Nucleus → Golgi → Smooth ER → Lysosome`],0,[`DNA's instructions leave the nucleus as mRNA.`,`Ribosomes on the rough ER build the protein; the ER folds and ships it.`,`The Golgi modifies and packages it into vesicles that fuse with the membrane.`]),
+fi('s16','cells',1,`Which organelle carries out cellular respiration?`,['mitochondria','mitochondrion'],`Mitochondria`,[`Krebs cycle in the matrix, ETC on the inner membrane → most ATP.`]),
+mc('s17','cells',1,`Found in plant cells but NOT animal cells:`,[`Cell wall, chloroplasts, large central vacuole`,`Mitochondria and ribosomes`,`Nucleus and Golgi`,`Cell membrane and cytoplasm`],0,[`Plants have all of animal cells' organelles plus a wall, chloroplasts and a big central vacuole.`]),
+mc('s18','membrane',1,`A cell is placed in a hypertonic solution. What happens?`,[`Water leaves; the cell shrinks`,`Water enters; the cell swells`,`No net movement`,`Salt enters by active transport`],0,[`Hypertonic = more solute outside.`,`Water moves toward more solute → out of the cell → shrinks.`]),
+mc('s19','membrane',1,`A red blood cell in a hypotonic solution will…`,[`swell and may burst (lysis)`,`shrink (crenation)`,`stay the same`,`undergo plasmolysis`],0,[`Hypotonic = less solute outside → water rushes in.`,`Animal cells have no wall → can burst.`]),
+mc('s20','membrane',1,`Which describes active transport?`,[`Requires ATP; moves low → high concentration`,`No ATP; moves high → low`,`Only water moves`,`Only through the lipid bilayer`],0,[`Moving against the gradient needs energy (ATP) and protein pumps.`]),
+fi('s21','membrane',1,`Diffusion of water across a selectively permeable membrane is called ___.`,['osmosis'],`Osmosis`,[`Osmosis is passive — no ATP, high water concentration → low.`]),
+mc('s22','membrane',2,`Glucose enters through a carrier protein, high → low, with no ATP. This is…`,[`facilitated diffusion`,`active transport`,`endocytosis`,`exocytosis`],0,[`Passive (down the gradient, no ATP) but uses a protein → facilitated diffusion.`]),
+mc('s23','resp',1,`Where does glycolysis occur, and what is its net ATP?`,[`Cytoplasm, 2 ATP`,`Mitochondrial matrix, 2 ATP`,`Inner membrane, 34 ATP`,`Chloroplast, 36 ATP`],0,[`Glycolysis splits glucose into 2 pyruvate in the cytoplasm.`,`Uses 2 ATP, makes 4 → net 2 ATP.`]),
+mc('s24','resp',1,`The final electron acceptor of the electron transport chain is…`,[`oxygen (O₂)`,`CO₂`,`glucose`,`NAD⁺`],0,[`O₂ accepts electrons and H⁺ → H₂O.`,`Without O₂ the ETC stops → fermentation.`]),
+fi('s25','resp',2,`About how many ATP does the electron transport chain make per glucose? (one number)`,33,`≈ 32–34 ATP`,[`NADH and FADH₂ drive the chain on the inner mitochondrial membrane.`,`ATP synthase makes ~32–34 ATP — most of the ~36 total.`],1),
+mc('s26','resp',1,`Sprinting muscles run low on O₂. They switch to…`,[`lactic acid fermentation`,`alcoholic fermentation`,`extra electron transport`,`photosynthesis`],0,[`Animal cells make lactic acid when O₂ is short.`,`This regenerates NAD⁺ so glycolysis keeps making 2 ATP.`]),
+mc('s27','resp',1,`The Krebs cycle takes place in the…`,[`mitochondrial matrix`,`cytoplasm`,`inner mitochondrial membrane`,`nucleus`],0,[`It releases CO₂ and loads NADH and FADH₂ for the ETC.`]),
+mc('s28','resp',2,`Yeast that makes bread rise is performing…`,[`alcoholic fermentation (ethanol + CO₂)`,`lactic acid fermentation`,`only aerobic respiration`,`photosynthesis`],0,[`Yeast ferments sugar into ethanol and CO₂; the CO₂ bubbles raise the dough.`]),
+mc('s29','cycle',1,`As a cell grows larger, its surface-area-to-volume ratio…`,[`decreases`,`increases`,`stays the same`,`doubles`],0,[`Volume grows as a cube, surface area as a square.`,`Less membrane per unit of volume → the cell divides.`]),
+mc('s30','cycle',1,`DNA is replicated during…`,[`S phase`,`G<sub>1</sub>`,`G<sub>2</sub>`,`metaphase`],0,[`S = synthesis of DNA, in interphase.`]),
+mc('s31','cycle',1,`Chromosomes line up along the middle of the cell during…`,[`metaphase`,`prophase`,`anaphase`,`telophase`],0,[`M for metaphase, M for middle.`]),
+fi('s32','cycle',1,`A human with a trisomy has how many chromosomes?`,47,`47 (2n + 1)`,[`Normal 2n = 46.`,`Trisomy adds one: 46 + 1 = 47.`]),
+mc('s33','cycle',2,`A gamete missing one chromosome fertilizes a normal gamete. The zygote has…`,[`monosomy (2n − 1 = 45)`,`trisomy (2n + 1 = 47)`,`polyploidy`,`a normal 46`],0,[`22 + 23 = 45 → one chromosome is single → monosomy.`]),
+mc('s34','cycle',1,`Nondisjunction is…`,[`failure of chromosomes to separate properly in meiosis`,`crossing over`,`DNA replication`,`division of the cytoplasm`],0,[`"Non-dis-junction" = not coming apart.`,`Result: gametes with n + 1 or n − 1 chromosomes.`]),
+mc('s35','cycle',1,`Plant cell cytokinesis forms a…`,[`cell plate`,`cleavage furrow`,`spindle`,`centriole`],0,[`The rigid wall can't pinch, so a new wall (cell plate) grows down the middle.`,`Animal cells pinch with a cleavage furrow.`])
+];
+const SCI_CARDS=[['water','Polarity','Unequal sharing of electrons: O is δ−, H is δ+.'],['water','Hydrogen bond','Weak attraction between δ+ H of one molecule and δ− O of another.'],['water','Cohesion','Water sticking to water — surface tension.'],['water','Adhesion','Water sticking to other surfaces — capillary action.'],['water','Specific heat','Heat needed to raise temperature; water’s is high → stable temperatures.'],['water','Buffer','A solution that resists changes in pH (blood bicarbonate buffer).'],['macro','Peptide bond','Bond linking amino acids in a protein.'],['macro','Dehydration synthesis','Builds polymers from monomers, releasing H₂O.'],['macro','Hydrolysis','Breaks polymers into monomers using H₂O.'],['macro','Activation energy (Eₐ)','Energy needed to start a reaction; enzymes lower it.'],['macro','Denaturation','Loss of a protein’s shape from high heat or extreme pH.'],['macro','Active site','Region of an enzyme that binds a specific substrate.'],['cells','Prokaryote vs. eukaryote','Prokaryote: no nucleus or membrane-bound organelles. Eukaryote: has both.'],['cells','Protein pathway','Nucleus → Ribosome → Rough ER → Golgi → Vesicle → Membrane'],['cells','Chloroplast','Site of photosynthesis (plants only).'],['membrane','Hypertonic','More solute outside → water leaves → cell shrinks.'],['membrane','Hypotonic','Less solute outside → water enters → cell swells / bursts.'],['membrane','Active transport','Needs ATP, moves low → high (pumps, endo/exocytosis).'],['membrane','Facilitated diffusion','Passive movement through a protein channel or carrier.'],['resp','Glycolysis','Cytoplasm; glucose → 2 pyruvate; net 2 ATP.'],['resp','Krebs cycle','Mitochondrial matrix; releases CO₂, makes NADH and FADH₂.'],['resp','Electron transport chain','Inner mitochondrial membrane; ~32–34 ATP; O₂ is the final acceptor.'],['resp','Fermentation','Anaerobic: lactic acid (muscles) or alcoholic (yeast).'],['cycle','S phase','DNA replication during interphase.'],['cycle','PMAT','Prophase, Metaphase, Anaphase, Telophase.'],['cycle','Monosomy / Trisomy','2n − 1 = 45 / 2n + 1 = 47 chromosomes, from nondisjunction.']].map((c,i)=>({id:'sc'+i,topic:c[0],f:c[1],b:c[2]}));
+
+/* ---------- Spot-the-Trap: worked solutions with one deliberate mistake (or none) ---------- */
+const tr=(id,subj,topic,q,steps,a,s)=>({id,subj,topic,d:2,t:'mc',trap:1,q:`<span class="pill" style="margin-bottom:8px">Spot the trap</span><div>${q}</div><div class="tiny" style="margin-top:8px">Tap the step with the mistake — or “No mistake”.</div>`,c:[...steps.map((x,i)=>`<b>Step ${i+1}.</b> ${x}`),'No mistake — every step is right'],a,s});
+const TRAPS=[
+tr('tr1','math','6.1',`Solve −4x + 2 ≤ 18.`,[`Subtract 2: −4x ≤ 16.`,`Divide by −4: x ≤ −4.`,`Graph: closed circle at −4.`],1,[`Dividing by −4 (a negative) must <b>flip</b> the sign.`,`Correct: x ≥ −4, closed circle at −4, shade right.`]),
+tr('tr2','math','6.4',`Solve |2x| + 3 &gt; 1.`,[`Subtract 3: |2x| &gt; −2.`,`An absolute value can't be greater than a negative, so: no solution.`,`Answer: ∅.`],1,[`|2x| is always ≥ 0, and every number ≥ 0 is greater than −2.`,`So every x works → <b>all real numbers ℝ</b>. (It's |x| <i>&lt;</i> negative that gives ∅.)`]),
+tr('tr3','math','6.5',`Graph y ≥ 2x − 1.`,[`Slope 2, y-intercept −1.`,`Draw the boundary as a dashed line.`,`Shade above the line.`],1,[`≥ includes the boundary → <b>solid</b> line. Dashed is only for &lt; and &gt;.`]),
+tr('tr4','math','7.5',`System: y &gt; x and y ≤ −x + 4. Is (2, 2) a solution?`,[`Inequality 2: 2 ≤ −2 + 4 = 2 ✓`,`Inequality 1: 2 &gt; 2 ✓ — it's on the boundary, so it counts.`,`So (2, 2) is a solution.`],1,[`2 &gt; 2 is <b>false</b>. y &gt; x has a <b>dashed</b> boundary, so points on it never count.`,`(2, 2) is NOT a solution.`]),
+tr('tr5','math','7.5',`System: y ≥ x + 1 and y &lt; 5. Is (1, 2) a solution?`,[`Inequality 1: 2 ≥ 1 + 1 = 2 ✓ (solid line, so equal counts).`,`Inequality 2: 2 &lt; 5 ✓`,`(1, 2) is a solution.`],3,[`Everything checks out: a point on a <b>solid</b> boundary that is inside the other region IS a solution.`]),
+tr('tr6','math','7.5',`Which region solves y &lt; −x + 2 and y &lt; x?`,[`Both are strict, so both boundaries are dashed.`,`Both say "y less than", so shade below each line.`,`The solution is every point shaded by at least one inequality.`],2,[`A system's solution is the <b>overlap</b> — points shaded by <b>both</b>, not either.`]),
+tr('tr7','math','8.1',`Describe g(x) = 3 · 2<sup>x − 1</sup> − 4.`,[`b = 2 &gt; 1, so it's growth.`,`k = −4, so the asymptote is y = −4.`,`Range: y &gt; 4.`],2,[`The curve sits above its asymptote y = −4 (a &gt; 0).`,`Range: <b>y &gt; −4</b>.`]),
+tr('tr8','math','8.3',`$200 at 5% compounded quarterly for 2 years.`,[`r = 0.05, n = 4, t = 2.`,`A = 200(1 + 0.05)<sup>4·2</sup>.`,`A = 200(1.05)<sup>8</sup> ≈ $295.49.`],1,[`The rate per period is r/n: 1 + 0.05/4 = 1.0125.`,`A = 200(1.0125)<sup>8</sup> ≈ <b>$220.90</b>.`]),
+tr('tr9','math','8.5',`Find a<sub>4</sub> of 5, 15, 45, …`,[`r = 15 / 5 = 3.`,`Explicit: a<sub>n</sub> = 5 · 3<sup>n</sup>.`,`a<sub>4</sub> = 5 · 81 = 405.`],1,[`Explicit geometric is a<sub>n</sub> = a<sub>1</sub> · r<sup><b>n−1</b></sup>.`,`a<sub>4</sub> = 5 · 3<sup>3</sup> = <b>135</b>.`]),
+tr('tr10','math','9.1',`FPS data: 58, 60, 61, 62, 140.`,[`Mean = 381 / 5 = 76.2.`,`Median = 61.`,`Because of the outlier, the mean best describes typical FPS.`],2,[`Outliers pull the mean. The <b>median</b> (resistant) is the better center here.`]),
+tr('tr11','math','9.7',`50 students: 30 play Roblox, 12 of them lift. Of the Roblox players, what fraction lift?`,[`Roblox total (the condition) = 30.`,`Roblox AND lift = 12.`,`Conditional relative frequency = 12 / 50 = 0.24.`],2,[`"Of the Roblox players" → divide by the <b>row total</b> 30, not the grand total.`,`12 / 30 = <b>0.4</b>. (12 / 50 is the joint relative frequency.)`]),
+tr('tr12','science','macro',`Two amino acids join to form a dipeptide.`,[`They join by dehydration synthesis (condensation).`,`A water molecule is used up to form the bond.`,`The new bond is a peptide bond.`],1,[`Condensation <b>releases</b> H₂O. Hydrolysis is the one that <b>uses</b> water to break bonds.`]),
+tr('tr13','science','macro',`Your stomach digests a protein.`,[`Protein → amino acids.`,`This is hydrolysis.`,`Each bond broken releases a molecule of water.`],2,[`Hydrolysis = "water splitting": water is <b>added/used</b> to break each peptide bond.`]),
+tr('tr14','science','macro',`How an enzyme works.`,[`Enzymes speed up reactions by raising the activation energy.`,`The substrate binds at the active site.`,`Boiling denatures the enzyme, so it stops working.`],0,[`Enzymes <b>lower</b> activation energy.`]),
+tr('tr15','science','cycle',`Nondisjunction during meiosis.`,[`A chromosome pair fails to separate in meiosis.`,`A gamete with 24 chromosomes fertilizes a normal egg (23).`,`The zygote has 47 chromosomes: monosomy.`],2,[`47 = 2n + 1 → <b>trisomy</b>. Monosomy is 2n − 1 = 45.`]),
+tr('tr16','science','membrane',`A cell is placed in a hypertonic solution.`,[`Hypertonic: more solute outside the cell.`,`Water moves into the cell.`,`The cell swells.`],1,[`Water moves toward more solute → <b>out</b> of the cell → it shrinks.`]),
+tr('tr17','science','resp',`The three stages of cellular respiration.`,[`Glycolysis: cytoplasm, net 2 ATP.`,`Krebs cycle: mitochondrial matrix, releases CO₂.`,`ETC: CO₂ is the final electron acceptor.`],2,[`<b>Oxygen</b> is the final electron acceptor; it becomes H₂O.`]),
+tr('tr18','science','water',`Blood stays near pH 7.4 during exercise.`,[`Exercise adds acid (H⁺) to the blood.`,`The bicarbonate buffer absorbs the extra H⁺.`,`So blood pH stays roughly stable.`],3,[`All correct: a buffer <b>resists changes in pH</b> by absorbing extra H⁺ or OH⁻.`])
+];
+
+/* ---------- state ---------- */
+const LS='finalsStudyHub.v1';
+const DEF=()=>({v:1,custom:{math:{notes:[],qs:[]},science:{notes:[],qs:[]},spanish:{notes:[],vocab:[],qs:[]}},done:{},mastered:{},flash:{},scores:{},hist:[],xp:0,streak:{n:0,last:''},att:[],sound:false,blitzBest:{}});
+const merge=(d,o)=>{for(const k in o){const a=d[k],b=o[k];if(b&&typeof b==='object'&&!Array.isArray(b)&&a&&typeof a==='object'&&!Array.isArray(a))merge(a,b);else d[k]=b}return d};
+let S=DEF();
+try{const raw=localStorage.getItem(LS);if(raw)S=merge(DEF(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const TABS=['overview','math','science','spanish'];
+const NAMES={overview:'Overview',math:'Math',science:'Science',spanish:'Spanish'};
+const ACC={overview:'#a3e635',math:'#a3e635',science:'#2dd4bf',spanish:'#fbbf24'};
+const SUBTITLE={math:'Integrated Math 1 · Modules 6–9',science:'9th Grade Honors Biology',spanish:'Your own units, vocab and quiz questions'};
+const UI={tab:'overview',anim:true,gf:{math:'all',science:'all'},slide:0,search:'',pq:'week',sub:{math:'guide',science:'guide',spanish:'guide'},open:{'n7.5':1,'sn-water':1},qset:{},deck:{science:{i:0,only:false,unit:'all'},spanish:{i:0,only:false,unit:'all'}}};
+const QZ={math:null,science:null,spanish:null};
+
+/* ---------- content access ---------- */
+const topicsOf=s=>s==='math'?MATH_TOPICS:s==='science'?SCI_TOPICS:Object.fromEntries(spUnits().map(u=>[u,u]));
+const spUnits=()=>{const c=S.custom.spanish;return[...new Set([...c.notes,...c.vocab,...c.qs].map(x=>x.topic||'General'))]};
+const isPlain=q=>!!q.custom;
+const hx=(q,s)=>isPlain(q)?esc(s).replace(/\n/g,'<br>'):s;
+function vocabQs(){const out=[];for(const v of S.custom.spanish.vocab){const en=v.en.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean),es=v.es.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean);out.push({id:'v'+v.id+'a',topic:v.topic||'General',d:1,t:'in',q:'Translate to English: '+v.es,a:en,show:v.en,s:['"'+v.es+'" means "'+v.en+'".'],custom:1,vocab:1});out.push({id:'v'+v.id+'b',topic:v.topic||'General',d:1,t:'in',q:'Translate to Spanish: '+v.en,a:es,show:v.es,s:['"'+v.en+'" in Spanish is "'+v.es+'". Accents are optional when you type.'],custom:1,vocab:1})}return out}
+const allQs=s=>s==='math'?[...MATH_QS,...S.custom.math.qs]:s==='science'?[...SCI_QS,...S.custom.science.qs]:[...S.custom.spanish.qs,...vocabQs()];
+const notesOf=s=>s==='math'?MATH_NOTES:s==='science'?SCI_NOTES:[];
+function filters(s){
+ if(s==='math')return[['all','Mixed Finals Practice (Modules 6–9)',()=>1],['75','Lesson 7-5 Only',q=>q.topic==='7.5'],['75up','Lesson 7-5 & After',q=>parseFloat(q.topic)>=7.5],['m6','Module 6 · Inequalities',q=>q.topic[0]==='6'],['m7','Module 7 · Systems',q=>q.topic[0]==='7'],['m8','Module 8 · Exponentials & Sequences',q=>q.topic[0]==='8'],['m9','Module 9 · Statistics',q=>q.topic[0]==='9'],...Object.entries(MATH_TOPICS).map(([k,v])=>['t'+k,'Lesson '+v,q=>q.topic===k]),['mine','My custom questions',q=>q.custom]];
+ if(s==='science')return[['all','Mixed Finals Practice (all units)',()=>1],['cr','Cells & Respiration',q=>['cells','membrane','resp'].includes(q.topic)],['bio','Biochemistry (Water + Macromolecules)',q=>['water','macro'].includes(q.topic)],...Object.entries(SCI_TOPICS).map(([k,v])=>['t'+k,v,q=>q.topic===k]),['mine','My custom questions',q=>q.custom]];
+ return[['all','Mixed practice (everything)',()=>1],['vocab','Vocab translation only',q=>q.vocab],['mine','My quiz questions only',q=>!q.vocab],...spUnits().map(u=>['u:'+u,'Unit: '+u,q=>q.topic===u])];
+}
+const ansText=q=>q.t==='mc'?q.c[q.a]:(q.show!=null?(isPlain(q)?esc(q.show):q.show):Array.isArray(q.a)?esc(q.a[0]):q.a);
+const topicLabel=(s,k)=>(topicsOf(s)[k])||k||'General';
+
+/* ---------- answer checking ---------- */
+const norm=v=>String(v).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[¡!¿?.]+$/g,'').replace(/[¡¿!?]/g,'').trim().replace(/\s+/g,' ').replace(/^(the|a|an|to|el|la|los|las|un|una|unos|unas) /,'');
+const toNum=v=>{let t=String(v).replace(/[$,%\s]/g,'').replace(/[−–]/g,'-').replace(/^[a-z]+(_?\d+)?=/i,'');const f=t.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(f)return +f[1]/+f[2];return t!==''&&isFinite(+t)?+t:NaN};
+function check(q,val){
+ if(!String(val).trim())return false;
+ if(typeof q.a==='number'){const n=toNum(val);return !isNaN(n)&&Math.abs(n-q.a)<=(q.tol!=null?q.tol:0.01)}
+ const v=norm(val),vs=v.replace(/\s/g,'');
+ return q.a.some(x=>{const a=norm(x);if(a===v||a.replace(/\s/g,'')===vs||a.replace(/s$/,'')===v.replace(/s$/,''))return true;const na=toNum(x),nv=toNum(val);return !isNaN(na)&&!isNaN(nv)&&Math.abs(na-nv)<=0.01});
+}
+
+/* ---------- progress ---------- */
+function prog(s){
+ const notes=[...notesOf(s),...S.custom[s].notes];
+ const qs=allQs(s);
+ const nd=notes.filter(n=>S.done[n.id]).length, qm=qs.filter(q=>S.mastered[q.id]).length;
+ const best=Object.values(S.scores).filter(x=>x.subj===s).reduce((m,x)=>Math.max(m,x.best),-1);
+ return{nt:notes.length,nd,qt:qs.length,qm,best};
+}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ---------- views ---------- */
+function dockHTML(){return TABS.map(t=>`<button class="app${UI.tab===t?' on':''}" data-act="tab" data-tab="${t}" aria-label="${NAMES[t]}"><span class="tip">${NAMES[t]}</span><span class="sq ${t}">${ICON[t]}</span><span class="dot"></span></button>`).join('')}
+/* ---------- XP, streak, sound ---------- */
+const LV=250,lvl=()=>1+Math.floor(S.xp/LV);
+const dayStr=o=>new Date(Date.now()-(o||0)*864e5).toDateString();
+const streakNow=()=>S.streak.last===dayStr()||S.streak.last===dayStr(1)?S.streak.n:0;
+function touchStreak(){if(S.streak.last===dayStr())return;S.streak.n=S.streak.last===dayStr(1)?S.streak.n+1:1;S.streak.last=dayStr()}
+function award(n){const L=lvl();S.xp+=n;touchStreak();save();const c=$('#xpchip');if(c){c.outerHTML=xpHTML();$('#xpchip').classList.add('bump')}if(lvl()>L){toast('Level up — you reached Level '+lvl());beep(2)}}
+let AC;function beep(k){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,f=k===2?[523,659,784]:k?[587,784]:[220,175],o=AC.createOscillator(),g=AC.createGain(),d=.09*f.length+.1;o.type='sine';f.forEach((v,i)=>o.frequency.setValueAtTime(v,t+i*.08));g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 3c.5 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.6 1.4-3.9 2.3-5.6.6 1.3 1.3 2 2.2 2.4C11.6 8 11.2 5.5 12 3z"/></svg>';
+const xpHTML=()=>`<div class="xpchip" id="xpchip" title="${S.xp} XP total"><span class="fl">${FLAME}${streakNow()}</span><span>Lv ${lvl()}</span><span class="xpbar"><i style="width:${S.xp%LV/LV*100}%"></i></span><span class="tiny">${S.xp%LV}/${LV}</span></div>`;
+function topHTML(){return `<div class="tb"><button class="brand" data-act="tab" data-tab="overview" aria-label="Final Form home"><span class="logo">${LOGO}</span><span class="wm">Final<i>/</i>Form</span></button>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search notes & topics…" value="${esc(UI.search)}" aria-label="Search notes" autocomplete="off"></label>
+<div class="seg sm" role="tablist" aria-label="Subject">${TABS.map((t,i)=>`<button role="tab" aria-selected="${UI.tab===t}" class="${UI.tab===t?'on':''}" data-act="tab" data-tab="${t}"><small>0${i+1}</small>${NAMES[t]}</button>`).join('')}</div>
+${xpHTML()}
+<div class="row" style="gap:6px"><button class="btn sm pri" data-act="add" data-s="${UI.tab==='overview'?'math':UI.tab}">+ Add</button><button class="btn sm" data-act="export">Export</button><button class="btn sm" data-act="import">Import</button><button class="btn sm ghost" data-act="sound" aria-pressed="${!!S.sound}">${S.sound?'Sound on':'Sound off'}</button></div></div>`}
+
+/* ---------- hero, strip, bento ---------- */
+const ART={
+ sys:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)"/></pattern></defs><rect width="400" height="260" fill="url(#gp)"/><path d="M0 260L400 20V260Z" fill="rgba(163,230,53,.14)"/><path d="M0 0L400 240V0Z" fill="rgba(251,191,36,.11)"/><path d="M200 140L400 20V240Z" fill="rgba(45,212,191,.22)"/><path d="M0 260L400 20" stroke="#a3e635" stroke-width="2.5"/><path d="M0 0L400 240" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="10 8"/><circle cx="300" cy="140" r="6" fill="#6fbf95"/><circle cx="200" cy="140" r="6" fill="none" stroke="#d98080" stroke-width="2"/></svg>`,
+ exp:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><path d="M0 230H400M40 0V260" stroke="rgba(255,255,255,.12)"/><path d="M0 222C120 220 200 210 260 170S350 60 400 0" fill="none" stroke="#a3e635" stroke-width="3"/><path d="M0 236H400" stroke="#fbbf24" stroke-dasharray="8 7" stroke-width="1.6"/>${[80,140,200,260,320].map((x,i)=>`<circle cx="${x}" cy="${[219,214,203,170,92][i]}" r="6" fill="#e6e8eb"/>`).join('')}</svg>`,
+ stat:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">${[30,60,95,120,100,70,40,22,10,6].map((h,i)=>`<rect x="${40+i*30}" y="${170-h}" width="24" height="${h}" rx="3" fill="rgba(163,230,53,${.12+h/600})"/>`).join('')}<path d="M70 215H130M250 215H310M70 203v24M310 203v24" stroke="#959ba5" stroke-width="2"/><rect x="130" y="197" width="120" height="36" rx="6" fill="rgba(163,230,53,.15)" stroke="#a3e635" stroke-width="2"/><path d="M175 197v36" stroke="#e6e8eb" stroke-width="2.5"/><circle cx="370" cy="215" r="6" fill="#d98080"/></svg>`,
+ bio:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><ellipse cx="250" cy="130" rx="150" ry="84" fill="rgba(45,212,191,.09)" stroke="#2dd4bf" stroke-width="2.5"/><ellipse cx="250" cy="130" rx="130" ry="66" fill="none" stroke="rgba(45,212,191,.5)" stroke-width="1.5"/><path d="M135 130c15-40 25 40 40 0s25 40 40 0 25 40 40 0 25 40 40 0 25 40 40 0" fill="none" stroke="#2dd4bf" stroke-width="2"/>${[[150,90],[330,170],[210,185],[300,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fbbf24" opacity=".7"/>`).join('')}</svg>`,
+ trap:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">${[50,105,160].map((y,i)=>`<rect x="140" y="${y}" width="230" height="40" rx="10" fill="rgba(255,255,255,.04)" stroke="${i===1?'#d98080':'rgba(255,255,255,.15)'}" stroke-width="2"/><path d="M160 ${y+20}h${[150,120,170][i]}" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle cx="345" cy="125" r="14" fill="none" stroke="#d98080" stroke-width="3"/><path d="M355 135l14 14" stroke="#d98080" stroke-width="4" stroke-linecap="round"/></svg>`,
+ spa:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect x="150" y="50" width="200" height="130" rx="18" fill="rgba(251,191,36,.08)" stroke="#fbbf24" stroke-width="2.5"/><rect x="190" y="90" width="200" height="130" rx="18" fill="#17191e" stroke="rgba(251,191,36,.5)" stroke-width="2"/><path d="M230 140h110M230 170h70" stroke="rgba(255,255,255,.2)" stroke-width="6" stroke-linecap="round"/></svg>`
+};
+function slidesFor(t){
+ const mm=k=>{const q=allQs('math').filter(x=>String(x.topic).startsWith(k));return pct(q.filter(x=>S.mastered[x.id]).length,q.length)};
+ const sp=prog('science');
+ const A={
+  s75:{eye:'Featured · Module 7',title:'Lesson 7-5 · Systems of Linear Inequalities',badges:['★ Top priority','Finals','Math · '+mm('7.5')+'% mastered'],syn:'The answer is the double-shaded overlap. Solid-line points can count; dashed-line points never do.',acts:[['goex','Jump to 7-5 Grapher',1,'math','g75'],['blitz','Start Blitz Quiz',0,'math']],art:ART.sys},
+  sexp:{eye:'Module 8',title:'Exponentials & Geometric Sequences',badges:['★ High yield',mm('8')+'% mastered','8-1 to 8-6'],syn:'Growth vs. decay, asymptote y = k, compound interest, and geometric sequences as dots on a curve.',acts:[['goex','Open Sequence Explorer',1,'math','gexp'],['quizf','Quiz Module 8',0,'math','m8']],art:ART.exp},
+  sstat:{eye:'Module 9',title:'Statistics, Spread & Outliers',badges:['★ High yield',mm('9')+'% mastered','9-1 to 9-7'],syn:'Mean vs. median, IQR fences, box plots and two-way tables. Add an outlier and watch the mean run.',acts:[['goex','Open Outlier Sandbox',1,'math','gout'],['quizf','Quiz Module 9',0,'math','m9']],art:ART.stat},
+  sbio:{eye:'Honors Biology',title:'Cellular Respiration & the Cell',badges:['★ Finals core',sp.qm+' / '+sp.qt+' mastered','6 units'],syn:'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~36 ATP — plus buffers, enzymes, transport and the protein pathway.',acts:[['go','Open Biology Guide',1,'science','guide'],['blitz','Start Blitz Quiz',0,'science']],art:ART.bio},
+  sgen:{eye:'Honors Biology · Unit 6',title:'Cell Cycle & Nondisjunction',badges:['★ Trap-heavy','Monosomy 2n − 1','Trisomy 2n + 1'],syn:'SA:V ratio, PMAT, cytokinesis, and what happens when chromosomes fail to separate.',acts:[['quizf','Quiz Cell Cycle',1,'science','tcycle'],['trap','Spot the Trap',0,'science']],art:ART.bio},
+  strap:{eye:'New mode',title:'Spot the Trap',badges:['★ '+TRAPS.length+' traps','Math + Bio','Worked solutions'],syn:'Worked solutions with one planted mistake — a missed sign flip, a dashed-line point, hydrolysis vs. condensation.',acts:[['trap','Math traps',1,'math'],['trap','Biology traps',0,'science']],art:ART.trap},
+  sspa:{eye:'Spanish',title:'Build your Spanish deck',badges:['Empty — ready for you','Vocab → flashcards','Auto quizzes'],syn:'Paste a vocab list or add notes and questions. Vocab becomes flashcards and translation quizzes.',acts:[['add','+ Add Note / Vocab',1,'spanish','vocab'],['add','+ Add Quiz Question',0,'spanish','q']],art:ART.spa}
+ };
+ return({overview:['s75','sbio','strap'],math:['s75','sexp','sstat'],science:['sbio','sgen','strap'],spanish:['sspa']})[t].map(k=>A[k]);
+}
+function heroHTML(t){const sl=slidesFor(t),k=UI.slide%sl.length;
+ return `<section class="hero rise" style="--i:0" aria-roledescription="carousel" aria-label="Featured">${sl.map((x,i)=>`<div class="hslide${i===k?' on':''}" aria-hidden="${i!==k}"><div class="hart">${x.art}</div><div class="hc"><div class="eyebrow">${x.eye}</div><h1>${x.title}</h1><div class="badges">${x.badges.slice(0,2).map((b,j)=>`<span class="bdg${j?'':' star'}">${b}</span>`).join('')}</div><p class="syn">${x.syn}</p><div class="row">${x.acts.map(([a,l,p,s,v])=>`<button class="btn${p?' pri':''}" data-act="${a}" data-s="${s||''}" data-v="${v||''}" data-k="${v||''}"${i!==k?' tabindex="-1"':''}>${l}</button>`).join('')}</div></div></div>`).join('')}${sl.length>1?`<div class="hdots">${sl.map((_,i)=>`<button data-act="slide" data-i="${i}" class="${i===k?'on':''}" aria-label="Show slide ${i+1}"><span></span></button>`).join('')}</div>`:''}</section>`}
+function setSlide(i){UI.slide=i;$$('.hslide').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-hidden',j!==i);e.querySelectorAll('button').forEach(b=>b.tabIndex=j===i?0:-1)});$$('.hdots button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+const TIPS=['Dashed line = excluded. Solid line = included, but only inside the other region.','Multiplying or dividing by a negative? Flip the sign first.','Condensation builds and releases water; hydrolysis breaks and uses water.','Monosomy = 2n − 1 = 45. Trisomy = 2n + 1 = 47.','Skewed data or outliers? Report the median and IQR, not the mean.','|x| < negative → no solution. |x| > negative → all real numbers.','Hypertonic outside → water leaves → the cell shrinks.','Compound interest: divide r by n and multiply t by n.'];
+function stripHTML(){const n=streakNow();return `<div class="strip rise" style="--i:1" role="note"><b class="tag">${n?n+'-day streak':'Finals focus'}</b><span>${n?'':'Answer one question today to start a streak. '}${TIPS[new Date().getDate()%TIPS.length]}</span></div>`}
+const ALLT=()=>[...Object.entries(MATH_TOPICS).map(([k,v])=>({s:'math',k,l:v,nid:'n'+k,hot:+k>=7.5})),...Object.entries(SCI_TOPICS).map(([k,v])=>({s:'science',k,l:v,nid:'sn-'+k,hot:false}))];
+function pqList(){const win={day:864e5,week:7*864e5,all:Infinity}[UI.pq],now=Date.now(),att=S.att.filter(a=>now-a.at<=win);
+ return ALLT().map(t=>{const a=att.filter(x=>x.s===t.s&&x.k===t.k),miss=a.filter(x=>!x.ok).length,acc=a.length?(a.length-miss)/a.length:null;
+  return{...t,n:a.length,acc,score:miss*2+(acc==null?1.5:(1-acc)*4)+(S.done[t.nid]?0:1)+(t.k==='7.5'?3:t.hot?1:0)}}).sort((a,b)=>b.score-a.score).slice(0,6)}
+function pqHTML(){return `<div class="card rise" style="--i:4"><div class="row between"><h3>Priority Queue</h3><div class="pills" role="group" aria-label="Time window">${[['day','Today'],['week','Week'],['all','All-Time']].map(([k,l])=>`<button class="pillb${UI.pq===k?' on':''}" data-act="pq" data-k="${k}" aria-pressed="${UI.pq===k}">${l}</button>`).join('')}</div></div><p class="desc" style="margin-top:6px">Your weakest, highest-weight topics first.</p>
+ <div class="pq">${pqList().map((t,i)=>`<div class="pq-row" style="--ac:${ACC[t.s]}"><span class="rank">${i+1}</span><div><b style="font-size:15px">${t.l}</b><div class="tiny">${NAMES[t.s]} · ${t.n?Math.round(t.acc*100)+'% of '+t.n+' answered':'not quizzed yet'}</div></div><button class="btn sm pri" data-act="quizf" data-s="${t.s}" data-v="t${t.k}">Quiz</button></div>`).join('')}</div></div>`}
+function vOverview(){
+ const P={math:prog('math'),science:prog('science'),spanish:prog('spanish')};
+ const tn=P.math.nt+P.science.nt+P.spanish.nt, td=P.math.nd+P.science.nd+P.spanish.nd;
+ const qt=P.math.qt+P.science.qt+P.spanish.qt, qm=P.math.qm+P.science.qm+P.spanish.qm;
+ const recent=S.hist.slice(0,6), acc=recent.length?Math.round(recent.reduce((a,h)=>a+h.c/h.t,0)/recent.length*100):null;
+ const overall=Math.round((pct(td,tn)+pct(qm,qt))/2),C=2*Math.PI*54;
+ const subj=(s,i)=>{const p=P[s];return `<div class="card lift rise" style="--i:${i};--ac:${ACC[s]}">
+  <div class="row" style="gap:12px;margin-bottom:12px"><button class="sq ${s}" data-act="tab" data-tab="${s}" aria-label="Open ${NAMES[s]}">${ICON[s]}</button><div><h3>${NAMES[s]}</h3><div class="tiny">${SUBTITLE[s]}</div></div></div>
+  ${s==='spanish'&&!p.nt&&!p.qt?`<p class="desc">Empty for now — add vocab, notes or questions when you're ready.</p><div class="push" style="padding-top:14px"><button class="btn pri sm" data-act="add" data-s="spanish">+ Add Spanish material</button></div>`:`
+  <div class="small row between"><span class="mute">Topics reviewed</span><b>${p.nd}/${p.nt}</b></div><div class="bar" style="margin:6px 0 10px"><i data-w="${pct(p.nd,p.nt)}"></i></div>
+  <div class="small row between"><span class="mute">Questions mastered</span><b>${p.qm}/${p.qt}</b></div><div class="bar" style="margin:6px 0 12px"><i data-w="${pct(p.qm,p.qt)}"></i></div>
+  <div class="row between push" style="padding-top:4px"><span class="tiny">Best: ${p.best<0?'—':p.best+'%'}${S.blitzBest[s]?' · Blitz '+S.blitzBest[s]:''}</span><div class="row" style="gap:6px"><button class="btn sm" data-act="go" data-s="${s}" data-v="guide">Study</button><button class="btn pri sm" data-act="go" data-s="${s}" data-v="quiz">Quiz</button></div></div>`}</div>`};
+ return heroHTML('overview')+stripHTML()+`<div class="bento"><div class="stack" style="margin-top:0">
+  <div class="row between rise" style="--i:2"><h3>Quick resume</h3><span class="tiny">${esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</span></div>
+  <div class="qgrid">${subj('math',3)}${subj('science',4)}${subj('spanish',5)}
+   <div class="card rise" style="--i:6;justify-content:center"><div class="row" style="gap:14px;flex-wrap:nowrap"><svg class="ring" viewBox="0 0 132 132" style="width:104px;height:104px"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-overall/100)}"/><text x="66" y="64" text-anchor="middle" fill="#e6e8eb" font-size="28" font-weight="700">${overall}%</text><text x="66" y="86" text-anchor="middle" fill="#959ba5" font-size="12">finals ready</text></svg>
+   <div class="small" style="display:grid;gap:4px"><span><b>${td}/${tn}</b> <span class="mute">topics</span></span><span><b>${qm}/${qt}</b> <span class="mute">mastered</span></span><span><b>${S.hist.length}</b> <span class="mute">quizzes</span></span><span><b>${acc==null?'—':acc+'%'}</b> <span class="mute">recent acc.</span></span></div></div></div></div>
+  <div class="qgrid">
+   <div class="card rise" style="--i:7"><h3 style="margin-bottom:10px">Recent quizzes</h3>${recent.length?recent.map(h=>`<div class="hist" style="--ac:${ACC[h.subj]};grid-template-columns:minmax(0,1fr) 60px 40px"><div class="tiny" style="color:var(--ink)"><b>${NAMES[h.subj]}</b> · ${esc(h.label)}</div><div class="bar"><i data-w="${pct(h.c,h.t)}"></i></div><b style="text-align:right">${pct(h.c,h.t)}%</b></div>`).join(''):`<p class="desc" style="margin-bottom:12px">No quizzes yet — your latest attempts show here.</p><button class="btn pri sm" data-act="quizf" data-s="math" data-v="75" style="--ac:var(--math)">Start with 7-5</button>`}</div>
+   <div class="card rise" style="--i:8"><h3>Data Vault</h3><p class="desc" style="margin-top:6px">Everything is saved in this browser. Back it up anytime.</p><div class="row" style="margin-top:10px;gap:6px"><button class="btn pri sm" data-act="export">Export JSON</button><button class="btn sm" data-act="import">Import JSON</button><button class="btn danger sm" data-act="reset">Reset Defaults</button></div>
+   <p class="tiny" style="margin-top:10px">${S.custom.math.notes.length+S.custom.science.notes.length+S.custom.spanish.notes.length} custom notes · ${S.custom.spanish.vocab.length} vocab · ${S.custom.math.qs.length+S.custom.science.qs.length+S.custom.spanish.qs.length} custom questions</p></div></div>
+ </div><div class="stack" style="margin-top:0">${pqHTML()}
+  <div class="card rise" style="--i:5;--ac:#b6a27a"><div class="row between"><h3>Level ${lvl()}</h3><span class="tiny">${S.xp} XP total</span></div><div class="bar" style="margin:12px 0 8px"><i data-w="${S.xp%LV/LV*100}"></i></div><p class="desc">${LV-S.xp%LV} XP to Level ${lvl()+1}. Earn 10 per correct answer.</p>
+  <div class="sgrid" style="margin-top:12px"><div><small>Streak</small><b>${streakNow()} day${streakNow()===1?'':'s'}</b></div><div><small>Blitz best</small><b>${Math.max(0,...Object.values(S.blitzBest))}</b></div></div></div>
+ </div></div>`;
+}
+function subHead(s,tabs){
+ return heroHTML(s)+stripHTML()+`<div class="top rise" style="--i:2;margin-bottom:16px"><div class="subhead"><span class="sq ${s}">${ICON[s]}</span><div><div class="eyebrow" style="margin-bottom:2px">${SUBTITLE[s]}</div><h2>${NAMES[s]}</h2></div></div>
+ <div class="row">${tabs?`<div class="seg" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${UI.sub[s]===k}" class="${UI.sub[s]===k?'on':''}" data-act="sub" data-s="${s}" data-v="${k}">${l}</button>`).join('')}</div>`:''}<button class="btn pri" data-act="add" data-s="${s}">+ Add</button></div></div>`;
+}
+function vSearch(){
+ const q=UI.search.toLowerCase().trim(),hits=[];
+ for(const s of ['math','science','spanish'])for(const n of [...notesOf(s),...S.custom[s].notes]){const title=n.title||topicLabel(s,n.topic),txt=title+' — '+(n.custom?n.body:plain(n.html)),i=txt.toLowerCase().indexOf(q);if(i>=0)hits.push({s,n,title,snip:txt.slice(Math.max(0,i-40),i+100)})}
+ const qn=['math','science','spanish'].reduce((a,s)=>a+allQs(s).filter(x=>plain(String(x.q)).toLowerCase().includes(q)).length,0);
+ return `<div class="row between rise" style="--i:0;margin-bottom:14px"><h2>Results for “${esc(UI.search.trim())}”</h2><button class="btn sm" data-act="clrsearch">Clear search</button></div>
+ <div class="ggrid">${hits.map((h,i)=>`<button class="card lift rise sres" style="--i:${i+1};--ac:${ACC[h.s]}" data-act="open" data-s="${h.s}" data-id="${h.n.id}"><span class="pill">${NAMES[h.s]}</span><b>${esc(h.title)}</b><span class="tiny">…${esc(h.snip)}…</span></button>`).join('')||'<p class="mute">No notes match.</p>'}</div>
+ ${qn?`<p class="mute" style="margin-top:16px">${qn} quiz question${qn>1?'s':''} also mention this.</p>`:''}`;
+}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function vSubject(s){
+ if(s==='spanish'){const c=S.custom.spanish;if(!c.notes.length&&!c.vocab.length&&!c.qs.length)return subHead(s)+`<div class="card empty rise" style="--i:1"><span class="sq spanish lg">${ICON.spanish}</span><h2>Your Spanish section is empty</h2><p class="mute" style="max-width:480px;margin:10px auto 22px">Add a unit's vocab (paste a whole list at once), notes, or your own quiz questions. Vocab turns into flashcards and translation quizzes automatically.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="add" data-s="spanish" data-k="vocab">+ Add Note / Vocab</button><button class="btn" data-act="add" data-s="spanish" data-k="q">+ Add Quiz Question</button></div></div>`}
+ const tabs=s==='math'?[['guide','Study Guide'],['explore','Explorers'],['quiz','Self-Quiz']]:s==='science'?[['guide','Study Guide'],['cards','Flashcards'],['quiz','Self-Quiz']]:[['guide','Notes & Vocab'],['cards','Flashcards'],['quiz','Self-Quiz']];
+ const v=UI.sub[s];
+ let body='';
+ if(v==='guide')body=s==='spanish'?vSpanishGuide():vGuide(s);
+ else if(v==='explore')body=vExplore();
+ else if(v==='cards')body=`<div id="deck" class="rise" style="--i:1">${deckHTML(s)}</div>`;
+ else body=`<div id="qz-${s}" class="rise" style="--i:1">${quizHTML(s)}</div>`;
+ return subHead(s,tabs)+body;
+}
+function accHTML(s,n,i){
+ const open=UI.open[n.id],done=S.done[n.id];
+ const title=n.title||topicLabel(s,n.topic),pv=n.custom?n.body:plain(n.idea||n.html);
+ return `<section class="card acc rise${open?' open':''}" style="--i:${i};--ac:${ACC[s]}" data-id="${n.id}"><div class="acc-h"><button class="acc-t" data-act="acc" aria-expanded="${!!open}">${CHEV}<span><b>${esc(title)}</b><span class="row" style="gap:6px;margin-top:${n.hot||n.custom?4:0}px">${n.hot?'<span class="pill">★ High priority</span>':''}${n.custom?'<span class="pill gray">Mine</span>':''}</span></span></button><button class="chk${done?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${done?'Reviewed':'Mark reviewed'}</button></div><div class="prev">${esc(pv.slice(0,170))}</div><div class="acc-b"><div class="acc-in"><div class="notes">${n.custom?esc(n.body).replace(/\n/g,'<br>')+`<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delnote" data-s="${s}" data-id="${n.id}">Delete note</button></div>`:n.html}</div></div></div></section>`;
+}
+const GPILLS={math:[['all','All'],['6','Module 6'],['7','Module 7'],['8','Module 8'],['9','Module 9'],['75up','★ 7-5 & after']],science:[['all','All'],...Object.entries(SCI_TOPICS).map(([k,v])=>[k,v.split(/,| & /)[0]])]};
+const gmatch=(s,n,f)=>f==='all'||(s==='math'?(f==='75up'?parseFloat(n.topic)>=7.5:String(n.topic)[0]===f):n.topic===f);
+function featHTML(){return `<section class="card feat rise" style="--i:3;--ac:var(--math)"><div><span class="pill">★ Featured · highest priority</span><h2 style="margin:10px 0 6px">Lesson 7-5 · Systems of Linear Inequalities</h2><p class="mute">Overlap = solution. Points on a solid line inside the other region count; points on a dashed line never do.</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="goex" data-s="math" data-v="g75">Launch 7-5 Grapher</button><button class="btn" data-act="quizf" data-s="math" data-v="75">Quiz 7-5</button><button class="btn ghost" data-act="open" data-s="math" data-id="n7.5">Read the notes</button></div></div><div class="fart">${ART.sys}</div></section>`}
+function vGuide(s){
+ const f=UI.gf[s]||'all',all=[...notesOf(s),...S.custom[s].notes],notes=all.filter(n=>gmatch(s,n,f));let i=4;
+ return `<div class="pills rise" style="--i:3;margin-bottom:14px" role="group" aria-label="Filter notes">${GPILLS[s].map(([k,l])=>`<button class="pillb${f===k?' on':''}" data-act="gf" data-s="${s}" data-k="${k}" aria-pressed="${f===k}">${l} <span class="cnt">${all.filter(n=>gmatch(s,n,k)).length}</span></button>`).join('')}</div>
+ <div class="ggrid">${s==='math'&&['all','7','75up'].includes(f)?featHTML():''}${notes.map(n=>accHTML(s,n,i++)).join('')||'<p class="mute">No notes in this filter.</p>'}</div>`;
+}
+function vSpanishGuide(){
+ const c=S.custom.spanish;let i=1;
+ const units=spUnits();
+ return `<div class="stack">${units.map(u=>{const vs=c.vocab.filter(v=>(v.topic||'General')===u),ns=c.notes.filter(n=>(n.topic||'General')===u),qn=c.qs.filter(q=>(q.topic||'General')===u).length;return `<div class="card rise" style="--i:${i++}"><div class="row between" style="margin-bottom:10px"><h3>${esc(u)}</h3><span class="tiny">${vs.length} words · ${ns.length} notes · ${qn} questions</span></div>
+ ${ns.map(n=>`<div class="ex"><div class="row between"><b>${esc(n.title)}</b><div class="row" style="gap:6px"><button class="chk${S.done[n.id]?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${S.done[n.id]?'Reviewed':'Mark reviewed'}</button><button class="btn sm ghost" data-act="delnote" data-s="spanish" data-id="${n.id}" aria-label="Delete note">${XS}</button></div></div><div style="margin-top:6px">${esc(n.body).replace(/\n/g,'<br>')}</div></div>`).join('')}
+ ${vs.length?`<table class="vt"><thead><tr><th>Español</th><th>English</th><th></th></tr></thead><tbody>${vs.map(v=>`<tr><td><b>${esc(v.es)}</b></td><td>${esc(v.en)}</td><td><button class="btn sm ghost" data-act="delvocab" data-id="${v.id}" aria-label="Delete word">${XS}</button></td></tr>`).join('')}</tbody></table>`:''}
+ </div>`}).join('')}</div>`;
+}
+
+/* ---------- explorers ---------- */
+const G={m1:1,b1:0,o1:'>',m2:-1,b2:4,o2:'<=',pts:[]};
+const E={a:2,b:1.5,h:0,k:0,n:6,seq:true};
+let OD=[58,60,61,62,63,64,65,66,68,70];
+const OPS=[['<','<'],['<=','≤'],['>','>'],['>=','≥']];
+const opSym=o=>({'<':'<','<=':'≤','>':'>','>=':'≥'})[o];
+function fmtLine(m,b,op){let s='y '+opSym(op)+' ';const mm=m===0?'':m===1?'x':m===-1?'−x':minus(m)+'x';s+=mm;if(m===0)s+=minus(b);else if(b>0)s+=' + '+b;else if(b<0)s+=' − '+(-b);return s}
+const sat=(op,v)=>op==='<'?v<-1e-9:op==='<='?v<=1e-9:op==='>'?v>1e-9:v>=-1e-9;
+function slider(id,lab,min,max,step,val,grp){return `<div class="sl"><b>${lab}</b><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-in="${grp}" data-k="${id.slice(2)}"><output id="${id}o">${minus(val)}</output></div>`}
+function vExplore(){
+ return `<div class="stack">
+ <div class="card rise" id="g75" style="--i:1"><div class="row between" style="margin-bottom:6px"><h3>7-5 Systems of Inequalities Grapher</h3><span class="pill">High priority</span></div><p class="mute small" style="margin-bottom:14px">Set two inequalities. Blue and amber show each one's shading; the green overlap is the solution set. Tap the graph or type a point to test it.</p>
+ <div class="g2"><div><canvas id="sysCv" aria-label="Graph of the two inequalities"></canvas></div>
+ <div class="stack" style="margin-top:0">
+  ${[1,2].map(n=>`<div class="ib c${n}"><div class="row between" style="margin-bottom:6px"><b>Inequality ${n}</b><span class="eq" id="eq${n}">${fmtLine(G['m'+n],G['b'+n],G['o'+n])}</span></div>
+   <div class="row" style="margin-bottom:6px"><span class="mute small">y</span><select id="sxo${n}" data-in="sys" data-k="o${n}" style="width:auto;min-height:40px">${OPS.map(([v,l])=>`<option value="${v}"${G['o'+n]===v?' selected':''}>${l}</option>`).join('')}</select><span class="tiny">${'mx + b'}</span></div>
+   ${slider('sxm'+n,'m',-5,5,.5,G['m'+n],'sys')}${slider('sxb'+n,'b',-8,8,1,G['b'+n],'sys')}</div>`).join('')}
+  <div class="row" style="gap:6px"><span class="tiny">Presets:</span><button class="btn sm" data-act="preset" data-p="0">Notes example</button><button class="btn sm" data-act="preset" data-p="1">No solution</button><button class="btn sm" data-act="preset" data-p="2">Workout plan</button></div>
+  <div class="ib"><b>Test a point</b><form id="ptForm" class="row" style="margin-top:8px;gap:8px"><input type="number" step="any" id="ptx" placeholder="x" style="width:84px" aria-label="x"><input type="number" step="any" id="pty" placeholder="y" style="width:84px" aria-label="y"><button class="btn pri sm" type="submit">Test</button><button class="btn sm" type="button" data-act="clearpts">Clear</button></form><div id="sysOut" class="res small" style="margin-top:10px"><span class="mute">Tip: points on a dashed line never count; points on a solid line count only if they're inside the other region too.</span></div></div>
+ </div></div></div>
+ <div class="card rise" id="gexp" style="--i:2"><h3>Exponential &amp; Geometric Sequence Explorer</h3><p class="mute small" style="margin-bottom:14px">f(x) = a · b<sup>x − h</sup> + k drawn as a continuous curve; the dots are the discrete sequence terms at n = 1, 2, 3, …</p>
+ <div class="g2"><div><canvas id="expCv" aria-label="Exponential curve and sequence points"></canvas></div>
+ <div class="stack" style="margin-top:0"><div class="ib">${slider('exa','a',-4,4,.5,E.a,'exp')}${slider('exb','b / r',.1,3,.05,E.b,'exp')}${slider('exh','h',-4,4,1,E.h,'exp')}${slider('exk','k',-4,4,1,E.k,'exp')}${slider('exn','terms',3,10,1,E.n,'exp')}</div><div id="expOut" class="ib small"></div></div></div></div>
+ <div class="card rise" id="gout" style="--i:3"><h3>Live Outlier Sandbox</h3><p class="mute small" style="margin-bottom:14px">FPS samples from a 1080p benchmark. Add extreme values and watch the mean run away while the median and IQR hold steady. Tap a value to remove it.</p>
+ <div class="g2"><div class="stack" style="margin-top:0"><div id="odChips" class="datachips"></div>
+  <form id="odForm" class="row" style="gap:8px"><input type="number" step="any" id="odIn" placeholder="Add a value" style="width:150px" aria-label="Value to add"><button class="btn pri sm" type="submit">Add</button><button class="btn sm" type="button" data-act="odadd" data-v="240">+ Extreme high (240)</button><button class="btn sm" type="button" data-act="odadd" data-v="5">+ Extreme low (5)</button><button class="btn sm ghost" type="button" data-act="odreset">Reset</button></form>
+  <div id="boxSvg"></div></div>
+  <div class="stack" style="margin-top:0"><div id="odStats" class="sgrid"></div><div id="odVerdict" class="ib small"></div></div></div></div>
+ </div>`;
+}
+const fitCv=cv=>{const w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return{ctx,w,h}};
+function drawSys(){
+ const cv=$('#sysCv');if(!cv||!cv.clientWidth)return;
+ const {ctx,w,h}=fitCv(cv),R=10,X=x=>(x+R)/(2*R)*w,Y=y=>(R-y)/(2*R)*h;
+ const W=cv.width,H=cv.height,img=ctx.createImageData(W,H),p=img.data;let sx=0,sy=0,sn=0;
+ for(let j=0;j<H;j++){const y=R-(j+.5)/H*2*R;for(let i=0;i<W;i++){const x=(i+.5)/W*2*R-R,a=sat(G.o1,y-(G.m1*x+G.b1)),b=sat(G.o2,y-(G.m2*x+G.b2)),k=(j*W+i)*4;if(a&&b){p[k]=52;p[k+1]=211;p[k+2]=153;p[k+3]=78;sx+=x;sy+=y;sn++}else if(a){p[k]=96;p[k+1]=165;p[k+2]=250;p[k+3]=34}else if(b){p[k]=251;p[k+1]=191;p[k+2]=36;p[k+3]=30}}}
+ ctx.putImageData(img,0,0);
+ ctx.lineWidth=1;for(let g=-R;g<=R;g++){ctx.strokeStyle=g===0?'rgba(241,243,245,.55)':'rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(X(g),0);ctx.lineTo(X(g),h);ctx.moveTo(0,Y(g));ctx.lineTo(w,Y(g));ctx.stroke()}
+ ctx.fillStyle='#6b7280';ctx.font='11px Inter,system-ui';ctx.textAlign='center';for(let g=-R+2;g<R;g+=2){if(!g)continue;ctx.fillText(minus(g),X(g),Y(0)+14);ctx.textAlign='right';ctx.fillText(minus(g),X(0)-5,Y(g)+4);ctx.textAlign='center'}
+ [[G.m1,G.b1,G.o1,'#60a5fa'],[G.m2,G.b2,G.o2,'#fbbf24']].forEach(([m,b,o,c],n)=>{ctx.strokeStyle=c;ctx.lineWidth=2.5;ctx.setLineDash(o.length===1?[9,7]:[]);ctx.beginPath();ctx.moveTo(X(-R),Y(m*-R+b));ctx.lineTo(X(R),Y(m*R+b));ctx.stroke();ctx.setLineDash([]);
+  let lx=n?-R+2.2:R-2.2,ly=m*lx+b;if(Math.abs(ly)>R-1){ly=Math.sign(ly)*(R-1.3)*(n?1:1);lx=m?(ly-b)/m:lx}if(Math.abs(lx)<=R&&Math.abs(ly)<=R){ctx.font='600 13px Inter,system-ui';ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(n?'②':'①',X(lx),Y(ly)-8)}});
+ if(sn){const cx=sx/sn,cy=sy/sn;ctx.font='600 13px Inter,system-ui';const t='Solution region',tw=ctx.measureText(t).width;ctx.fillStyle='rgba(24,25,28,.82)';ctx.beginPath();ctx.roundRect(X(cx)-tw/2-9,Y(cy)-13,tw+18,24,8);ctx.fill();ctx.fillStyle='#34d399';ctx.textAlign='center';ctx.fillText(t,X(cx),Y(cy)+4)}
+ for(const pt of G.pts){const r=testPt(pt.x,pt.y);ctx.fillStyle=r.both?'#34d399':'#f87171';ctx.strokeStyle='#18191c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(pt.x),Y(pt.y),6,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#f1f3f5';ctx.font='600 12px Inter,system-ui';ctx.textAlign='left';ctx.fillText('('+minus(pt.x)+', '+minus(pt.y)+')',X(pt.x)+9,Y(pt.y)-8)}
+}
+function testPt(x,y){const v1=y-(G.m1*x+G.b1),v2=y-(G.m2*x+G.b2),a=sat(G.o1,v1),b=sat(G.o2,v2);return{a,b,both:a&&b,on1:Math.abs(v1)<1e-9,on2:Math.abs(v2)<1e-9}}
+function showPt(x,y){
+ const r=testPt(x,y),ln=(n,ok,on)=>{const o=G['o'+n],dashed=o.length===1;const lhs=minus(y),rhs=minus(r2(G['m'+n]*x+G['b'+n]));return `<div class="${ok?'okc':'noc'}">${ok?'✓':'✗'} Inequality ${n}: ${lhs} ${opSym(o)} ${rhs}${on?` — on the ${dashed?'dashed':'solid'} line, ${dashed?'so it is excluded':'so it is included'}`:''}</div>`};
+ $('#sysOut').innerHTML=`<b>(${minus(x)}, ${minus(y)})</b>${ln(1,r.a,r.on1)}${ln(2,r.b,r.on2)}<div style="margin-top:4px;font-weight:700" class="${r.both?'okc':'noc'}">${r.both?'Solution — satisfies both (in the overlap).':r.a||r.b?'Not a solution — satisfies only Inequality '+(r.a?1:2)+'.':'Not a solution — satisfies neither.'}</div>`;
+}
+function addPt(x,y){G.pts.push({x,y});if(G.pts.length>6)G.pts.shift();drawSys();showPt(x,y)}
+function drawExp(){
+ const cv=$('#expCv');if(!cv||!cv.clientWidth)return;
+ const {ctx,w,h}=fitCv(cv),x0=-5,x1=10,f=x=>E.a*Math.pow(E.b,x-E.h)+E.k;
+ let lo=Math.min(0,E.k),hi=Math.max(0,E.k);for(let x=-3;x<=Math.max(8,E.n+.5);x+=.25){const y=f(x);if(isFinite(y)&&Math.abs(y)<60){lo=Math.min(lo,y);hi=Math.max(hi,y)}}
+ const pad=(hi-lo)*.12+1;lo-=pad;hi+=pad;
+ const X=x=>(x-x0)/(x1-x0)*w,Y=y=>(hi-y)/(hi-lo)*h;
+ const step=(()=>{const r=(hi-lo)/7,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p})();
+ ctx.lineWidth=1;ctx.font='11px Inter,system-ui';
+ for(let x=x0;x<=x1;x++){ctx.strokeStyle=x===0?'rgba(241,243,245,.55)':'rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(X(x),0);ctx.lineTo(X(x),h);ctx.stroke();if(x&&x%2===0){ctx.fillStyle='#6b7280';ctx.textAlign='center';ctx.fillText(minus(x),X(x),Math.min(h-4,Math.max(12,Y(0)+14)))}}
+ for(let y=Math.ceil(lo/step)*step;y<=hi;y+=step){const yy=Math.round(y*1e6)/1e6;ctx.strokeStyle=Math.abs(yy)<1e-9?'rgba(241,243,245,.55)':'rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(0,Y(yy));ctx.lineTo(w,Y(yy));ctx.stroke();if(Math.abs(yy)>1e-9){ctx.fillStyle='#6b7280';ctx.textAlign='right';ctx.fillText(minus(r2(yy)),X(0)-5,Y(yy)+4)}}
+ ctx.strokeStyle='#fbbf24';ctx.setLineDash([7,6]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,Y(E.k));ctx.lineTo(w,Y(E.k));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fbbf24';ctx.textAlign='left';ctx.font='600 12px Inter,system-ui';ctx.fillText('asymptote y = '+minus(E.k),8,Y(E.k)+(E.a>0?16:-8));
+ ctx.strokeStyle='#60a5fa';ctx.lineWidth=2.6;ctx.beginPath();let st=false;for(let px=0;px<=w;px+=2){const x=x0+px/w*(x1-x0),y=f(x);if(!isFinite(y)||y>hi+50||y<lo-50){st=false;continue}st?ctx.lineTo(px,Y(y)):ctx.moveTo(px,Y(y));st=true}ctx.stroke();
+ for(let n=1;n<=E.n;n++){const y=f(n);if(y>hi||y<lo)continue;ctx.fillStyle='#f1f3f5';ctx.strokeStyle='#18191c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(n),Y(y),5,0,7);ctx.fill();ctx.stroke()}
+ const terms=[];for(let n=1;n<=E.n;n++)terms.push(minus(r2(f(n))));
+ const kind=E.b>1?'Growth (b > 1)':E.b<1?'Decay (0 < b < 1)':'Constant (b = 1)';
+ const sgn=v=>v<0?' − '+(-v):' + '+v;
+ $('#expOut').innerHTML=`<div class="eq" style="margin-bottom:6px"></div>
+ <div>${kind}${E.a<0?' · reflected over the asymptote (a < 0)':''}</div><div>Domain ℝ · Range y ${E.a>0?'>':'<'} ${minus(E.k)} · Asymptote y = ${minus(E.k)}</div><div>f(0) = ${minus(r2(f(0)))}</div>
+ <div style="margin-top:8px"><b>Terms a<sub>1</sub>…a<sub>${E.n}</sub>:</b> ${terms.join(', ')}</div>
+ <div class="mute" style="margin-top:6px">${E.k===0?`Geometric: r = ${E.b}. Explicit a<sub>n</sub> = ${minus(r2(f(1)))} · ${E.b}<sup>n−1</sup>; recursive a<sub>1</sub> = ${minus(r2(f(1)))}, a<sub>n</sub> = ${E.b} · a<sub>n−1</sub>.`:`With k ≠ 0 the terms have no constant ratio — only f(n) − k does. Set k = 0 to see a geometric sequence.`}</div>`;
+ const ex=$('#expOut .eq');if(ex)ex.innerHTML=`f(x) = ${minus(E.a)} · ${E.b}<sup>${E.h===0?'x':E.h>0?'x − '+E.h:'x + '+(-E.h)}</sup>${E.k?sgn(E.k):''}`;
+}
+function stats(d){
+ const s=[...d].sort((a,b)=>a-b),n=s.length,med=a=>{const m=a.length;if(!m)return NaN;return m%2?a[(m-1)/2]:(a[m/2-1]+a[m/2])/2};
+ const mean=s.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(s.reduce((a,b)=>a+(b-mean)**2,0)/n),M=med(s);
+ const lo=s.slice(0,Math.floor(n/2)),hi=s.slice(Math.ceil(n/2));const q1=n>1?med(lo):M,q3=n>1?med(hi):M,iqr=q3-q1,lf=q1-1.5*iqr,uf=q3+1.5*iqr;
+ const cnt={};s.forEach(v=>cnt[v]=(cnt[v]||0)+1);const mx=Math.max(...Object.values(cnt));const modes=mx>1?Object.keys(cnt).filter(k=>cnt[k]===mx).map(Number):[];
+ const inl=s.filter(v=>v>=lf&&v<=uf);
+ return{s,n,mean,sd,med:M,q1,q3,iqr,lf,uf,min:s[0],max:s[n-1],modes,out:s.filter(v=>v<lf||v>uf),wl:inl[0],wh:inl[inl.length-1]};
+}
+function drawOD(){
+ const box=$('#boxSvg');if(!box)return;
+ const st=OD.length?stats(OD):null;
+ $('#odChips').innerHTML=OD.map((v,i)=>`<button class="dchip${st&&(v<st.lf||v>st.uf)?' out':''}" data-act="odrm" data-i="${i}" aria-label="Remove ${v}">${minus(v)}</button>`).join('')||'<span class="mute small">No data — add a value.</span>';
+ if(!st||st.n<2){$('#odStats').innerHTML='';$('#odVerdict').innerHTML='Add at least two values.';box.innerHTML='';return}
+ const f=v=>minus(r2(v));
+ $('#odStats').innerHTML=[['Mean',f(st.mean)],['Median',f(st.med)],['Mode',st.modes.length?st.modes.map(f).join(', '):'none'],['σ',f(st.sd)],['Q1',f(st.q1)],['Q3',f(st.q3)],['IQR',f(st.iqr)],['n',st.n]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+ const rel=(st.mean-st.med)/(st.sd||1),skew=rel>.2?'Skewed right — mean > median':rel<-.2?'Skewed left — mean < median':'Roughly symmetric — mean ≈ median';
+ const useMed=Math.abs(rel)>.2||st.out.length;
+ $('#odVerdict').innerHTML=`<b style="font-size:16px">${skew}</b><div style="margin-top:4px">Outlier fences: below ${f(st.lf)} or above ${f(st.uf)}. ${st.out.length?`<span class="noc">Outliers: ${st.out.map(f).join(', ')}</span>`:'No outliers.'}</div><div style="margin-top:6px">${useMed?'Describe this data with the <b>five-number summary</b> (median & IQR).':'Describe this data with the <b>mean & standard deviation</b>.'}</div><div class="mute" style="margin-top:4px">Mean − median gap: ${f(st.mean-st.med)}</div>`;
+ const W=Math.max(300,box.clientWidth),H=150,pl=20,pr=20,lo=st.min,hi=st.max===st.min?st.min+1:st.max,X=v=>pl+(v-lo)/(hi-lo)*(W-pl-pr),y=62;
+ const seg=[[st.wl,st.q1],[st.q1,st.med],[st.med,st.q3],[st.q3,st.wh]];
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Inter,system-ui" font-size="12">
+ ${seg.map(([a,b])=>a<b?`<text x="${(X(a)+X(b))/2}" y="22" text-anchor="middle" fill="#9ca3af">25%</text>`:'').join('')}
+ <line x1="${X(st.wl)}" x2="${X(st.q1)}" y1="${y}" y2="${y}" stroke="#9ca3af" stroke-width="2"/><line x1="${X(st.q3)}" x2="${X(st.wh)}" y1="${y}" y2="${y}" stroke="#9ca3af" stroke-width="2"/>
+ <line x1="${X(st.wl)}" x2="${X(st.wl)}" y1="${y-12}" y2="${y+12}" stroke="#9ca3af" stroke-width="2"/><line x1="${X(st.wh)}" x2="${X(st.wh)}" y1="${y-12}" y2="${y+12}" stroke="#9ca3af" stroke-width="2"/>
+ <rect x="${X(st.q1)}" y="${y-22}" width="${Math.max(1,X(st.q3)-X(st.q1))}" height="44" rx="6" fill="rgba(96,165,250,.16)" stroke="#60a5fa" stroke-width="2"/>
+ <line x1="${X(st.med)}" x2="${X(st.med)}" y1="${y-22}" y2="${y+22}" stroke="#f1f3f5" stroke-width="2.5"/>
+ <path d="M${X(st.mean)} ${y+30} l-6 10 h12z" fill="#fbbf24"/><text x="${X(st.mean)}" y="${y+56}" text-anchor="middle" fill="#fbbf24">mean ${f(st.mean)}</text>
+ ${st.out.map(v=>`<circle cx="${X(v)}" cy="${y}" r="5" fill="#f87171"/>`).join('')}
+ <text x="${X(st.q1)}" y="${y-28}" text-anchor="middle" fill="#9ca3af">Q1</text><text x="${X(st.med)}" y="${y-28}" text-anchor="middle" fill="#f1f3f5">Med</text><text x="${X(st.q3)}" y="${y-28}" text-anchor="middle" fill="#9ca3af">Q3</text>
+ <text x="${pl}" y="${H-4}" fill="#6b7280">min ${f(st.min)}</text><text x="${W-pr}" y="${H-4}" text-anchor="end" fill="#6b7280">max ${f(st.max)}</text></svg>`;
+}
+
+/* ---------- flashcards ---------- */
+function deckCards(s){const d=UI.deck[s];let c=s==='science'?SCI_CARDS:S.custom.spanish.vocab.map(v=>({id:'fv'+v.id,topic:v.topic||'General',f:v.es,b:v.en}));if(d.unit!=='all')c=c.filter(x=>x.topic===d.unit);if(d.only)c=c.filter(x=>S.flash[x.id]!=='got');return c}
+function deckHTML(s){
+ const d=UI.deck[s],all=s==='science'?SCI_CARDS:S.custom.spanish.vocab.map(v=>({id:'fv'+v.id})),cards=deckCards(s);
+ const got=all.filter(c=>S.flash[c.id]==='got').length,ag=all.filter(c=>S.flash[c.id]==='again').length;
+ const units=s==='science'?Object.entries(SCI_TOPICS):spUnits().map(u=>[u,u]);
+ if(d.i>=cards.length)d.i=0;
+ const c=cards[d.i];
+ return `<div class="card" style="max-width:760px;margin:0 auto"><div class="row between" style="margin-bottom:14px"><div class="row" style="gap:8px"><select data-in="deckunit" data-s="${s}" style="width:auto" aria-label="Unit">${'<option value="all">All units</option>'+units.map(([k,v])=>`<option value="${esc(k)}"${d.unit===k?' selected':''}>${esc(v)}</option>`).join('')}</select><button class="chipb${d.only?' on':''}" data-act="deckonly" data-s="${s}">Not yet mastered</button></div><span class="tiny"><span class="okc">${got} got it</span> · <span style="color:var(--spa)">${ag} review again</span> · ${all.length-got-ag} new</span></div>
+ ${c?`<button class="flip" id="fcard" data-act="fflip" aria-label="Flip card"><div class="flip-in"><div class="face"><span class="pill gray" style="align-self:flex-start">${esc(topicLabel(s,c.topic))}</span><div class="big">${esc(c.f)}</div><div class="hint">Tap to flip · ${d.i+1} of ${cards.length}${S.flash[c.id]?' · last: '+(S.flash[c.id]==='got'?'Got it':'Review again'):''}</div></div><div class="face back"><div class="big" style="font-size:20px">${esc(c.b)}</div><div class="hint">${esc(c.f)}</div></div></div></button>
+ <div class="row between" style="margin-top:16px"><div class="row" style="gap:8px"><button class="btn sm" data-act="fnav" data-s="${s}" data-d="-1" aria-label="Previous card">‹ Prev</button><button class="btn sm" data-act="fnav" data-s="${s}" data-d="1" aria-label="Next card">Next ›</button></div><div class="row" style="gap:8px"><button class="btn" data-act="fmark" data-s="${s}" data-m="again" style="color:var(--spa)">Review again</button><button class="btn pri" data-act="fmark" data-s="${s}" data-m="got" style="--ac:var(--ok)">Got it</button></div></div>`
+ :`<div class="empty"><h3>All caught up</h3><p class="mute">Every card in this set is marked "Got it".</p><button class="btn pri" data-act="deckreset" data-s="${s}">Reset this deck</button></div>`}</div>`;
+}
+
+/* ---------- quiz ---------- */
+function qset(s){return UI.qset[s]||(UI.qset[s]={f:s==='math'?'75':'all',d:'any',m:'mixed',n:'10'})}
+function pool(s,o){const F=filters(s).find(f=>f[0]===o.f)||filters(s)[0];if(o.m==='trap'){const t=TRAPS.filter(q=>q.subj===s),f=t.filter(F[2]);return f.length?f:t}return allQs(s).filter(q=>F[2](q)&&(o.d==='any'||(o.d==='core'?q.d<=1:q.d>=2))&&(o.m==='flip'?true:o.m==='mc'||o.m==='blitz'?q.t==='mc':o.m==='in'?q.t==='in':q.t!=='flip'))}
+const MODES=[['mixed','Mixed (choice + typed)'],['mc','Multiple choice'],['in','Fill-in / numeric'],['flip','Flip cards'],['blitz','60-Second Blitz'],['trap','Spot the Trap']];
+function setupHTML(s){
+ const o=qset(s),fl=filters(s),n=pool(s,o).length;
+ const best=Object.entries(S.scores).filter(([k,v])=>v.subj===s).sort((a,b)=>b[1].at-a[1].at);
+ const mine=S.custom[s].qs;
+ return `<div class="g2"><div class="card"><h3 style="margin-bottom:14px">Build a quiz</h3><div class="form">
+ <label class="f">Topic<select data-in="qs" data-s="${s}" data-k="f">${fl.map(f=>`<option value="${esc(f[0])}"${o.f===f[0]?' selected':''}>${esc(f[1])}</option>`).join('')}</select></label>
+ <div class="f2"><label class="f">Difficulty<select data-in="qs" data-s="${s}" data-k="d"><option value="any"${o.d==='any'?' selected':''}>Any difficulty</option><option value="core"${o.d==='core'?' selected':''}>Core</option><option value="hard"${o.d==='hard'?' selected':''}>Honors / challenge</option></select></label>
+ <label class="f">Length<select data-in="qs" data-s="${s}" data-k="n">${['5','10','15','20','all'].map(v=>`<option value="${v}"${o.n===v?' selected':''}>${v==='all'?'All matching':v+' questions'}</option>`).join('')}</select></label></div>
+ <div><div class="f" style="font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px">Mode</div><div class="chips">${MODES.filter(m=>m[0]!=='trap'||s!=='spanish').map(([k,l])=>`<button class="chipb${o.m===k?' on':''}" data-act="qmode" data-s="${s}" data-m="${k}">${l}</button>`).join('')}</div></div>
+ <div class="row between" style="margin-top:4px"><span class="mute small">${n} question${n===1?'':'s'} match</span><button class="btn pri" data-act="qstart" data-s="${s}"${n?'':' disabled'}>${o.m==='blitz'?'Start 60s Blitz':o.m==='trap'?'Start Spot the Trap':'Start quiz'}</button></div></div></div>
+ <div class="stack" style="margin-top:0"><div class="card"><h3 style="margin-bottom:10px">Best scores</h3>${best.length?`<div class="list">${best.slice(0,8).map(([k,v])=>`<div class="li"><div><b>${esc(v.label)}</b><div class="tiny">${v.n} attempt${v.n>1?'s':''} · last ${v.last}%</div></div><span class="pill">${v.best}%</span></div>`).join('')}</div>`:'<p class="mute small">Finish a quiz to save your best score here.</p>'}</div>
+ <div class="card"><div class="row between"><h3>My questions</h3><button class="btn sm pri" data-act="add" data-s="${s}" data-k="q">+ Add question</button></div>${mine.length?`<div class="list" style="margin-top:10px">${mine.map(q=>`<div class="li"><div><b>${esc(q.q)}</b><div class="tiny">${esc(topicLabel(s,q.topic))} · ${q.t==='mc'?'Multiple choice':q.t==='in'?'Fill-in':'Flip card'}</div></div><button class="btn sm ghost" data-act="delq" data-s="${s}" data-id="${q.id}" aria-label="Delete question">${XS}</button></div>`).join('')}</div>`:`<p class="mute small" style="margin-top:8px">${s==='spanish'?'Vocab you add becomes translation questions automatically.':'Add your own questions from class — they join the Mixed Finals quiz.'}</p>`}</div></div></div>`;
+}
+const ordOf=q=>q.t!=='mc'?null:q.trap?q.c.map((_,i)=>i):shuffle(q.c.map((_,i)=>i));
+let BT=0;
+function startQuiz(s,list,label,key,mode,retry,blitz){
+ clearInterval(BT);
+ if(!list.length){toast('No questions match those filters.');return}
+ QZ[s]={list,label,key,mode,retry,blitz,base:list,end:blitz?Date.now()+60000:0,i:0,res:[],ord:list.map(ordOf),flipped:false,done:false,vals:[]};
+ renderQuiz(s,true);
+ if(blitz)BT=setInterval(()=>{const z=QZ[s];if(!z||!z.blitz||z.done){clearInterval(BT);return}const left=Math.max(0,z.end-Date.now()),el=$('#btime');if(el){el.textContent=Math.ceil(left/1000)+'s';el.classList.toggle('low',left<10000);$('#bbar').style.width=left/600+'%'}if(!left){clearInterval(BT);z.list=z.list.slice(0,z.res.length);finish(s);renderQuiz(s);beep(2)}},200);
+}
+function quizHTML(s){
+ const z=QZ[s];if(!z)return setupHTML(s);if(z.done)return resultHTML(s);
+ const q=z.list[z.i],ans=z.res[z.i],score=z.res.filter(Boolean).length,n=z.list.length,flip=z.mode==='flip'||q.t==='flip';
+ let body='';
+ if(flip){body=`<button class="flip${z.flipped?' on':''}" data-act="qflip" aria-label="Flip card"><div class="flip-in"><div class="face"><div class="big">${hx(q,q.q)}</div><div class="hint">Tap to reveal the worked answer</div></div><div class="face back"><div class="big" style="font-size:20px">${ansText(q)}</div>${q.s&&q.s.length?`<ol>${q.s.map(x=>`<li>${hx(q,x)}</li>`).join('')}</ol>`:''}</div></div></button>
+ <div class="row between" style="margin-top:16px"><span class="tiny">${z.flipped?'Be honest — did you know it?':'Answer in your head first, then flip.'}</span><div class="row" style="gap:8px"><button class="btn" data-act="qfm" data-v="0" style="color:var(--spa)"${z.flipped?'':' disabled'}>Review again</button><button class="btn pri" data-act="qfm" data-v="1" style="--ac:var(--ok)"${z.flipped?'':' disabled'}>Got it</button></div></div>`}
+ else{
+  if(q.t==='mc')body=`<div class="chs">${z.ord[z.i].map((ci,k)=>{let cls='';if(ans!==undefined){if(ci===q.a)cls=' right';else if(ci===z.vals[z.i])cls=' wrong';else cls=' dim'}return `<button class="ch${cls}" data-act="pick" data-c="${ci}"${ans!==undefined?' disabled':''}><span class="lt">${'ABCDEF'[k]}</span><span>${hx(q,q.c[ci])}</span></button>`}).join('')}</div>`;
+  else body=`<form id="qin" class="inrow" autocomplete="off"><input type="text" id="qval" placeholder="Type your answer" value="${esc(z.vals[z.i]||'')}"${ans!==undefined?' disabled class="'+(ans?'ok':'no')+'"':''} aria-label="Your answer"><button class="btn pri" type="submit"${ans!==undefined?' disabled':''}>Check</button></form><div class="tiny" style="margin-top:6px">Not case-sensitive. Numbers within rounding count${s==='spanish'?'; accents optional':''}.</div>`;
+  if(ans!==undefined&&z.blitz)body+=`<div class="fb ${ans?'ok':'no'}"><div class="v">${ans?CK+' +5 XP':XS+' Answer: '+ansText(q)}</div></div>`;
+  else if(ans!==undefined)body+=`<div class="fb ${ans?'ok':'no'}"><div class="v">${ans?CK+' Correct':XS+' Not quite'}</div>${ans?'':`<div style="margin-top:4px">Answer: <b>${ansText(q)}</b></div>`}${q.s&&q.s.length?`<div style="margin-top:8px;font-weight:650">Step-by-step</div><ol>${q.s.map(x=>`<li>${hx(q,x)}</li>`).join('')}</ol>`:''}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri" data-act="qnext" id="qnextBtn">${z.i+1<n?'Next question':'See results'} →</button></div></div>`;
+ }
+ return `<div class="card fade" style="max-width:820px;margin:0 auto">${z.blitz?`<div class="qtop"><div><b>${esc(z.label)}</b><div class="tiny">${score} correct · ${z.res.length} answered</div></div><div class="row"><span class="timer" id="btime">${Math.ceil(Math.max(0,z.end-Date.now())/1000)}s</span><button class="btn sm ghost" data-act="qquit">End</button></div></div>
+ <div class="bar t" style="margin-bottom:16px;--ac:#b6a27a"><i id="bbar" style="width:${Math.max(0,z.end-Date.now())/600}%"></i></div>`:`<div class="qtop"><div><b>${esc(z.label)}</b><div class="tiny">Question ${z.i+1} of ${n} · Score ${score}</div></div><button class="btn sm ghost" data-act="qquit">End quiz</button></div>
+ <div class="bar" style="margin-bottom:16px"><i style="width:${(z.i+(ans!==undefined?1:0))/n*100}%"></i></div>`}
+ <div class="row" style="gap:6px"><span class="pill gray">${esc(topicLabel(s,q.topic))}</span>${q.d>=2?'<span class="pill">Honors</span>':''}${q.d>=3?'<span class="pill">Challenge</span>':''}</div>
+ ${flip?'<div style="height:12px"></div>':`<div class="qprompt">${hx(q,q.q)}</div>`}${body}</div>`;
+}
+function record(s,q,ok){if(ok)S.mastered[q.id]=1;S.att.push({s,k:q.topic,ok:!!ok,at:Date.now()});if(S.att.length>800)S.att=S.att.slice(-800);beep(ok?1:0);if(ok)award(QZ[s]&&QZ[s].blitz?5:10);else{touchStreak();save()}}
+function answer(s,ok,val){const z=QZ[s];if(z.done||z.res[z.i]!==undefined)return;z.res[z.i]=ok;z.vals[z.i]=val;record(s,z.list[z.i],ok);renderQuiz(s);
+ if(z.blitz){setTimeout(()=>{if(QZ[s]!==z||z.done)return;if(z.i+1>=z.list.length){const m=shuffle(z.base);z.list.push(...m);z.ord.push(...m.map(ordOf))}z.i++;renderQuiz(s)},ok?450:1200);return}
+ setTimeout(()=>{const b=$('#qnextBtn');if(b)b.focus({preventScroll:true})},60)}
+function finish(s){
+ const z=QZ[s];z.done=true;const c=z.res.filter(Boolean).length,t=z.list.length,p=pct(c,t);
+ if(!z.retry){const o=S.scores[z.key]||{subj:s,label:z.label,best:0,n:0};o.best=Math.max(o.best,p);o.last=p;o.n++;o.at=Date.now();o.label=z.label;S.scores[z.key]=o}
+ if(z.blitz)S.blitzBest[s]=Math.max(S.blitzBest[s]||0,c);
+ S.hist.unshift({subj:s,label:z.label,c,t,at:Date.now()});S.hist=S.hist.slice(0,40);save();
+}
+function resultHTML(s){
+ const z=QZ[s],c=z.res.filter(Boolean).length,t=z.list.length,p=pct(c,t),missed=z.list.filter((q,i)=>!z.res[i]),best=z.retry?null:S.scores[z.key]&&S.scores[z.key].best,C=2*Math.PI*54;
+ const msg=p===100?'Perfect run. You own this topic.':p>=80?'Strong — clean up the misses and you\'re set.':p>=60?'Getting there. Retry the misses while they\'re fresh.':'Good diagnostic. Re-read the notes, then retry the misses.';
+ return `<div class="card fade" style="max-width:820px;margin:0 auto"><div class="row" style="gap:24px"><svg class="ring" viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p/100)}"/><text x="66" y="66" text-anchor="middle" fill="#f1f3f5" font-size="30" font-weight="700">${p}%</text><text x="66" y="86" text-anchor="middle" fill="#9ca3af" font-size="12">${c} of ${t}</text></svg>
+ <div style="flex:1 1 260px"><div class="tiny">${esc(z.label)}</div><h2 style="margin:4px 0 6px">${z.blitz?c+' correct in 60 seconds':c+' / '+t+' correct'}</h2><p class="mute">${z.blitz?(t?p+'% accuracy over '+t+' answers · personal best '+(S.blitzBest[s]||0)+'.':'Time ran out before an answer — try again!'):msg}</p>${best!=null?`<span class="pill">Best on this quiz: ${best}%</span>`:'<span class="pill gray">Retry round — not counted toward best</span>'}</div></div>
+ <div class="row" style="margin-top:18px">${missed.length?`<button class="btn pri" data-act="qretry" data-s="${s}">Retry Missed Questions (${missed.length})</button>`:''}<button class="btn" data-act="qagain" data-s="${s}">Take it again</button><button class="btn ghost" data-act="qquit">Change topics</button></div>
+ ${missed.length?`<details style="margin-top:16px"><summary>Review what you missed</summary><div class="list" style="margin-top:8px">${missed.map(q=>`<div class="li" style="display:block"><div>${hx(q,q.q)}</div><div class="okc small" style="margin-top:4px">Answer: ${ansText(q)}</div></div>`).join('')}</div></details>`:''}</div>`;
+}
+function renderQuiz(s,scroll){const el=$('#qz-'+s);if(!el)return;el.innerHTML=quizHTML(s);animBars(el);if(scroll)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ---------- builder & dialogs ---------- */
+function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');setTimeout(()=>{const f=$('#sheet input:not([type=hidden]),#sheet textarea,#sheet select');if(f)f.focus()},80)}
+function closeModal(){$('#modal').classList.remove('on')}
+function ask(text,btn,fn){openModal(`<h3>${text}</h3><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-act="close">Cancel</button><button class="btn danger" id="askOk">${btn}</button></div>`);$('#askOk').onclick=()=>{closeModal();fn()}}
+let B={s:'spanish',k:'vocab',qt:'mc'};
+function builder(){
+ const s=B.s,topics=s==='spanish'?spUnits().map(u=>[u,u]):Object.entries(topicsOf(s));
+ const tsel=s==='spanish'?`<label class="f">Unit<input type="text" id="bTopic" list="bUnits" placeholder="e.g. Unidad 3 · La comida" value="${esc(spUnits()[0]||'')}"><datalist id="bUnits">${topics.map(([k])=>`<option value="${esc(k)}">`).join('')}</datalist></label>`:`<label class="f">Topic<select id="bTopic">${topics.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>`;
+ const kinds=[['note','Note'],['q','Quiz question']];if(s==='spanish')kinds.unshift(['vocab','Vocab']);
+ if(!kinds.some(k=>k[0]===B.k))B.k=kinds[0][0];
+ let f='';
+ if(B.k==='vocab')f=`<label class="f">Words — one per line as <b>español = English</b><textarea id="bVocab" rows="7" placeholder="la manzana = apple&#10;el pan = bread&#10;tener hambre = to be hungry"></textarea></label><div class="tiny">Separate alternate meanings with a slash: comer = to eat / eat</div>`;
+ else if(B.k==='note')f=`<label class="f">Title<input type="text" id="bTitle" placeholder="${s==='spanish'?'Preterite vs. imperfect':'My class notes'}"></label><label class="f">Notes<textarea id="bBody" rows="7" placeholder="Write or paste your notes"></textarea></label>`;
+ else f=`<div class="chips">${[['mc','Multiple choice'],['in','Fill-in / numeric'],['flip','Flip card']].map(([k,l])=>`<button type="button" class="chipb${B.qt===k?' on':''}" data-act="bqt" data-k="${k}">${l}</button>`).join('')}</div>
+ <label class="f">${B.qt==='flip'?'Front (prompt)':'Question'}<textarea id="bQ" rows="3"></textarea></label>
+ ${B.qt==='mc'?`<div class="form" style="gap:8px"><div class="tiny">Choices — select the correct one</div>${[0,1,2,3].map(i=>`<div class="row" style="flex-wrap:nowrap"><input type="radio" name="bCor" value="${i}"${i?'':' checked'} aria-label="Choice ${i+1} is correct" style="width:22px;height:22px;accent-color:var(--ac)"><input type="text" id="bC${i}" placeholder="Choice ${'ABCD'[i]}${i>1?' (optional)':''}"></div>`).join('')}</div>`:B.qt==='in'?`<label class="f">Accepted answers (separate with commas)<input type="text" id="bA" placeholder="e.g. buffer, a buffer · or a number like 47"></label>`:`<label class="f">Back (answer)<textarea id="bA" rows="2"></textarea></label>`}
+ <label class="f">Step-by-step explanation (one step per line, optional)<textarea id="bS" rows="3"></textarea></label>`;
+ openModal(`<div class="row between" style="margin-bottom:16px"><h3>Add study material</h3><button class="btn sm ghost" data-act="close" aria-label="Close">${XS}</button></div>
+ <form id="bForm" class="form" style="--ac:${ACC[s]}"><div class="f2"><label class="f">Subject<select id="bSubj">${['math','science','spanish'].map(x=>`<option value="${x}"${x===s?' selected':''}>${NAMES[x]}</option>`).join('')}</select></label>${tsel}</div>
+ <div class="seg">${kinds.map(([k,l])=>`<button type="button" class="${B.k===k?'on':''}" data-act="bk" data-k="${k}">${l}</button>`).join('')}</div>${f}
+ <div id="bErr" class="noc small"></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn pri" type="submit">Save</button></div></form>`);
+ $('#bSubj').onchange=e=>{B.s=e.target.value;builder()};
+}
+function saveBuilder(){
+ const s=B.s,topic=($('#bTopic').value||'').trim()||(s==='spanish'?'General':'custom'),err=m=>{$('#bErr').textContent=m};
+ const C=S.custom[s];
+ if(B.k==='vocab'){const lines=$('#bVocab').value.split('\n').map(l=>l.trim()).filter(Boolean);const items=[];for(const l of lines){const m=l.split(/\s*(?:=|\t|\s[-–—]\s|:)\s*/);if(m.length<2||!m[0]||!m[1])return err('Use "español = English" on each line. Problem line: '+l);items.push({id:uid(),topic,es:m[0],en:m.slice(1).join(' ')})}if(!items.length)return err('Add at least one word.');C.vocab.push(...items);toast(items.length+' word'+(items.length>1?'s':'')+' added to '+topic)}
+ else if(B.k==='note'){const t=$('#bTitle').value.trim(),b=$('#bBody').value.trim();if(!t&&!b)return err('Add a title or some notes.');C.notes.push({id:'cn'+uid(),topic,title:t||'Untitled note',body:b,custom:1});toast('Note saved')}
+ else{const q=$('#bQ').value.trim();if(!q)return err('Write the question.');const steps=$('#bS').value.split('\n').map(x=>x.trim()).filter(Boolean);const o={id:'cq'+uid(),topic,d:1,t:B.qt,q,s:steps,custom:1};
+  if(B.qt==='mc'){const ch=[0,1,2,3].map(i=>$('#bC'+i).value.trim());const cor=+(document.querySelector('input[name=bCor]:checked')||{value:0}).value;if(!ch[cor])return err('The selected correct choice is empty.');const kept=[];let a=0;ch.forEach((c,i)=>{if(c){if(i===cor)a=kept.length;kept.push(c)}});if(kept.length<2)return err('Add at least two choices.');o.c=kept;o.a=a}
+  else if(B.qt==='in'){const raw=$('#bA').value.trim();if(!raw)return err('Add at least one accepted answer.');o.a=raw.split(',').map(x=>x.trim()).filter(Boolean);o.show=o.a[0]}
+  else{const b=$('#bA').value.trim();if(!b)return err('Add the answer for the back.');o.show=b}
+  C.qs.push(o);toast('Question added to '+NAMES[s])}
+ save();closeModal();render();
+}
+function exportData(){
+ const json=JSON.stringify(S,null,2);
+ openModal(`<div class="row between" style="margin-bottom:12px"><h3>Export JSON</h3><button class="btn sm ghost" data-act="close" aria-label="Close">${XS}</button></div><p class="mute small">Copy this backup somewhere safe, or download it as a file.</p><textarea id="expTxt" rows="12" readonly style="font:13px/1.4 ui-monospace,Menlo,Consolas,monospace">${esc(json)}</textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-act="dl">Download file</button><button class="btn pri" data-act="copy">Copy JSON</button></div>`);
+}
+function importData(){
+ openModal(`<div class="row between" style="margin-bottom:12px"><h3>Import JSON</h3><button class="btn sm ghost" data-act="close" aria-label="Close">${XS}</button></div><p class="mute small">Choose a backup file or paste its contents. This replaces what's saved now.</p><input type="file" id="impFile" accept=".json,application/json" style="margin:8px 0 12px"><textarea id="impTxt" rows="8" placeholder="…or paste JSON here" style="font:13px/1.4 ui-monospace,Menlo,Consolas,monospace"></textarea><div id="impErr" class="noc small" style="margin-top:6px"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="doimport">Import</button></div>`);
+ $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#impTxt').value=r.result};r.readAsText(f)};
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ---------- render ---------- */
+let ro;
+function animBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>{root.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');root.querySelectorAll('.ring .fg[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)}))}
+function render(){$('#dock').innerHTML=dockHTML();$('#topbar').innerHTML=topHTML();renderMain()}
+function renderMain(){
+ const t=UI.tab,m=$('#main');
+ m.style.setProperty('--ac',ACC[t]);
+ m.innerHTML=UI.search.trim()?vSearch():t==='overview'?vOverview():vSubject(t);
+ m.classList.remove('anim');if(UI.anim){void m.offsetWidth;m.classList.add('anim');UI.anim=false;clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('anim'),1800)}
+ animBars(m);
+ if(ro)ro.disconnect();
+ if($('#sysCv')){let raf=0;ro=new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{drawSys();drawExp();drawOD()})});ro.observe($('#sysCv'));ro.observe($('#expCv'));ro.observe($('#boxSvg'))}
+}
+function go(tab,sub){if(!TABS.includes(tab))tab='overview';UI.search='';if(tab!==UI.tab)UI.slide=0;UI.tab=tab;if(sub)UI.sub[tab]=sub;UI.anim=true;if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab);render();window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- actions ---------- */
+const PRESETS=[{m1:1,b1:0,o1:'>',m2:-1,b2:4,o2:'<='},{m1:2,b1:3,o1:'>',m2:2,b2:-1,o2:'<'},{m1:-1,b1:6,o1:'<=',m2:2,b2:0,o2:'>='}];
+const ACT={
+ tab:t=>go(t.dataset.tab),
+ go:t=>go(t.dataset.s,t.dataset.v),
+ sub:t=>{UI.sub[t.dataset.s]=t.dataset.v;UI.anim=true;render()},
+ acc:t=>{const a=t.closest('.acc'),on=!a.classList.contains('open');a.classList.toggle('open',on);t.setAttribute('aria-expanded',on);UI.open[a.dataset.id]=on?1:0},
+ done:t=>{const id=t.dataset.id,on=!S.done[id];if(on)S.done[id]=1;else delete S.done[id];save();t.classList.toggle('on',on);t.innerHTML=CHECK+(on?'Reviewed':'Mark reviewed');if(on){award(5);toast('Reviewed · +5 XP')}},
+ add:t=>{B.s=t.dataset.s;B.k=t.dataset.k||(B.s==='spanish'?'vocab':'note');builder()},
+ bk:t=>{B.k=t.dataset.k;builder()},
+ bqt:t=>{B.qt=t.dataset.k;builder()},
+ close:()=>closeModal(),
+ delnote:t=>ask('Delete this note?','Delete',()=>{const C=S.custom[t.dataset.s];C.notes=C.notes.filter(n=>n.id!==t.dataset.id);delete S.done[t.dataset.id];save();render()}),
+ delvocab:t=>{const c=S.custom.spanish;c.vocab=c.vocab.filter(v=>v.id!==t.dataset.id);save();render();toast('Word removed')},
+ delq:t=>ask('Delete this question?','Delete',()=>{const C=S.custom[t.dataset.s];C.qs=C.qs.filter(q=>q.id!==t.dataset.id);save();render()}),
+ export:()=>exportData(),
+ import:()=>importData(),
+ reset:()=>ask('Reset everything to defaults? This erases your custom notes, vocab, questions, scores and progress on this device.','Reset',()=>{S=DEF();save();QZ.math=QZ.science=QZ.spanish=null;render();toast('Reset to defaults')}),
+ copy:async()=>{const ta=$('#expTxt');try{await navigator.clipboard.writeText(ta.value);toast('Copied to clipboard')}catch(e){ta.select();try{document.execCommand('copy');toast('Copied')}catch(e2){toast('Select the text and copy it manually')}}},
+ dl:async()=>{const d=new Date(),name='final-form-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json',data=$('#expTxt').value;
+  if(DL){try{await DL.save({filename:name,data});toast('Backup saved');}catch(e){toast('Save cancelled — you can still use Copy JSON')}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Download started — if nothing appears, use Copy JSON')}catch(e){toast('Download blocked here — use Copy JSON')}},
+ doimport:()=>{try{const o=JSON.parse($('#impTxt').value);if(!o||typeof o!=='object'||!o.custom)throw 0;S=merge(DEF(),o);save();QZ.math=QZ.science=QZ.spanish=null;closeModal();render();toast('Backup imported')}catch(e){$('#impErr').textContent='That doesn\'t look like a Final/Form backup.'}},
+ qmode:t=>{qset(t.dataset.s).m=t.dataset.m;renderQuiz(t.dataset.s)},
+ qstart:t=>{const s=t.dataset.s,o=qset(s),fl=filters(s).find(f=>f[0]===o.f)||filters(s)[0];let list=shuffle(pool(s,o));if(o.m==='blitz')return startQuiz(s,list,'60-Second Blitz · '+fl[1],s+'|blitz|'+o.f,'blitz',false,true);if(o.m==='trap'){list=pool(s,o);fl[1]=s==='math'?'Math':'Biology'}if(o.n!=='all')list=list.slice(0,+o.n);const ml=MODES.find(m=>m[0]===o.m)[1];startQuiz(s,list,fl[1]+(o.m!=='mixed'?' · '+ml:''),s+'|'+o.f+'|'+o.d+'|'+o.m+'|'+o.n,o.m,false)},
+ qquit:()=>{const s=UI.tab;clearInterval(BT);QZ[s]=null;renderQuiz(s)},
+ pick:t=>{const s=UI.tab,z=QZ[s],q=z.list[z.i];if(z.res[z.i]!==undefined)return;const c=+t.dataset.c;answer(s,c===q.a,c)},
+ qnext:()=>{const s=UI.tab,z=QZ[s];if(z.i+1<z.list.length){z.i++;z.flipped=false}else finish(s);renderQuiz(s,false)},
+ qflip:()=>{const s=UI.tab,z=QZ[s];z.flipped=!z.flipped;const c=$('#qz-'+s+' .flip');c.classList.toggle('on',z.flipped);$$('#qz-'+s+' [data-act=qfm]').forEach(b=>b.disabled=!z.flipped)},
+ qfm:t=>{const s=UI.tab,z=QZ[s],ok=t.dataset.v==='1';if(z.res[z.i]!==undefined)return;z.res[z.i]=ok;record(s,z.list[z.i],ok);ACT.qnext()},
+ qretry:t=>{const s=t.dataset.s,z=QZ[s],m=shuffle(z.list.filter((q,i)=>!z.res[i]));startQuiz(s,m,'Retry missed · '+z.label.replace(/^Retry missed · /,''),z.key,z.mode,true)},
+ qagain:t=>{const s=t.dataset.s,z=QZ[s];if(z.blitz){qset(s).m='blitz';return ACT.qstart(t)}startQuiz(s,shuffle(z.list),z.label,z.key,z.mode,z.retry)},
+ fflip:t=>t.classList.toggle('on'),
+ fnav:t=>{const s=t.dataset.s,d=UI.deck[s],n=deckCards(s).length;if(!n)return;d.i=(d.i+ +t.dataset.d+n)%n;$('#deck').innerHTML=deckHTML(s)},
+ fmark:t=>{const s=t.dataset.s,d=UI.deck[s],c=deckCards(s)[d.i];if(!c)return;S.flash[c.id]=t.dataset.m;if(t.dataset.m==='got')award(2);save();if(!(d.only&&t.dataset.m==='got'))d.i++;const n=deckCards(s).length;if(d.i>=n)d.i=0;$('#deck').innerHTML=deckHTML(s);toast(t.dataset.m==='got'?'Got it':'Added to review pile')},
+ deckonly:t=>{const d=UI.deck[t.dataset.s];d.only=!d.only;d.i=0;$('#deck').innerHTML=deckHTML(t.dataset.s)},
+ deckreset:t=>{const s=t.dataset.s;(s==='science'?SCI_CARDS:S.custom.spanish.vocab.map(v=>({id:'fv'+v.id}))).forEach(c=>delete S.flash[c.id]);UI.deck[s].only=false;save();$('#deck').innerHTML=deckHTML(s)},
+ preset:t=>{Object.assign(G,PRESETS[+t.dataset.p]);G.pts=[];syncSys();drawSys();$('#sysOut').innerHTML='<span class="mute">Preset loaded. Tap the graph or enter a point to test it.</span>'},
+ clearpts:()=>{G.pts=[];drawSys();$('#sysOut').innerHTML='<span class="mute">Points cleared.</span>'},
+ odadd:t=>{OD.push(+t.dataset.v);drawOD()},
+ odrm:t=>{OD.splice(+t.dataset.i,1);drawOD()},
+ odreset:()=>{OD=[58,60,61,62,63,64,65,66,68,70];drawOD()},
+ sound:()=>{S.sound=!S.sound;save();beep(1);render()},
+ slide:t=>setSlide(+t.dataset.i),
+ exstep:t=>{const c=t.closest('.exc'),li=[...c.querySelectorAll('.exs li')],n=li.findIndex(x=>!x.classList.contains('on'));if(n>=0)li[n].classList.add('on');if(n<0||n===li.length-1)c.classList.add('done');else t.textContent='Show step '+(n+2)+' of '+li.length},
+ exall:t=>{const c=t.closest('.exc');c.querySelectorAll('.exs li').forEach(x=>x.classList.add('on'));c.classList.add('done')},
+ pq:t=>{UI.pq=t.dataset.k;render()},
+ gf:t=>{UI.gf[t.dataset.s]=t.dataset.k;render()},
+ clrsearch:()=>{UI.search='';render()},
+ quizf:t=>{const s=t.dataset.s,o=qset(s);o.f=t.dataset.v;o.m='mixed';clearInterval(BT);QZ[s]=null;go(s,'quiz')},
+ blitz:t=>{const s=t.dataset.s||'math',o=qset(s);o.m='blitz';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})},
+ trap:t=>{const s=t.dataset.s||'math',o=qset(s);o.m='trap';o.f='all';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})},
+ goex:t=>{go('math','explore');setTimeout(()=>{const e=$('#'+t.dataset.v);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)},
+ open:t=>{const s=t.dataset.s||'math',id=t.dataset.id;UI.open[id]=1;if(UI.gf[s])UI.gf[s]='all';go(s,'guide');setTimeout(()=>{const e=$('.acc[data-id="'+id+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+};
+function syncSys(){[1,2].forEach(n=>{$('#sxm'+n).value=G['m'+n];$('#sxm'+n+'o').textContent=minus(G['m'+n]);$('#sxb'+n).value=G['b'+n];$('#sxb'+n+'o').textContent=minus(G['b'+n]);$('#sxo'+n).value=G['o'+n];$('#eq'+n).textContent=fmtLine(G['m'+n],G['b'+n],G['o'+n])})}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');
+ if(t&&ACT[t.dataset.act]){e.preventDefault();ACT[t.dataset.act](t,e);return}
+ if(e.target.id==='modal')closeModal();
+ const cv=e.target.closest('#sysCv');if(cv){const r=cv.getBoundingClientRect(),x=Math.round(((e.clientX-r.left)/r.width*20-10)*2)/2,y=Math.round((10-(e.clientY-r.top)/r.height*20)*2)/2;addPt(x,y)}
+});
+document.addEventListener('input',e=>{
+ const t=e.target,g=t.dataset.in;if(t.id==='q'){UI.search=t.value;renderMain();return}if(!g)return;
+ if(g==='sys'){const k=t.dataset.k;G[k]=k[0]==='o'?t.value:+t.value;syncSys();drawSys();if(G.pts.length){const p=G.pts[G.pts.length-1];showPt(p.x,p.y)}}
+ else if(g==='exp'){const k=t.dataset.k;let v=+t.value;if(k==='a'&&v===0)v=.5;E[k]=v;$('#ex'+k+'o').textContent=minus(v);drawExp()}
+ else if(g==='qs'){qset(t.dataset.s)[t.dataset.k]=t.value;renderQuiz(t.dataset.s)}
+ else if(g==='deckunit'){const d=UI.deck[t.dataset.s];d.unit=t.value;d.i=0;$('#deck').innerHTML=deckHTML(t.dataset.s)}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const id=e.target.id;
+ if(id==='qin'){const s=UI.tab,z=QZ[s],v=$('#qval').value;if(!v.trim()){$('#qval').focus();return}answer(s,check(z.list[z.i],v),v)}
+ else if(id==='bForm')saveBuilder();
+ else if(id==='ptForm'){const x=parseFloat($('#ptx').value),y=parseFloat($('#pty').value);if(isNaN(x)||isNaN(y)){toast('Enter both x and y');return}addPt(x,y)}
+ else if(id==='odForm'){const v=parseFloat($('#odIn').value);if(isNaN(v))return;OD.push(v);$('#odIn').value='';drawOD()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('#modal').classList.contains('on'))closeModal();
+ if(UI.tab!=='overview'&&UI.sub[UI.tab]==='cards'&&$('#deck')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ACT.fnav({dataset:{s:UI.tab,d:e.key==='ArrowRight'?1:-1}})}}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==UI.tab)go(h)});
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>{DL=n}).catch(()=>{})}catch(e){}
+const h0=location.hash.slice(1);if(TABS.includes(h0))UI.tab=h0;
+render();
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(()=>{if(document.hidden||RM.matches||document.querySelector('.hero:hover,.hero:focus-within'))return;const n=$$('.hdots button').length;if(n)setSlide((UI.slide+1)%n)},8000);
+(function motes(){const cv=$('#motes');if(!cv||RM.matches)return;const c=cv.getContext('2d'),P=[];let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+ for(let i=0;i<44;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.4,v:Math.random()*.22+.06,d:Math.random()*6.3,a:Math.random()*.3+.06});
+ (function f(){c.clearRect(0,0,W,H);c.fillStyle='#d9f99d';for(const p of P){p.y+=p.v;p.d+=.004;p.x+=Math.sin(p.d)*.16;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}c.globalAlpha=p.a;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}requestAnimationFrame(f)})()})();
+}
+</script>
+</body>
