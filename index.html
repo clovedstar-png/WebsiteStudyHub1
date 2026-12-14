@@ -609,6 +609,32 @@ main.anim .rise{animation:none}
 .ph-scale .phl{display:flex;justify-content:space-between;margin-top:6px;font:600 12px var(--mono);color:var(--mute)}
 .sl b{white-space:nowrap}
 .topbar{padding-top:env(safe-area-inset-top)}
+
+/* ---- v3: unit picker, benchmark, notebook ---- */
+:root{--nbc:#c084fc}.winter{--nbc:#ffb3d9}
+.sq.notes{color:var(--nbc)}
+.ugroup{margin-top:14px}.ugroup>.uh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ugroup .uh b{font-size:14px}.uchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.uchip{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--card2);color:inherit;min-height:48px;transition:.18s}
+.uchip:hover{border-color:rgba(var(--lr),.5)}
+.uchip .uck{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--mute,#8a909a);display:grid;place-items:center;font-size:13px;color:transparent;transition:.18s}
+.uchip.on{border-color:rgb(var(--lr));background:rgba(var(--lr),.12)}
+.uchip.on .uck{background:rgb(var(--lr));border-color:rgb(var(--lr));color:#0b0c0f}
+.uchip .utx{display:grid;gap:2px;min-width:0}.uchip .utx b{font-size:14px;line-height:1.25}.uchip .utx small{font-size:12px;color:var(--mute,#8a909a)}
+.startbar{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:5;margin-top:16px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line2,rgba(255,255,255,.14));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bench details{display:block}.bench summary{cursor:pointer;padding:4px 0;list-style:none}.bench summary::-webkit-details-marker{display:none}
+.bench details[open] summary{margin-bottom:8px}.bench .ba{padding:8px 12px;border-left:3px solid rgb(var(--lr));background:rgba(var(--lr),.07);border-radius:0 10px 10px 0}
+.nbgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.nbc{display:grid;gap:10px;align-content:start}.nbtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nbs{width:auto;min-height:36px;padding:4px 10px;font-size:13px;border-radius:999px}
+.nbt{font-weight:700;font-size:17px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;width:100%;color:inherit}
+.nbb{width:100%;min-height:120px;resize:vertical;line-height:1.55;font:inherit;font-size:15px;background:var(--well,rgba(255,255,255,.04));border:1px solid var(--line);border-radius:12px;padding:12px;color:inherit}
+.nbt:focus,.nbb:focus{outline:2px solid rgba(192,132,252,.6);outline-offset:1px}
+.icb.on{color:#fbbf24}.icb.on svg{fill:#fbbf24}
+.nbsym{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.chipb.sym{min-width:38px;padding:6px 10px}
+.pillb{border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--card2);color:inherit;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.pillb.on{background:rgba(var(--lr),.16);border-color:rgb(var(--lr))}.pillb .cnt{opacity:.6;font-size:12px;margin-left:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
@@ -629,6 +655,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const minus=n=>String(n).replace('-','−');
 const r2=n=>Math.round(n*100)/100;
 const ICON={
+ notes:'<svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 012 2v14a2 2 0 01-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5M10 16h3"/></svg>',
  overview:'<svg viewBox="0 0 24 24"><path d="M3.5 8V3.5H8M16 3.5h4.5V8M20.5 16v4.5H16M8 20.5H3.5V16"/><path d="M13.2 6.5L9 13h3.6l-1.4 4.5 4.6-6.6h-3.6z"/></svg>',
  math:'<svg viewBox="0 0 24 24"><path d="M17.5 5H6.5l6 7-6 7h11"/><path d="M17.5 5v2.2M17.5 19v-2.2"/></svg>',
  science:'<svg viewBox="0 0 24 24"><path d="M7 3c0 5 10 6.5 10 11.5 0 2.6-1 4.6-2 6.5"/><path d="M17 3c0 5-10 6.5-10 11.5 0 2.6 1 4.6 2 6.5"/><path d="M8.6 7h6.8M8.4 17.5h7.2M10.2 12.2h3.6"/></svg>',
@@ -707,7 +734,7 @@ fc('f8','7.1',`Three types of linear systems`,`Different slopes → 1 solution (
 ];
 
 /* ---------- curriculum: SCIENCE ---------- */
-const SCI_TOPICS={water:'Biochemistry, Water & pH',macro:'Macromolecules & Enzymes',cells:'Cell Structure & Organelles',membrane:'Cell Membrane & Transport',resp:'Cellular Respiration & Energy',cycle:'Cell Cycle, Mitosis & Nondisjunction'};
+const SCI_TOPICS={heart:'Heart & Blood Flow',blood:'Blood, Vessels & Heart Disease',breath:'Respiratory System',water:'Biochemistry, Water & pH',macro:'Macromolecules & Enzymes',cells:'Cell Structure & Organelles',membrane:'Cell Membrane & Transport',resp:'Cellular Respiration & Energy',cycle:'Cell Cycle, Mitosis & Nondisjunction'};
 /* ---------- note builder: each note is a set of visual blocks, not a wall of text ---------- */
 const Tl=(h,...items)=>({k:'tiles',h,items}), St=(h,...items)=>({k:'steps',h,items}), Fx=(h,...items)=>({k:'f',h,items}), Vs=(h,a,b)=>({k:'vs',h,items:[a,b]}), Ex=(tag,q,steps,a)=>({k:'ex',tag,q,steps,a}), Trap=t=>({k:'trap',t}), Mem=t=>({k:'mem',t}), Flow=(h,...items)=>({k:'flow',h,items}), Raw=(h,html)=>({k:'html',h,html});
 const MINI={
@@ -936,6 +963,97 @@ const MATH_PLUS={
 };
 MATH_NOTES.forEach(n=>{const x=MATH_PLUS[n.topic];if(x)n.b=[...(x.pre||[]),...n.b,...(x.end||[])]});
 
+/* ---------- Science: Chapter 37 · Circulatory & Respiratory systems (Physiology I benchmark) ---------- */
+const HEARTSVG=`<div class="boxv"><svg viewBox="0 0 520 300" role="img" aria-label="Heart diagram showing the four chambers, four valves and the direction of blood flow" style="max-width:520px"><rect width="520" height="300" fill="#0b0c0f" rx="10"/><path d="M260 40V262" stroke="#8b8f88" stroke-width="2" stroke-dasharray="5 5"/><text x="260" y="22" text-anchor="middle" fill="#9aa09a" font-size="12" font-family="${MONO}">SEPTUM (wall)</text>
+<rect x="96" y="56" width="150" height="86" rx="18" fill="rgba(96,165,250,.28)" stroke="#60a5fa" stroke-width="2.5"/><text x="171" y="92" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">RIGHT ATRIUM</text><text x="171" y="112" text-anchor="middle" fill="#bfdbfe" font-size="12">gets body blood (low O₂)</text>
+<rect x="96" y="160" width="150" height="104" rx="18" fill="rgba(96,165,250,.38)" stroke="#60a5fa" stroke-width="2.5"/><text x="171" y="206" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">RIGHT VENTRICLE</text><text x="171" y="226" text-anchor="middle" fill="#bfdbfe" font-size="12">pumps to lungs</text>
+<rect x="274" y="56" width="150" height="86" rx="18" fill="rgba(248,113,113,.28)" stroke="#f87171" stroke-width="2.5"/><text x="349" y="92" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">LEFT ATRIUM</text><text x="349" y="112" text-anchor="middle" fill="#fecaca" font-size="12">gets lung blood (high O₂)</text>
+<rect x="274" y="160" width="150" height="104" rx="18" fill="rgba(248,113,113,.42)" stroke="#f87171" stroke-width="3.5"/><text x="349" y="206" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">LEFT VENTRICLE</text><text x="349" y="226" text-anchor="middle" fill="#fecaca" font-size="12">pumps to body · thickest</text>
+<circle cx="171" cy="151" r="9" fill="#fbbf24"/><text x="171" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#111">T</text><circle cx="349" cy="151" r="9" fill="#fbbf24"/><text x="349" y="155" text-anchor="middle" font-size="10" font-weight="700" fill="#111">M</text>
+<text x="40" y="296" fill="#fbbf24" font-size="12" font-family="${MONO}">T = tricuspid · M = mitral (bicuspid)</text><text x="500" y="296" text-anchor="end" fill="#9aa09a" font-size="11" font-family="${MONO}">blue = low O₂ · red = high O₂</text></svg></div>`;
+SCI_NOTES.push(
+{id:'sn-heart',topic:'heart',idea:'The heart is <b>two pumps side by side</b>: the right side sends blood to the <b>lungs</b>, the left side sends it to the <b>whole body</b>. Valves keep it moving one way.',b:[
+ Why('Your cells need oxygen every second, and the lungs are far away, so blood has to make a round trip: body → heart → lungs → heart → body. Two separate pumps keep oxygen-poor and oxygen-rich blood from ever mixing, which is why a wall (the <b>septum</b>) splits the heart down the middle. The left ventricle has the thickest wall because it must push blood all the way around the body.'),
+ Raw('The four chambers',HEARTSVG),
+ Tl('Chambers and the big artery',['RA','Right atrium','Upper right. Receives oxygen-poor blood from the body (through the vena cavae)'],['RV','Right ventricle','Lower right. Pumps oxygen-poor blood to the lungs (pulmonary artery)'],['LA','Left atrium','Upper left. Receives oxygen-rich blood back from the lungs (pulmonary veins)'],['LV','Left ventricle','Lower left, thickest wall. Pumps oxygen-rich blood to the body'],['A','Aorta','The largest artery. Leaves the left ventricle and carries oxygen-rich blood to the whole body']),
+ Tl('The four valves (one-way doors)',['T','Tricuspid valve','Between right atrium and right ventricle'],['P','Pulmonary valve','Between right ventricle and pulmonary artery'],['M','Mitral (bicuspid) valve','Between left atrium and left ventricle'],['Ao','Aortic valve','Between left ventricle and aorta'],['lub-dub','What you hear','Valves snapping shut stop blood from flowing backward']),
+ Flow('Trace one trip, starting at the right ventricle','Right ventricle','Pulmonary valve','Pulmonary artery','Lungs (pick up O₂)','Pulmonary veins','Left atrium','Mitral valve','Left ventricle','Aortic valve','Aorta','Body','Vena cavae','Right atrium','Tricuspid valve','Right ventricle'),
+ Vs('Two loops',['Pulmonary circulation','Heart → lungs → heart. Blood drops off CO₂ and picks up O₂. Starts at the right ventricle.'],['Systemic circulation','Heart → body → heart. Blood delivers O₂ and nutrients and picks up CO₂ and wastes. Starts at the left ventricle.']),
+ Tl('What keeps the beat going',['SA','SA node (pacemaker)','Cluster of cells in the wall of the right atrium. Sends the electrical signal that starts each heartbeat'],['AV','AV node','Passes the signal on to the ventricles after a short delay'],['bpm','Heart rate','The brain (medulla oblongata) and hormones speed it up or slow it down']),
+ Trap('The arteries and veins are named by direction, not oxygen. <b>Arteries carry blood AWAY from the heart</b>, veins carry it TO the heart. The <b>pulmonary artery</b> carries oxygen-<i>poor</i> blood, and the <b>pulmonary veins</b> carry oxygen-<i>rich</i> blood.'),
+ Mem('RA → RV → lungs → LA → LV → body. “Right side to Respiratory, Left side to Limbs.” Valve order: <b>T</b>ricuspid, <b>P</b>ulmonary, <b>M</b>itral, <b>A</b>ortic. Say “Try Pulling My Aorta.”'),
+ Rl('A bike pump has a one-way valve so air can\'t leak back out. Heart valves do the same job. When a valve is faulty, a doctor hears a “murmur” because blood leaks backward.'),
+ Qc('Which chamber has the thickest wall and why?','The <b>left ventricle</b>. It pumps blood to the whole body, which takes much more force than pumping to the nearby lungs.'),
+ Qc('Where does the pulmonary artery start and what does it carry?','It starts at the <b>right ventricle</b> and carries <b>oxygen-poor</b> blood to the lungs.'),
+ Qc('What does the septum do?','It is the wall between the left and right sides that keeps oxygen-rich and oxygen-poor blood from mixing.')]},
+{id:'sn-blood',topic:'blood',idea:'Blood is a <b>transport liquid</b>: plasma, red cells, white cells and platelets. It travels in <b>arteries (away)</b>, <b>capillaries (exchange)</b> and <b>veins (back)</b>.',b:[
+ Why('Cells can\'t go get their own oxygen and food, so blood delivers them and hauls away CO₂ and waste. Each vessel is built for its job. Arteries sit right next to the heart\'s powerful pumping, so they have thick, stretchy, muscular walls. Capillaries are where exchange happens, so their walls are <b>one cell thick</b> to let gases and nutrients slip through by diffusion. Veins carry slow, low-pressure blood back, so they use <b>valves</b> to stop it flowing backward.'),
+ Tl('What blood is made of',['55%','Plasma','Straw-colored liquid: mostly water plus proteins, nutrients, hormones, salts and wastes. Carries everything else'],['RBC','Red blood cells (erythrocytes)','Carry oxygen using <b>hemoglobin</b>. Disc-shaped, no nucleus, made in bone marrow'],['WBC','White blood cells (leukocytes)','Fight infection. Some engulf germs (phagocytes), others make antibodies (lymphocytes)'],['Plt','Platelets','Cell fragments that start blood clotting']),
+ Fx('Key molecule',['Hemoglobin','An iron-containing protein in red blood cells that binds O₂ in the lungs and releases it in the tissues']),
+ Raw('Blood vessels compared',`<table class="stack"><thead><tr><th></th><th>Artery</th><th>Capillary</th><th>Vein</th></tr></thead><tbody><tr><td><b>Direction</b></td><td>Away from heart</td><td>Between arteries and veins</td><td>Toward heart</td></tr><tr><td><b>Wall</b></td><td>Thick, muscular, elastic</td><td>One cell thick</td><td>Thinner, with valves</td></tr><tr><td><b>Pressure</b></td><td>Highest</td><td>Low</td><td>Lowest</td></tr><tr><td><b>Job</b></td><td>Carry blood under pressure</td><td>Exchange O₂, CO₂, nutrients, wastes</td><td>Return blood to the heart</td></tr></tbody></table>`),
+ Flow('Path through the body','Heart','Arteries','Arterioles','Capillaries (exchange)','Venules','Veins','Heart'),
+ St('How a blood clot forms','A vessel is cut','Platelets stick to the spot and make a plug','Platelets release chemicals that turn fibrinogen into fibrin threads','Fibrin forms a mesh that traps cells and seals the wound'),
+ Vs('Heart disease',['Cause · plaque','Cholesterol and fat build up inside artery walls (<b>atherosclerosis</b>), narrowing them. A clot in a narrowed heart artery causes a heart attack.'],['Cause · high pressure','Long-term high blood pressure (hypertension) damages artery walls and overworks the heart. Smoking, a fatty diet, inactivity and genetics raise the risk.']),
+ Tl('Treatments you may have read about',['stent','Angioplasty + stent','A tiny balloon opens the artery and a mesh tube (stent) props it open'],['bypass','Bypass surgery','A vessel is grafted to route blood around a blocked artery'],['angio','Angiogram','An X-ray picture of the blood vessels that shows blockages']),
+ Mem('Red cells = Respiratory cargo (O₂). White cells = Warriors (fight infection). Platelets = Plug the leak. Plasma = the Pool everything floats in.'),
+ Trap('Not all arteries carry oxygen-rich blood. The <b>pulmonary artery</b> carries oxygen-poor blood. Veins aren\'t “blue”; blood is always red, darker when it has less oxygen.'),
+ Rl('Fingertip pulse-oximeters clip onto a finger because capillaries are so thin that light passes through and the device can measure how much oxygen the hemoglobin is carrying.'),
+ Qc('Why are capillary walls only one cell thick?','So oxygen, nutrients, CO₂ and wastes can <b>diffuse</b> quickly between the blood and the body cells.'),
+ Qc('Why is blood pressure highest in arteries?','They are closest to the strong ventricle contractions, and their thick, elastic walls are built to take that force. Pressure drops across the capillaries and is lowest in veins.'),
+ Qc('Name the main blood cell that fights infection.','The <b>white blood cell (leukocyte)</b>.')]},
+{id:'sn-breath',topic:'breath',idea:'Air travels <b>nose → pharynx → larynx → trachea → bronchi → bronchioles → alveoli</b>. Oxygen and CO₂ swap places in the alveoli by <b>diffusion</b>.',b:[
+ Why('Breathing is just pressure. When the <b>diaphragm</b> (the large, flat muscle at the bottom of the chest cavity) contracts and flattens, and the rib muscles lift the ribs, the chest gets bigger. Bigger space means lower pressure, so air rushes in from outside. Relax the muscles and the chest shrinks, pressure goes up, and air is pushed out. Your lungs have no muscles of their own, so they never pull air in by themselves.'),
+ Flow('The air path','Nose / mouth','Pharynx','Larynx','Trachea','Bronchi','Bronchioles','Alveoli'),
+ Tl('Parts and their jobs',['👃','Nasal cavity','Warms, moistens and filters air with hairs and sticky mucus'],['pharynx','Pharynx (throat)','Shared path for air and food, behind the mouth and nose'],['larynx','Larynx (voice box)','Holds the vocal cords. Sits at the top of the trachea'],['flap','Epiglottis','Flap that covers the trachea when you swallow so food goes down the esophagus'],['trachea','Trachea (windpipe)','Rings of cartilage keep it open. Cilia and mucus sweep dust and germs upward'],['bronchi','Bronchi and bronchioles','Branching tubes that carry air deep into each lung'],['alveoli','Alveoli','Tiny air sacs, one cell thick, wrapped in capillaries. This is where gas exchange happens'],['⌓','Diaphragm','Large flat muscle at the bottom of the chest cavity. Contracts to pull air in']),
+ Raw('Gas exchange at an alveolus',`<div class="boxv"><svg viewBox="0 0 520 190" role="img" aria-label="An alveolus next to a capillary showing oxygen moving into the blood and carbon dioxide moving out" style="max-width:520px"><rect width="520" height="190" fill="#0b0c0f" rx="10"/><circle cx="150" cy="95" r="70" fill="rgba(45,212,191,.12)" stroke="#2dd4bf" stroke-width="3"/><text x="150" y="92" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">ALVEOLUS</text><text x="150" y="112" text-anchor="middle" fill="#99f6e4" font-size="12">air · high O₂</text><path d="M240 20Q300 20 300 95T240 170" fill="none" stroke="#f87171" stroke-width="22" stroke-linecap="round" opacity=".35"/><text x="372" y="96" fill="#fecaca" font-size="13" font-weight="700">CAPILLARY</text><text x="372" y="114" fill="#fecaca" font-size="12">blood · low O₂</text><path d="M215 72H275" stroke="#fbbf24" stroke-width="3"/><text x="236" y="62" fill="#fbbf24" font-size="13" font-weight="700">O₂ →</text><path d="M275 122H215" stroke="#a78bfa" stroke-width="3"/><text x="226" y="146" fill="#c4b5fd" font-size="13" font-weight="700">← CO₂</text></svg></div>`),
+ Vs('In and out',['Inhale','Diaphragm CONTRACTS and flattens · ribs lift · chest volume ↑ · pressure ↓ · air flows IN'],['Exhale','Diaphragm RELAXES and domes up · ribs drop · chest volume ↓ · pressure ↑ · air flows OUT']),
+ Vs('Do not mix these up',['Breathing (ventilation)','Moving air in and out of the lungs. Happens in the respiratory system.'],['Cellular respiration','Chemical reactions in mitochondria that turn glucose and O₂ into ATP, CO₂ and water. Happens in every cell.']),
+ Tl('How breathing is controlled',['CO₂','Medulla oblongata','The brain stem region that senses CO₂ (acidity) in your blood. When CO₂ rises it tells the diaphragm to contract faster'],['↑','Exercise','Cells make more CO₂ → medulla speeds up breathing and heart rate']),
+ Fx('Diffusion',['Definition','Particles move from an area of HIGH concentration to LOW concentration, with no energy needed'],['In the alveoli','O₂ is high in the air sacs → moves into blood. CO₂ is high in the blood → moves into the air sacs']),
+ Mem('Why does the epiglottis matter? It\'s the lid. Swallow → lid closes → food goes down the right tube. “Coughing when something goes down the wrong way” is the lid failing.'),
+ Trap('The lungs do not pull themselves open. The <b>diaphragm and rib muscles</b> change the chest volume, and the pressure difference fills the lungs. Also, breathing is not the same thing as cellular respiration.'),
+ Rl('Why do you pant after running? Your muscles produce lots of CO₂, the medulla notices the rise, and it makes you breathe faster and deeper to blow the CO₂ off and bring more O₂ in.'),
+ Qc('What causes air to fill your lungs when you inhale?','The diaphragm contracts and flattens, the chest volume increases, <b>pressure drops</b>, and higher-pressure outside air flows in.'),
+ Qc('What does the epiglottis do?','Covers the opening of the trachea during swallowing so food does not enter the airway.'),
+ Qc('Where does diffusion happen in the lungs and what moves?','In the <b>alveoli</b>: O₂ moves from air into blood, CO₂ moves from blood into air.')]},
+{id:'sn-bench',topic:'bench',title:'Benchmark Study Guide: all 32 questions answered',idea:'Your <b>Biology Study Guide (Physiology I Benchmark, Ch 37)</b> has 32 questions. Tap each one for a short answer you can say on the test. Wording is my reading of your sheet; the answers are what to know.',b:[
+ Raw('',(()=>{const Q=[
+ ['Function and location of the <b>aorta</b>?','The largest artery. It leaves the <b>left ventricle</b> and carries oxygen-rich blood to the whole body.'],
+ ['Function and location of the <b>4 heart valves</b>?','Tricuspid (right atrium → right ventricle), pulmonary (right ventricle → pulmonary artery), mitral/bicuspid (left atrium → left ventricle), aortic (left ventricle → aorta). They are one-way doors that stop backflow.'],
+ ['Function and location of the <b>right and left atrium</b>?','Upper chambers. Right atrium receives oxygen-poor blood from the body. Left atrium receives oxygen-rich blood from the lungs. They push blood down into the ventricles.'],
+ ['Function and location of the <b>right and left ventricles</b>?','Lower chambers that do the big pumping. Right ventricle pumps oxygen-poor blood to the lungs. Left ventricle (thickest wall) pumps oxygen-rich blood to the body.'],
+ ['Function and location of the <b>circulatory system</b>?','Heart, blood vessels and blood throughout the whole body. It transports oxygen, nutrients, hormones, CO₂ and wastes, and carries immune cells; it also helps regulate temperature.'],
+ ['<b>Main components</b> of the circulatory system?','The <b>heart</b> (pump), the <b>blood vessels</b> (arteries, capillaries, veins) and the <b>blood</b> (plasma, red cells, white cells, platelets).'],
+ ['Main causes of <b>cardiovascular (heart) disease</b>?','Plaque build-up in artery walls (atherosclerosis) from cholesterol and fat, and high blood pressure. Smoking, a fatty diet, inactivity, diabetes and genetics raise the risk.'],
+ ['Function of <b>blood clotting</b>?','Seals a damaged vessel and stops blood loss. Platelets plug the hole and fibrin threads form a mesh to hold it.'],
+ ['Which blood cell <b>carries oxygen</b>?','The <b>red blood cell</b>, using hemoglobin.'],
+ ['Which blood cells <b>fight infection</b> and what does each do?','<b>White blood cells (leukocytes)</b>. Phagocytes (such as neutrophils and macrophages) engulf and digest germs; lymphocytes (B and T cells) make antibodies and attack infected cells.'],
+ ['Function of <b>hemoglobin</b>?','Iron-containing protein in red blood cells that binds oxygen in the lungs and releases it to body tissues.'],
+ ['<b>Pulmonary vs. systemic circulation</b>, and the right ventricle\'s job?','Pulmonary: heart → lungs → heart (gas exchange). Systemic: heart → body → heart (delivery). The right ventricle starts the pulmonary loop by pumping oxygen-poor blood to the lungs.'],
+ ['Function of the <b>three types of blood vessels</b>?','Arteries carry blood away from the heart under high pressure. Capillaries exchange materials with cells. Veins return blood to the heart.'],
+ ['<b>Trace blood flow</b> through the heart starting with the right ventricle.','Right ventricle → pulmonary valve → pulmonary artery → lungs → pulmonary veins → left atrium → mitral valve → left ventricle → aortic valve → aorta → body → vena cavae → right atrium → tricuspid valve → right ventricle.'],
+ ['What is the <b>septum</b>?','The wall of tissue between the left and right sides of the heart. It keeps oxygen-rich and oxygen-poor blood separate.'],
+ ['Why are <b>capillaries so thin</b>?','One-cell-thick walls let O₂, CO₂, nutrients and wastes diffuse quickly between the blood and the cells.'],
+ ['What are capillaries <b>composed of</b> and why?','A single layer of flat endothelial cells, so substances can cross easily and quickly.'],
+ ['Why do <b>veins and arteries differ</b> in how blood flows?','Arteries have thick, elastic, muscular walls to handle high-pressure surges. Veins have thinner walls and valves, because pressure is low and valves stop backflow.'],
+ ['What is <b>blood plasma</b> composed of?','About 90% water, plus proteins, nutrients (glucose), salts, hormones, gases and wastes.'],
+ ['Why is <b>blood pressure higher in arteries</b>?','They are right next to the heart\'s forceful contractions and have strong, elastic walls. Pressure falls as blood moves through capillaries and veins.'],
+ ['Main functions of the <b>large flat muscle at the bottom of the chest cavity</b>?','The <b>diaphragm</b>. It contracts and flattens to pull air in (inhale) and relaxes to push air out (exhale).'],
+ ['Name and function of a <b>white blood cell</b>?','Leukocyte. It defends the body against pathogens by engulfing them or producing antibodies.'],
+ ['Name and function of <b>alveoli</b>?','Tiny air sacs at the ends of the bronchioles. Gas exchange happens here: O₂ in, CO₂ out.'],
+ ['Where is the <b>trachea</b> and what does it do?','The windpipe, between the larynx and the bronchi. C-shaped cartilage rings keep it open and cilia and mucus clean the air.'],
+ ['<b>Pharynx</b> and <b>larynx</b>: where and what?','Pharynx (throat) is behind the nose and mouth and carries both air and food. Larynx (voice box) is below it, holds the vocal cords and leads to the trachea.'],
+ ['<b>Epiglottis</b>: where and what?','A flap at the top of the larynx. It covers the trachea when you swallow so food doesn\'t go into the lungs.'],
+ ['Difference between <b>cellular respiration and respiration (breathing)</b>?','Breathing moves air and exchanges gases in the lungs. Cellular respiration happens in mitochondria and uses glucose and O₂ to make ATP.'],
+ ['Role of <b>warming, moistening and filtering</b> air?','The nose and airway warm and moisten air so it doesn\'t damage the lungs, and hairs, mucus and cilia filter out dust and germs before air reaches the alveoli.'],
+ ['What is <b>diffusion</b> and how does it work in the alveoli?','Movement from high to low concentration without energy. O₂ moves from the air into the blood and CO₂ moves from the blood into the air.'],
+ ['When you <b>inhale</b>, what causes air to fill the lungs?','The diaphragm contracts, the chest volume increases and the pressure inside drops, so air flows in from the higher-pressure outside.'],
+ ['How does the <b>medulla oblongata</b> monitor breathing?','It senses CO₂ (acid) levels in the blood. When CO₂ rises it signals the diaphragm and rib muscles to breathe faster; when low it slows them.'],
+ ['Function and location of the <b>sinoatrial (SA) node</b>?','The heart\'s pacemaker, in the wall of the right atrium. It generates the electrical signal that starts each heartbeat.']
+ ];return `<div class="list bench">${Q.map(([q,a],i)=>`<details class="li" style="display:block"><summary><b style="color:var(--ac);font-family:var(--mono);margin-right:8px">${String(i+1).padStart(2,'0')}</b>${q}</summary><div class="small" style="margin-top:8px;padding-left:34px;color:var(--body)">${a}</div></details>`).join('')}</div>`})()),
+ Mem('Quiz yourself: cover the answer, say it out loud, then tap to check. Missed ones? Tap “Copy to my notebook” below and add it in your own words.')]}
+);
+
 [...MATH_NOTES,...SCI_NOTES].forEach(n=>{n.html=`<div class="nt"><p class="idea"><span class="lbl">Big idea</span>${n.idea}</p>${n.b.map(blockHTML).join('')}</div>`});
 
 const SCI_QS=[
@@ -1000,15 +1118,76 @@ tr('tr17','science','resp',`The three stages of cellular respiration.`,[`Glycoly
 tr('tr18','science','water',`Blood stays near pH 7.4 during exercise.`,[`Exercise adds acid (H⁺) to the blood.`,`The bicarbonate buffer absorbs the extra H⁺.`,`So blood pH stays roughly stable.`],3,[`All correct: a buffer <b>resists changes in pH</b> by absorbing extra H⁺ or OH⁻.`])
 ];
 
+/* ---------- Ch 37 questions, cards and traps ---------- */
+SCI_QS.push(
+mc('h1','heart',1,`Which chamber pumps oxygen-rich blood to the whole body?`,[`Left ventricle`,`Right ventricle`,`Left atrium`,`Right atrium`],0,[`The left ventricle sends blood out through the aorta to the body.`,`That is why it has the thickest, strongest wall.`]),
+mc('h2','heart',1,`The aorta carries blood…`,[`from the left ventricle to the body`,`from the right ventricle to the lungs`,`from the lungs to the left atrium`,`from the body to the right atrium`],0,[`The aorta is the largest artery and leaves the left ventricle.`,`Lungs → left atrium uses the pulmonary veins; body → right atrium uses the vena cavae.`]),
+mc('h3','heart',1,`Which valve lies between the left atrium and left ventricle?`,[`Mitral (bicuspid) valve`,`Tricuspid valve`,`Pulmonary valve`,`Aortic valve`],0,[`Mitral = left atrioventricular valve.`,`Tricuspid is the matching valve on the right side.`]),
+mc('h4','heart',1,`What is the main job of the heart valves?`,[`Keep blood flowing one way`,`Add oxygen to the blood`,`Filter germs`,`Make red blood cells`],0,[`Valves close after each beat so blood cannot flow backward.`,`The “lub-dub” sound is valves closing.`]),
+mc('h5','heart',2,`What is the septum?`,[`The wall that separates the left and right sides of the heart`,`The valve between the atria and ventricles`,`A blood vessel on the heart's surface`,`The heart's pacemaker`],0,[`The septum prevents oxygen-rich and oxygen-poor blood from mixing.`]),
+mc('h6','heart',1,`The right atrium receives blood from…`,[`the body, through the vena cavae`,`the lungs, through the pulmonary veins`,`the left ventricle`,`the aorta`],0,[`Oxygen-poor blood returns from the body to the right atrium.`,`The lungs' blood returns to the LEFT atrium.`]),
+mc('h7','heart',2,`Which vessel carries oxygen-POOR blood?`,[`Pulmonary artery`,`Pulmonary vein`,`Aorta`,`Coronary artery`],0,[`Arteries go away from the heart. The pulmonary artery takes oxygen-poor blood from the right ventricle to the lungs.`,`Pulmonary veins return oxygen-rich blood.`]),
+mc('h8','heart',2,`Which is the correct order of blood flow, starting at the right ventricle?`,[`Right ventricle → lungs → left atrium → left ventricle → body`,`Right ventricle → body → left atrium → lungs`,`Right ventricle → left ventricle → lungs → body`,`Right ventricle → right atrium → lungs → left ventricle`],0,[`Right side → lungs (pulmonary circulation) → left side → body (systemic circulation).`]),
+mc('h9','heart',1,`The pulmonary circulation carries blood between the…`,[`heart and lungs`,`heart and body`,`liver and kidneys`,`brain and lungs`],0,[`Pulmonary = lungs. The loop is heart → lungs → heart.`,`Systemic is heart → body → heart.`]),
+mc('h10','heart',1,`What starts each heartbeat?`,[`The SA node (pacemaker) in the right atrium`,`The aortic valve`,`The medulla oblongata alone`,`The septum`],0,[`The sinoatrial node sends electrical signals that make the heart contract.`]),
+fi('h11','heart',1,`The heart's natural pacemaker is the ___ node (two letters).`,['sa','sinoatrial','sa node','sinoatrial node'],`SA (sinoatrial) node`,[`It sits in the wall of the right atrium and sets the heart rate.`]),
+mc('h12','heart',2,`Which chamber has the thickest muscular wall, and why?`,[`Left ventricle: it pumps to the whole body`,`Right ventricle: it pumps to the lungs`,`Left atrium: it receives blood`,`Right atrium: it fills the heart`],0,[`More force is needed to push blood around the whole body than to the nearby lungs.`]),
+mc('h13','heart',1,`The tricuspid valve is between the…`,[`right atrium and right ventricle`,`left atrium and left ventricle`,`left ventricle and aorta`,`right ventricle and pulmonary artery`],0,[`Tri = three flaps. It guards the right atrioventricular opening.`]),
+mc('h14','heart',2,`A student says the pulmonary veins carry oxygen-poor blood. What is the error?`,[`They carry oxygen-rich blood from the lungs to the left atrium`,`Veins never carry blood`,`They go from the body to the heart`,`They are actually arteries`],0,[`Veins return blood to the heart. Pulmonary veins return freshly oxygenated blood from the lungs.`]),
+mc('b1','blood',1,`Which blood cell carries oxygen?`,[`Red blood cell`,`White blood cell`,`Platelet`,`Plasma cell`],0,[`Red blood cells hold hemoglobin, which binds oxygen.`]),
+mc('b2','blood',1,`What is the main job of white blood cells?`,[`Fight infection`,`Carry oxygen`,`Clot blood`,`Carry nutrients`],0,[`White blood cells (leukocytes) defend against germs by engulfing them or making antibodies.`]),
+mc('b3','blood',1,`What do platelets do?`,[`Help blood clot`,`Carry oxygen`,`Fight bacteria`,`Make plasma`],0,[`Platelets plug a cut and trigger fibrin threads that seal it.`]),
+fi('b4','blood',1,`Red blood cells carry oxygen using an iron-containing protein called ___.`,['hemoglobin','haemoglobin'],`Hemoglobin`,[`Hemoglobin binds O₂ in the lungs and releases it in the tissues.`]),
+mc('b5','blood',1,`Blood plasma is mostly…`,[`water`,`red cells`,`platelets`,`fat`],0,[`Plasma is about 90% water, with proteins, nutrients, salts, hormones and wastes dissolved in it.`]),
+mc('b6','blood',1,`Which blood vessels carry blood AWAY from the heart?`,[`Arteries`,`Veins`,`Capillaries`,`Venules`],0,[`A = Away. Arteries leave the heart; veins return to it.`]),
+mc('b7','blood',1,`Why are capillary walls only one cell thick?`,[`So materials can diffuse quickly between blood and cells`,`To keep blood pressure high`,`To store oxygen`,`To stop blood from clotting`],0,[`Capillaries are the exchange vessels. Thin walls make O₂, nutrients, CO₂ and wastes cross easily.`]),
+mc('b8','blood',2,`Why is blood pressure highest in the arteries?`,[`They are closest to the heart's forceful contractions and have thick elastic walls`,`They are the thinnest vessels`,`They contain valves`,`They hold the most plasma`],0,[`Pressure falls as blood moves through capillaries and is lowest in veins.`]),
+mc('b9','blood',2,`Veins have valves because…`,[`blood pressure is low and valves prevent backflow`,`blood pressure is very high`,`they carry oxygen-rich blood`,`they exchange gases`],0,[`Low pressure could let blood slide backward, so one-way valves keep it moving to the heart.`]),
+mc('b10','blood',1,`Which is a main cause of cardiovascular disease?`,[`Plaque build-up in artery walls`,`Too much oxygen`,`Low cholesterol`,`Drinking water`],0,[`Cholesterol and fat form plaque (atherosclerosis), narrowing arteries.`,`High blood pressure, smoking and inactivity also raise risk.`]),
+mc('b11','blood',2,`A stent is used to…`,[`prop open a narrowed artery`,`replace a heart valve`,`remove red blood cells`,`add platelets`],0,[`After angioplasty a small mesh tube (stent) holds the artery open so blood can flow.`]),
+mc('b12','blood',1,`Which are the three main parts of the circulatory system?`,[`Heart, blood vessels, blood`,`Lungs, trachea, alveoli`,`Brain, spine, nerves`,`Stomach, liver, intestines`],0,[`The heart pumps, vessels carry, and blood is the transport fluid.`]),
+mc('b13','blood',2,`Where does gas exchange between blood and body cells happen?`,[`Capillaries`,`Arteries`,`Veins`,`The aorta`],0,[`Only capillaries are thin enough for diffusion to the cells.`]),
+mc('b14','blood',1,`Blood clotting is important because it…`,[`stops blood loss from a damaged vessel`,`carries oxygen`,`fights viruses`,`warms the body`],0,[`Platelets and fibrin form a clot that seals a wound.`]),
+mc('r1','breath',1,`What is the correct path of air?`,[`Nose → pharynx → larynx → trachea → bronchi → alveoli`,`Nose → trachea → pharynx → larynx → alveoli`,`Mouth → alveoli → bronchi → trachea`,`Nose → larynx → pharynx → bronchi → trachea`],0,[`Air goes from the throat (pharynx) to the voice box (larynx), down the trachea, into two bronchi, then to the alveoli.`]),
+mc('r2','breath',1,`What is the epiglottis for?`,[`It covers the trachea when you swallow`,`It makes mucus`,`It exchanges gases`,`It holds the vocal cords`],0,[`The flap closes over the airway so food goes down the esophagus instead.`]),
+mc('r3','breath',1,`Where does gas exchange happen in the lungs?`,[`Alveoli`,`Trachea`,`Bronchi`,`Larynx`],0,[`Alveoli are one-cell-thick air sacs surrounded by capillaries.`]),
+fi('r4','breath',1,`The tiny air sacs where O₂ and CO₂ are exchanged are called ___.`,['alveoli','alveolus'],`Alveoli`,[`Gas exchange happens by diffusion across their thin walls.`]),
+mc('r5','breath',1,`What is diffusion?`,[`Movement of particles from high to low concentration`,`Movement from low to high using energy`,`Water moving across a membrane only`,`Breaking down food`],0,[`Diffusion is passive: no energy needed, it goes down the concentration gradient.`]),
+mc('r6','breath',2,`In the alveoli, which direction do O₂ and CO₂ diffuse?`,[`O₂ into the blood, CO₂ into the alveoli`,`O₂ into the alveoli, CO₂ into the blood`,`Both into the blood`,`Both into the alveoli`],0,[`O₂ is higher in the air sac, CO₂ is higher in the blood, so each moves toward the side where it is lower.`]),
+mc('r7','breath',2,`When you inhale, the diaphragm…`,[`contracts and flattens, lowering pressure in the chest`,`relaxes and domes up`,`pushes air into the lungs`,`closes the trachea`],0,[`Bigger chest volume → lower pressure → air flows in.`,`The diaphragm doesn't push air; the pressure difference does.`]),
+mc('r8','breath',1,`The large flat muscle at the bottom of the chest cavity is the…`,[`diaphragm`,`pectoral muscle`,`epiglottis`,`septum`],0,[`The diaphragm contracts to pull air in and relaxes to push air out.`]),
+mc('r9','breath',1,`Which part of the brain monitors CO₂ and controls your breathing rate?`,[`Medulla oblongata`,`Cerebrum`,`Cerebellum`,`SA node`],0,[`The medulla senses rising CO₂ (acid) in the blood and speeds up breathing.`,`The SA node is the heart's pacemaker, not in the brain.`]),
+mc('r10','breath',2,`What is the difference between breathing and cellular respiration?`,[`Breathing moves air in the lungs; cellular respiration makes ATP in mitochondria`,`They are the same process`,`Breathing makes ATP`,`Cellular respiration moves air`],0,[`Breathing (ventilation) gets O₂ in and CO₂ out. Cellular respiration uses that O₂ with glucose to make ATP.`]),
+mc('r11','breath',1,`Which structure holds the vocal cords?`,[`Larynx`,`Pharynx`,`Trachea`,`Alveoli`],0,[`The larynx is the voice box.`]),
+mc('r12','breath',1,`Why does the nose warm, moisten and filter incoming air?`,[`So air is gentler on the lungs and germs and dust are trapped`,`To add oxygen`,`To make air heavier`,`To remove CO₂`],0,[`Mucus and hairs trap dust; blood vessels warm the air; moisture protects the delicate alveoli.`]),
+mc('r13','breath',2,`The trachea stays open because of…`,[`rings of cartilage`,`bone`,`air pressure from the diaphragm`,`skeletal muscle`],0,[`C-shaped cartilage rings keep the windpipe from collapsing.`]),
+mc('r14','breath',2,`Why does breathing speed up during exercise?`,[`Muscles make more CO₂, and the medulla signals faster breathing`,`The lungs get bigger`,`Alveoli make more oxygen`,`The trachea widens`],0,[`More cellular respiration → more CO₂ in the blood → the medulla raises breathing rate.`])
+);
+[['heart','Aorta','Largest artery. Carries oxygen-rich blood from the left ventricle to the body.'],['heart','Heart valves','Tricuspid, pulmonary, mitral, aortic. One-way doors that stop backflow.'],['heart','Right atrium / ventricle','Receives body blood / pumps it to the lungs (pulmonary artery).'],['heart','Left atrium / ventricle','Receives lung blood / pumps it to the body (aorta). Thickest wall.'],['heart','Septum','Wall between the left and right sides; keeps oxygen-rich and oxygen-poor blood apart.'],['heart','SA node','The pacemaker in the right atrium. Starts each heartbeat.'],['heart','Pulmonary circulation','Heart → lungs → heart. Drop off CO₂, pick up O₂.'],['heart','Systemic circulation','Heart → body → heart. Deliver O₂ and nutrients, collect CO₂ and wastes.'],
+['blood','Red blood cell','Carries O₂ with hemoglobin. No nucleus. Made in bone marrow.'],['blood','White blood cell','Leukocyte. Fights infection: engulfs germs or makes antibodies.'],['blood','Platelets','Cell fragments that start blood clotting.'],['blood','Plasma','Liquid part of blood (~55%): mostly water plus proteins, nutrients, hormones, wastes.'],['blood','Artery','Carries blood away from the heart. Thick, elastic, muscular walls. Highest pressure.'],['blood','Vein','Returns blood to the heart. Thinner walls with valves. Lowest pressure.'],['blood','Capillary','One-cell-thick walls. Exchange of O₂, CO₂, nutrients and wastes with cells.'],['blood','Atherosclerosis','Plaque build-up in artery walls, a main cause of heart disease.'],['blood','Stent','Mesh tube that props open a narrowed artery after angioplasty.'],
+['breath','Air path','Nose → pharynx → larynx → trachea → bronchi → bronchioles → alveoli.'],['breath','Alveoli','Tiny one-cell-thick air sacs. Gas exchange by diffusion.'],['breath','Epiglottis','Flap that covers the trachea when swallowing.'],['breath','Trachea','Windpipe with cartilage rings, cilia and mucus.'],['breath','Diaphragm','Flat muscle under the lungs. Contracts to inhale, relaxes to exhale.'],['breath','Diffusion','Movement from high to low concentration. No energy needed.'],['breath','Medulla oblongata','Brain stem. Senses CO₂ and controls breathing rate.'],['breath','Breathing vs cellular respiration','Breathing = gas exchange in lungs. Cellular respiration = ATP made in mitochondria.']].forEach((c,i)=>SCI_CARDS.push({id:'sx'+i,topic:c[0],f:c[1],b:c[2]}));
+TRAPS.push(
+tr('tr19','science','heart',`Blood flow through the heart.`,[`Oxygen-poor blood enters the right atrium.`,`It goes to the right ventricle, then to the lungs.`,`It returns from the lungs through the pulmonary veins to the right atrium.`],2,[`Blood from the lungs enters the <b>left</b> atrium, not the right.`]),
+tr('tr20','science','heart',`The heart's valves.`,[`The tricuspid valve is between the right atrium and right ventricle.`,`The aortic valve is between the left ventricle and the aorta.`,`The mitral valve is between the right ventricle and the pulmonary artery.`],2,[`The mitral valve is between the <b>left atrium and left ventricle</b>. The pulmonary valve guards the pulmonary artery.`]),
+tr('tr21','science','blood',`Blood vessels.`,[`Arteries carry blood away from the heart.`,`All arteries carry oxygen-rich blood.`,`Capillaries are where gases and nutrients are exchanged.`],1,[`The <b>pulmonary artery</b> carries oxygen-poor blood. Arteries are defined by direction (away), not oxygen content.`]),
+tr('tr22','science','blood',`Why veins have valves.`,[`Blood pressure in veins is low.`,`Valves stop blood from flowing backward.`,`Veins have the thickest walls because pressure is highest in them.`],2,[`Veins have <b>thinner</b> walls. Arteries are thick because pressure is highest in arteries.`]),
+tr('tr23','science','breath',`How you inhale.`,[`The diaphragm contracts and flattens.`,`The chest volume increases, so pressure drops.`,`The lungs' own muscles pull air in.`],2,[`Lungs have no muscles. The <b>diaphragm and rib muscles</b> create the pressure difference.`]),
+tr('tr24','science','breath',`Gas exchange.`,[`Gas exchange happens in the alveoli.`,`O₂ diffuses from the alveoli into the blood.`,`CO₂ diffuses from the alveoli into the blood to be carried away.`],2,[`CO₂ diffuses from the <b>blood into the alveoli</b> so it can be breathed out.`]),
+tr('tr25','science','breath',`Breathing and energy.`,[`Breathing brings O₂ into the body.`,`Cellular respiration in mitochondria uses O₂ to make ATP.`,`Breathing is another name for cellular respiration.`],2,[`They are different. Breathing moves gases; <b>cellular respiration</b> is the chemical reaction in cells that makes ATP.`]),
+tr('tr26','math','9.4',`Skew and center.`,[`The data has a long tail to the right.`,`So the data is skewed right.`,`That means the mean is less than the median.`],2,[`Skewed right pulls the mean up: <b>mean &gt; median</b>.`]),
+tr('tr27','math','7.1',`Classify y = 4x + 1 and y = 4x + 7.`,[`Both have slope 4.`,`The y-intercepts are different.`,`So the lines cross once: one solution.`],2,[`Same slope and different intercepts mean parallel lines: <b>no solution</b>.`]),
+tr('tr28','math','7.2',`Solve x + y = 10 and x − y = 4 by elimination.`,[`Add the equations: 2x = 14.`,`x = 7.`,`Substitute: 7 + y = 10 so y = 17.`],2,[`7 + y = 10 gives <b>y = 3</b>. Check: 7 − 3 = 4 ✓.`])
+);
+
 /* ---------- state ---------- */
 const LS='finalsStudyHub.v1';
-const DEF=()=>({v:1,custom:{math:{notes:[],qs:[]},science:{notes:[],qs:[]},spanish:{notes:[],vocab:[],qs:[]}},done:{},mastered:{},flash:{},scores:{},hist:[],xp:0,streak:{n:0,last:''},att:[],sound:false,blitzBest:{},winter:false,fx:true});
+const DEF=()=>({v:1,custom:{math:{notes:[],qs:[]},science:{notes:[],qs:[]},spanish:{notes:[],vocab:[],qs:[]}},done:{},mastered:{},flash:{},scores:{},hist:[],xp:0,streak:{n:0,last:''},att:[],sound:false,blitzBest:{},nb:[],winter:false,fx:true});
 const merge=(d,o)=>{for(const k in o){const a=d[k],b=o[k];if(b&&typeof b==='object'&&!Array.isArray(b)&&a&&typeof a==='object'&&!Array.isArray(a))merge(a,b);else d[k]=b}return d};
 let S=DEF();
 try{const raw=localStorage.getItem(LS);if(raw)S=merge(DEF(),JSON.parse(raw))}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
-const TABS=['overview','math','science','spanish'];
-const NAMES={overview:'Overview',math:'Math',science:'Science',spanish:'Spanish'};
+const TABS=['overview','math','science','spanish','notes'];
+const NAMES={overview:'Overview',math:'Math',science:'Science',spanish:'Spanish',notes:'Notebook'};
 const ACC={overview:'var(--ov)',math:'var(--math)',science:'var(--sci)',spanish:'var(--spa)'};
 const SUBTITLE={math:'Integrated Math 1 · Modules 6–9',science:'9th Grade Honors Biology',spanish:'Your own units, vocab and quiz questions'};
 const UI={tab:'overview',anim:true,gf:{math:'all',science:'all'},slide:0,search:'',pq:'week',sub:{math:'guide',science:'guide',spanish:'guide'},open:{'n7.5':1,'sn-water':1},qset:{},deck:{science:{i:0,only:false,unit:'all'},spanish:{i:0,only:false,unit:'all'}}};
@@ -1067,7 +1246,7 @@ function topHTML(){
 <label class="search${UI.search?' open':''}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search notes & topics…" value="${esc(UI.search)}" aria-label="Search notes" autocomplete="off"></label>
 <div class="seg sm" role="tablist" aria-label="Subject">${TABS.map((t,i)=>`<button role="tab" aria-selected="${UI.tab===t}" class="${UI.tab===t?'on':''}" data-act="tab" data-tab="${t}"><small>0${i+1}</small>${NAMES[t]}</button>`).join('')}</div>
 ${xpHTML()}
-<div class="tbr"><button class="btn sm pri addb" data-act="add" data-s="${UI.tab==='overview'?'math':UI.tab}">+ Add</button><button class="icb sbtn" data-act="search" aria-label="Search notes">${SV.search}</button><button class="icb snowb" id="snowBtn" data-act="winter" aria-pressed="${!!S.winter}" aria-label="Toggle winter mode" title="Winter mode">${SNOWSVG}</button><button class="icb" data-act="menu" aria-label="Menu">${SV.dots}</button></div></div>
+<div class="tbr"><button class="btn sm pri addb" data-act="${UI.tab==='notes'?'nbnew':'add'}" data-t="blank" data-s="${UI.tab==='overview'?'math':UI.tab}">+ ${UI.tab==='notes'?'Note':'Add'}</button><button class="icb sbtn" data-act="search" aria-label="Search notes">${SV.search}</button><button class="icb snowb" id="snowBtn" data-act="winter" aria-pressed="${!!S.winter}" aria-label="Toggle winter mode" title="Winter mode">${SNOWSVG}</button><button class="icb" data-act="menu" aria-label="Menu">${SV.dots}</button></div></div>
 <div class="lights" aria-hidden="true"><div class="wire"></div><div class="bulbs">${Array.from({length:22},(_,i)=>`<i class="b" style="--c:${bc[i%5]};--d:${(i*.37%1.8).toFixed(2)}s"></i>`).join('')}</div></div>`}
 
 /* ---------- hero, strip, bento ---------- */
@@ -1137,9 +1316,10 @@ function subHead(s,tabs){
 function vSearch(){
  const q=UI.search.toLowerCase().trim(),hits=[];
  for(const s of ['math','science','spanish'])for(const n of [...notesOf(s),...S.custom[s].notes]){const title=n.title||topicLabel(s,n.topic),txt=title+' — '+(n.custom?n.body:plain(n.html)),i=txt.toLowerCase().indexOf(q);if(i>=0)hits.push({s,n,title,snip:txt.slice(Math.max(0,i-40),i+100)})}
+ for(const n of S.nb)if((n.title+' '+n.body).toLowerCase().includes(q)){const txt=n.title+' — '+n.body,i=txt.toLowerCase().indexOf(q);hits.push({s:'notes',nb:1,n,title:'📓 '+(n.title||'Untitled note'),snip:txt.slice(Math.max(0,i-40),i+100)})}
  const qn=['math','science','spanish'].reduce((a,s)=>a+allQs(s).filter(x=>plain(String(x.q)).toLowerCase().includes(q)).length,0);
  return `<div class="row between rise" style="--i:0;margin-bottom:14px"><h2>Results for “${esc(UI.search.trim())}”</h2><button class="btn sm" data-act="clrsearch">Clear search</button></div>
- <div class="ggrid">${hits.map((h,i)=>`<button class="card lift rise sres" style="--i:${i+1};--ac:${ACC[h.s]}" data-act="open" data-s="${h.s}" data-id="${h.n.id}"><span class="pill">${NAMES[h.s]}</span><b>${esc(h.title)}</b><span class="tiny">…${esc(h.snip)}…</span></button>`).join('')||'<p class="mute">No notes match.</p>'}</div>
+ <div class="ggrid">${hits.map((h,i)=>`<button class="card lift rise sres" style="--i:${i+1};--ac:${ACC[h.s]}" data-act="${h.nb?'tab':'open'}" data-tab="notes" data-s="${h.s}" data-id="${h.n.id}"><span class="pill">${NAMES[h.s]}</span><b>${esc(h.title)}</b><span class="tiny">…${esc(h.snip)}…</span></button>`).join('')||'<p class="mute">No notes match.</p>'}</div>
  ${qn?`<p class="mute" style="margin-top:16px">${qn} quiz question${qn>1?'s':''} also mention this.</p>`:''}`;
 }
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
@@ -1157,11 +1337,11 @@ function vSubject(s){
 }
 function accHTML(s,n,i){
  const open=UI.open[n.id],done=S.done[n.id];
- const title=n.title||topicLabel(s,n.topic),pv=n.custom?n.body:plain(n.idea||n.html);
- return `<section class="card acc rise${open?' open':''}" style="--i:${i};--ac:${ACC[s]}" data-id="${n.id}"><div class="acc-h"><button class="acc-t" data-act="acc" aria-expanded="${!!open}">${CHEV}<span><b>${esc(title)}</b><span class="row" style="gap:6px;margin-top:${n.hot||n.custom?4:0}px">${n.hot?'<span class="pill">★ High priority</span>':''}${n.custom?'<span class="pill gray">Mine</span>':''}</span></span></button><button class="chk${done?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${done?'Reviewed':'Mark reviewed'}</button></div><div class="prev">${esc(pv.slice(0,170))}</div><div class="acc-b"><div class="acc-in"><div class="notes">${n.custom?esc(n.body).replace(/\n/g,'<br>')+`<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delnote" data-s="${s}" data-id="${n.id}">Delete note</button></div>`:n.html}</div></div></div></section>`;
+ const title=n.title||(s==='math'?tName(s,n.topic):topicLabel(s,n.topic)),pv=n.custom?n.body:plain(n.idea||n.html),tag=s==='math'&&!n.custom?tTag(n.topic):'';
+ return `<section class="card acc rise${open?' open':''}" style="--i:${i};--ac:${ACC[s]}" data-id="${n.id}"><div class="acc-h"><button class="acc-t" data-act="acc" aria-expanded="${!!open}">${CHEV}<span><b>${esc(title)}</b><span class="row" style="gap:6px;margin-top:${n.hot||n.custom?4:0}px">${tag?`<span class="pill gray">${tag}</span>`:''}${n.hot?'<span class="pill">★ High priority</span>':''}${n.custom?'<span class="pill gray">Mine</span>':''}</span></span></button><button class="chk${done?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${done?'Reviewed':'Mark reviewed'}</button></div><div class="prev">${esc(pv.slice(0,170))}</div><div class="acc-b"><div class="acc-in"><div class="notes">${n.custom?esc(n.body).replace(/\n/g,'<br>')+`<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delnote" data-s="${s}" data-id="${n.id}">Delete note</button></div>`:n.html+`<div class="row" style="margin-top:14px"><button class="btn sm" data-act="nbfrom" data-s="${s}" data-id="${n.id}">+ Copy to my notebook</button></div>`}</div></div></div></section>`;
 }
-const GPILLS={math:[['all','All'],['6','Module 6'],['7','Module 7'],['8','Module 8'],['9','Module 9'],['75up','★ 7-5 & after']],science:[['all','All'],...Object.entries(SCI_TOPICS).map(([k,v])=>[k,v.split(/,| & /)[0]])]};
-const gmatch=(s,n,f)=>f==='all'||(s==='math'?(f==='75up'?parseFloat(n.topic)>=7.5:String(n.topic)[0]===f):n.topic===f);
+const GPILLS={math:[['all','All'],['6','Module 6'],['7','Module 7'],['8','Module 8'],['9','Module 9'],['75up','★ 7-5 & after']],science:[['all','All'],['ch37','Ch 37 Benchmark'],...Object.entries(SCI_TOPICS).map(([k,v])=>[k,v.split(/,| & /)[0]])]};
+const gmatch=(s,n,f)=>f==='all'||(f==='ch37'?['heart','blood','breath','bench'].includes(n.topic):s==='math'?(f==='75up'?parseFloat(n.topic)>=7.5:String(n.topic)[0]===f):n.topic===f);
 function featHTML(){return `<section class="card feat rise" style="--i:3;--ac:var(--math)"><div><span class="pill">★ Featured · highest priority</span><h2 style="margin:10px 0 6px">Lesson 7-5 · Systems of Linear Inequalities</h2><p class="mute">Overlap = solution. Points on a solid line inside the other region count; points on a dashed line never do.</p><div class="row" style="margin-top:14px"><button class="btn pri" data-act="goex" data-s="math" data-v="g75">Launch 7-5 Grapher</button><button class="btn" data-act="quizf" data-s="math" data-v="75">Quiz 7-5</button><button class="btn ghost" data-act="open" data-s="math" data-id="n7.5">Read the notes</button></div></div><div class="fart">${ART.sys}</div></section>`}
 function vGuide(s){
  const f=UI.gf[s]||'all',all=[...notesOf(s),...S.custom[s].notes],notes=all.filter(n=>gmatch(s,n,f));let i=4;
@@ -1296,22 +1476,7 @@ function deckHTML(s){
 }
 
 /* ---------- quiz ---------- */
-function qset(s){return UI.qset[s]||(UI.qset[s]={f:s==='math'?'75':'all',d:'any',m:'mixed',n:'10'})}
-function pool(s,o){const F=filters(s).find(f=>f[0]===o.f)||filters(s)[0];if(o.m==='trap'){const t=TRAPS.filter(q=>q.subj===s),f=t.filter(F[2]);return f.length?f:t}return allQs(s).filter(q=>F[2](q)&&(o.d==='any'||(o.d==='core'?q.d<=1:q.d>=2))&&(o.m==='flip'?true:o.m==='mc'||o.m==='blitz'?q.t==='mc':o.m==='in'?q.t==='in':q.t!=='flip'))}
 const MODES=[['mixed','Mixed (choice + typed)'],['mc','Multiple choice'],['in','Fill-in / numeric'],['flip','Flip cards'],['blitz','60-Second Blitz'],['trap','Spot the Trap']];
-function setupHTML(s){
- const o=qset(s),fl=filters(s),n=pool(s,o).length;
- const best=Object.entries(S.scores).filter(([k,v])=>v.subj===s).sort((a,b)=>b[1].at-a[1].at);
- const mine=S.custom[s].qs;
- return `<div class="g2"><div class="card"><h3 style="margin-bottom:14px">Build a quiz</h3><div class="form">
- <label class="f">Topic<select data-in="qs" data-s="${s}" data-k="f">${fl.map(f=>`<option value="${esc(f[0])}"${o.f===f[0]?' selected':''}>${esc(f[1])}</option>`).join('')}</select></label>
- <div class="f2"><label class="f">Difficulty<select data-in="qs" data-s="${s}" data-k="d"><option value="any"${o.d==='any'?' selected':''}>Any difficulty</option><option value="core"${o.d==='core'?' selected':''}>Core</option><option value="hard"${o.d==='hard'?' selected':''}>Honors / challenge</option></select></label>
- <label class="f">Length<select data-in="qs" data-s="${s}" data-k="n">${['5','10','15','20','all'].map(v=>`<option value="${v}"${o.n===v?' selected':''}>${v==='all'?'All matching':v+' questions'}</option>`).join('')}</select></label></div>
- <div><div class="f" style="font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px">Mode</div><div class="chips">${MODES.filter(m=>m[0]!=='trap'||s!=='spanish').map(([k,l])=>`<button class="chipb${o.m===k?' on':''}" data-act="qmode" data-s="${s}" data-m="${k}">${l}</button>`).join('')}</div></div>
- <div class="row between" style="margin-top:4px"><span class="mute small">${n} question${n===1?'':'s'} match</span><button class="btn pri" data-act="qstart" data-s="${s}"${n?'':' disabled'}>${o.m==='blitz'?'Start 60s Blitz':o.m==='trap'?'Start Spot the Trap':'Start quiz'}</button></div></div></div>
- <div class="stack" style="margin-top:0"><div class="card"><h3 style="margin-bottom:10px">Best scores</h3>${best.length?`<div class="list">${best.slice(0,8).map(([k,v])=>`<div class="li"><div><b>${esc(v.label)}</b><div class="tiny">${v.n} attempt${v.n>1?'s':''} · last ${v.last}%</div></div><span class="pill">${v.best}%</span></div>`).join('')}</div>`:'<p class="mute small">Finish a quiz to save your best score here.</p>'}</div>
- <div class="card"><div class="row between"><h3>My questions</h3><button class="btn sm pri" data-act="add" data-s="${s}" data-k="q">+ Add question</button></div>${mine.length?`<div class="list" style="margin-top:10px">${mine.map(q=>`<div class="li"><div><b>${esc(q.q)}</b><div class="tiny">${esc(topicLabel(s,q.topic))} · ${q.t==='mc'?'Multiple choice':q.t==='in'?'Fill-in':'Flip card'}</div></div><button class="btn sm ghost" data-act="delq" data-s="${s}" data-id="${q.id}" aria-label="Delete question">${XS}</button></div>`).join('')}</div>`:`<p class="mute small" style="margin-top:8px">${s==='spanish'?'Vocab you add becomes translation questions automatically.':'Add your own questions from class — they join the Mixed Finals quiz.'}</p>`}</div></div></div>`;
-}
 const ordOf=q=>q.t!=='mc'?null:q.trap?q.c.map((_,i)=>i):shuffle(q.c.map((_,i)=>i));
 let BT=0;
 function startQuiz(s,list,label,key,mode,retry,blitz){
@@ -1354,7 +1519,7 @@ function resultHTML(s){
  const msg=p===100?'Perfect run. You own this topic.':p>=80?'Strong — clean up the misses and you\'re set.':p>=60?'Getting there. Retry the misses while they\'re fresh.':'Good diagnostic. Re-read the notes, then retry the misses.';
  return `<div class="card fade" style="max-width:820px;margin:0 auto"><div class="row" style="gap:24px"><svg class="ring" viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="54"/><circle class="fg" cx="66" cy="66" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C*(1-p/100)}"/><text x="66" y="66" text-anchor="middle" fill="#f1f3f5" font-size="30" font-weight="700">${p}%</text><text x="66" y="86" text-anchor="middle" fill="#9ca3af" font-size="12">${c} of ${t}</text></svg>
  <div style="flex:1 1 260px"><div class="tiny">${esc(z.label)}</div><h2 style="margin:4px 0 6px">${z.blitz?c+' correct in 60 seconds':c+' / '+t+' correct'}</h2><p class="mute">${z.blitz?(t?p+'% accuracy over '+t+' answers · personal best '+(S.blitzBest[s]||0)+'.':'Time ran out before an answer — try again!'):msg}</p>${best!=null?`<span class="pill">Best on this quiz: ${best}%</span>`:'<span class="pill gray">Retry round — not counted toward best</span>'}</div></div>
- <div class="row" style="margin-top:18px">${missed.length?`<button class="btn pri" data-act="qretry" data-s="${s}">Retry Missed Questions (${missed.length})</button>`:''}<button class="btn" data-act="qagain" data-s="${s}">Take it again</button><button class="btn ghost" data-act="qquit">Change topics</button></div>
+ <div class="row" style="margin-top:18px">${missed.length?`<button class="btn pri" data-act="qretry" data-s="${s}">Retry Missed Questions (${missed.length})</button>`:''}<button class="btn" data-act="qagain" data-s="${s}">Take it again</button><button class="btn ghost" data-act="qquit">Change topics</button>${missed.length?`<button class="btn" data-act="nbmiss" data-s="${s}">Save misses to notebook</button>`:''}</div>
  ${missed.length?`<details style="margin-top:16px"><summary>Review what you missed</summary><div class="list" style="margin-top:8px">${missed.map(q=>`<div class="li" style="display:block"><div>${hx(q,q.q)}</div><div class="okc small" style="margin-top:4px">Answer: ${ansText(q)}</div></div>`).join('')}</div></details>`:''}</div>`;
 }
 function renderQuiz(s,scroll){const el=$('#qz-'+s);if(!el)return;el.innerHTML=quizHTML(s);animBars(el);if(scroll)el.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1411,7 +1576,7 @@ function render(){$('#dock').innerHTML=dockHTML();$('#topbar').innerHTML=topHTML
 function renderMain(){
  const t=UI.tab,m=$('#main');
  m.style.setProperty('--ac',ACC[t]);
- m.innerHTML=UI.search.trim()?vSearch():t==='overview'?vOverview():vSubject(t);
+ m.innerHTML=UI.search.trim()?vSearch():t==='overview'?vOverview():t==='notes'?vNotebook():vSubject(t);
  m.classList.remove('anim');if(UI.anim){void m.offsetWidth;m.classList.add('anim');UI.anim=false;clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('anim'),1800)}
  animBars(m);reveal(m);countUp(m);
  if(ro)ro.disconnect();
@@ -1910,6 +2075,127 @@ function vSpTools(){return `<div class="stack">
 </div>`}
 Object.assign(ACT,{cjset:t=>{$('#cjIn').value=t.dataset.v;drawCJ()}});
 document.addEventListener('input',e=>{if(e.target.id==='cjIn')drawCJ()});
+
+/* ================= v3 quiz builder: pick any units, strictly ================= */
+const tName=(s,k)=>s==='math'?(MATH_TOPICS[k]||k).split(' · ').pop():s==='science'?(SCI_TOPICS[k]||k):k;
+const tTag=k=>{const p=(MATH_TOPICS[k]||'').split(' · ')[0];return p?('Lesson '+p.replace(/ to /g,'–')):''};
+const MOD_NAMES={6:'Module 6 · Inequalities',7:'Module 7 · Systems',8:'Module 8 · Exponentials & Sequences',9:'Module 9 · Statistics'};
+function unitGroups(s){
+ if(s==='math')return [6,7,8,9].map(m=>({t:MOD_NAMES[m],keys:Object.keys(MATH_TOPICS).filter(k=>k[0]==m)}));
+ if(s==='science')return [{t:'Cells & Energy',keys:['cells','membrane','resp']},{t:'Biochemistry',keys:['water','macro']},{t:'Cell Division',keys:['cycle']},{t:'Body Systems · Ch 37 Benchmark',keys:['heart','blood','breath']}];
+ const u=spUnits();return u.length?[{t:'Your units',keys:u}]:[];
+}
+const allKeys=s=>unitGroups(s).flatMap(g=>g.keys);
+function presets(s){
+ if(s==='math')return[['All units',[]],['Lesson 7-5 only',['7.5']],['7-5 and after',['7.5','8.1','8.3','8.5','9.1','9.4','9.7']],['Statistics (Module 9)',['9.1','9.4','9.7']]];
+ if(s==='science')return[['All units',[]],['Ch 37 Benchmark',['heart','blood','breath']],['Heart only',['heart']],['Respiratory only',['breath']],['Cells & energy',['cells','membrane','resp']]];
+ return[['All units',[]]];
+}
+function legacyUnits(s,v){
+ if(!v||v==='all')return[];
+ if(s==='math'){if(v==='75')return['7.5'];if(v==='75up')return allKeys(s).filter(k=>parseFloat(k)>=7.5);if(/^m\d$/.test(v))return allKeys(s).filter(k=>k[0]===v[1]);if(v[0]==='t')return[v.slice(1)]}
+ if(s==='science'){if(v==='cr')return['cells','membrane','resp'];if(v==='bio')return['water','macro'];if(v[0]==='t')return[v.slice(1)]}
+ if(v.startsWith('u:'))return[v.slice(2)];
+ return[];
+}
+function qset(s){const o=UI.qset[s]||(UI.qset[s]={u:[],kind:'all',d:'any',m:'mixed',n:'10'});if(!Array.isArray(o.u))o.u=[];return o}
+function qPred(s,o){return q=>(!o.u.length||o.u.includes(q.topic))&&(o.kind==='all'||(o.kind==='vocab'?!!q.vocab:s==='spanish'?!q.vocab:!!q.custom))}
+function pool(s,o){
+ const P=qPred(s,o);
+ if(o.m==='trap')return TRAPS.filter(q=>q.subj===s&&P(q));
+ return allQs(s).filter(q=>P(q)&&(o.d==='any'||(o.d==='core'?q.d<=1:q.d>=2))&&(o.m==='flip'?true:o.m==='mc'||o.m==='blitz'?q.t==='mc':o.m==='in'?q.t==='in':q.t!=='flip'));
+}
+function unitLabel(s,o){
+ const base=!o.u.length?(s==='math'?'All math units':s==='science'?'All science units':'All Spanish units'):o.u.length<=2?o.u.map(k=>tName(s,k)).join(' + '):o.u.length+' units';
+ return base+(o.kind==='mine'?' · my questions':o.kind==='vocab'?' · vocab':'');
+}
+function uchip(s,o,k){const on=o.u.includes(k),tg=s==='math'?tTag(k):'',cnt=allQs(s).filter(q=>q.topic===k).length;
+ return `<button class="uchip${on?' on':''}" data-act="qunit" data-s="${s}" data-k="${esc(k)}" aria-pressed="${on}"><span class="uck">${on?CHECK:''}</span><span class="utx"><b>${esc(tName(s,k))}</b><small>${tg?tg+' · ':''}${cnt} question${cnt===1?'':'s'}</small></span></button>`}
+function setupHTML(s){
+ const o=qset(s),n=pool(s,o).length,G=unitGroups(s),best=Object.entries(S.scores).filter(([k,v])=>v.subj===s).sort((a,b)=>b[1].at-a[1].at),mine=S.custom[s].qs;
+ const pr=presets(s),same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+ const unitsSel=o.u.length?o.u.length+' unit'+(o.u.length===1?'':'s')+' selected':'All units (nothing picked)';
+ const trapMsg=o.m==='trap'&&!n?`<div class="ib small" style="margin-top:10px;border-left:3px solid #fbbf24">No Spot-the-Trap items for ${o.u.length?'the units you picked':'this selection'} yet. Pick another mode or add more units.</div>`:'';
+ return `<div class="g2"><div class="card"><h3 style="margin-bottom:4px">Build a quiz</h3><p class="mute small" style="margin-bottom:12px">Tap the units you want to study. Pick one, a few, or leave all unselected for everything.</p><div class="form">
+ <div><div class="row between" style="margin-bottom:8px"><span class="f" style="font-size:14px;color:var(--mute);font-weight:600">Quick picks</span><button class="btn sm ghost" data-act="qclear" data-s="${s}">Clear</button></div><div class="chips">${pr.map(([l,ks])=>`<button class="chipb${same(o.u,ks)?' on':''}" data-act="qpreset" data-s="${s}" data-keys="${esc(ks.join('|'))}">${esc(l)}</button>`).join('')}</div></div>
+ ${G.length?G.map(g=>{const all=g.keys.every(k=>o.u.includes(k));return `<div class="ugroup"><div class="row between"><h4 style="margin:0">${esc(g.t)}</h4><button class="btn sm ghost" data-act="qgroup" data-s="${s}" data-keys="${esc(g.keys.join('|'))}">${all?'Unselect all':'Select all'}</button></div><div class="uchips">${g.keys.map(k=>uchip(s,o,k)).join('')}</div></div>`}).join(''):'<p class="mute small">Add Spanish units first.</p>'}
+ <div class="f2"><label class="f">Difficulty<select data-in="qs" data-s="${s}" data-k="d"><option value="any"${o.d==='any'?' selected':''}>Any difficulty</option><option value="core"${o.d==='core'?' selected':''}>Core</option><option value="hard"${o.d==='hard'?' selected':''}>Honors / challenge</option></select></label>
+ <label class="f">Length<select data-in="qs" data-s="${s}" data-k="n">${['5','10','15','20','all'].map(v=>`<option value="${v}"${o.n===v?' selected':''}>${v==='all'?'All matching':v+' questions'}</option>`).join('')}</select></label></div>
+ ${s==='spanish'||S.custom[s].qs.length?`<label class="f">Questions from<select data-in="qs" data-s="${s}" data-k="kind"><option value="all"${o.kind==='all'?' selected':''}>Everything</option><option value="mine"${o.kind==='mine'?' selected':''}>Only my own questions</option>${s==='spanish'?`<option value="vocab"${o.kind==='vocab'?' selected':''}>Vocab translation only</option>`:''}</select></label>`:''}
+ <div><div class="f" style="font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px">Mode</div><div class="chips">${MODES.filter(m=>m[0]!=='trap'||s!=='spanish').map(([k,l])=>`<button class="chipb${o.m===k?' on':''}" data-act="qmode" data-s="${s}" data-m="${k}">${l}</button>`).join('')}</div></div>${trapMsg}
+ <div class="startbar"><span class="mute small"><b style="color:var(--ink)">${unitsSel}</b><br>${n} question${n===1?'':'s'} match</span><button class="btn pri" data-act="qstart" data-s="${s}"${n?'':' disabled'}>${o.m==='blitz'?'Start 60s Blitz':o.m==='trap'?'Start Spot the Trap':'Start quiz'}</button></div></div></div>
+ <div class="stack" style="margin-top:0"><div class="card"><h3 style="margin-bottom:10px">Best scores</h3>${best.length?`<div class="list">${best.slice(0,8).map(([k,v])=>`<div class="li"><div><b>${esc(v.label)}</b><div class="tiny">${v.n} attempt${v.n>1?'s':''} · last ${v.last}%</div></div><span class="pill">${v.best}%</span></div>`).join('')}</div>`:'<p class="mute small">Finish a quiz to save your best score here.</p>'}</div>
+ <div class="card"><div class="row between"><h3>My questions</h3><button class="btn sm pri" data-act="add" data-s="${s}" data-k="q">+ Add question</button></div>${mine.length?`<div class="list" style="margin-top:10px">${mine.map(q=>`<div class="li"><div><b>${esc(q.q)}</b><div class="tiny">${esc(topicLabel(s,q.topic))} · ${q.t==='mc'?'Multiple choice':q.t==='in'?'Fill-in':'Flip card'}</div></div><button class="btn sm ghost" data-act="delq" data-s="${s}" data-id="${q.id}" aria-label="Delete question">${XS}</button></div>`).join('')}</div>`:`<p class="mute small" style="margin-top:8px">${s==='spanish'?'Vocab you add becomes translation questions automatically.':'Add your own questions from class. They join the quiz for their unit.'}</p>`}</div></div></div>`;
+}
+Object.assign(ACT,{
+ qunit:t=>{const o=qset(t.dataset.s),k=t.dataset.k;o.u=o.u.includes(k)?o.u.filter(x=>x!==k):[...o.u,k];renderQuiz(t.dataset.s)},
+ qgroup:t=>{const o=qset(t.dataset.s),ks=t.dataset.keys.split('|'),all=ks.every(k=>o.u.includes(k));o.u=all?o.u.filter(k=>!ks.includes(k)):[...new Set([...o.u,...ks])];renderQuiz(t.dataset.s)},
+ qpreset:t=>{const o=qset(t.dataset.s);o.u=t.dataset.keys?t.dataset.keys.split('|'):[];renderQuiz(t.dataset.s)},
+ qclear:t=>{qset(t.dataset.s).u=[];renderQuiz(t.dataset.s)},
+ qstart:t=>{const s=t.dataset.s,o=qset(s),lb=unitLabel(s,o),key=s+'|'+[...o.u].sort().join(',')+'|'+o.kind+'|'+o.d+'|'+o.m+'|'+o.n;let list=shuffle(pool(s,o));
+  if(!list.length){toast('No questions match those units.');return}
+  if(o.m==='blitz')return startQuiz(s,list,'60-Second Blitz · '+lb,key,'blitz',false,true);
+  if(o.m==='trap')list=pool(s,o);
+  if(o.n!=='all')list=list.slice(0,+o.n);
+  const ml=MODES.find(m=>m[0]===o.m)[1];startQuiz(s,list,lb+(o.m!=='mixed'?' · '+ml:''),key,o.m,false)},
+ quizf:t=>{const s=t.dataset.s,o=qset(s);o.u=legacyUnits(s,t.dataset.v);o.kind='all';o.m='mixed';clearInterval(BT);QZ[s]=null;go(s,'quiz')},
+ trap:t=>{const s=t.dataset.s||'math',o=qset(s);o.m='trap';o.u=[];o.kind='all';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})},
+ blitz:t=>{const s=t.dataset.s||'math',o=qset(s);o.m='blitz';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})}
+});
+
+
+/* ================= Notebook ================= */
+const NB_SUBJ=[['math','Math'],['science','Science'],['spanish','Spanish'],['general','General']];
+const NB_COL={math:'var(--math)',science:'var(--sci)',spanish:'var(--spa)',general:'var(--nbc)'};
+const NB_TPL={blank:['',''],trick:['Memory trick','Trick: \nWhy it works: \n'],formula:['Formula','Formula: \nWhen to use it: \nExample: \n'],mistake:['Mistake I made','What I did wrong: \nWhat is correct: \nHow to avoid it: \n'],vocab:['Words to remember','word = meaning\nword = meaning\n'],steps:['Steps','1. \n2. \n3. \n']};
+const NB_SYM=['→','≤','≥','≠','±','×','÷','√','²','³','π','°','Δ','½','∅','ℝ','∴','✓','•'];
+UI.nbf='all';UI.nbq='';
+const nbWords=t=>(t.trim().match(/\S+/g)||[]).length;
+const nbTime=ts=>{const d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()?'today '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'})};
+function nbCard(n,i){
+ return `<article class="card nbc rise" style="--i:${Math.min(i,6)};--ac:${NB_COL[n.subj]||'var(--nbc)'}" data-id="${n.id}"><div class="nbtop"><select class="nbs" data-in="nb" data-id="${n.id}" data-k="subj" aria-label="Subject">${NB_SUBJ.map(([k,l])=>`<option value="${k}"${n.subj===k?' selected':''}>${l}</option>`).join('')}</select><div class="row" style="gap:4px;flex-wrap:nowrap"><button class="icb sm${n.pin?' on':''}" data-act="nbpin" data-id="${n.id}" aria-label="${n.pin?'Unpin':'Pin'} note" aria-pressed="${!!n.pin}"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><button class="icb sm" data-act="nbcopy" data-id="${n.id}" aria-label="Copy note"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="icb sm" data-act="nbdel" data-id="${n.id}" aria-label="Delete note"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg></button></div></div>
+ <input type="text" class="nbt" data-in="nb" data-id="${n.id}" data-k="title" value="${esc(n.title)}" placeholder="Title (e.g. Flip the sign rule)" aria-label="Note title" autocomplete="off">
+ <textarea class="nbb" data-in="nb" data-id="${n.id}" data-k="body" placeholder="Write it in your own words. Short and clear is best." aria-label="Note text" rows="5">${esc(n.body)}</textarea>
+ <div class="nbf tiny"><span class="nbm">${nbWords(n.body)} words · edited ${nbTime(n.at)}</span></div></article>`;
+}
+function nbList(){
+ const f=UI.nbf,q=UI.nbq.toLowerCase().trim();
+ const l=[...S.nb].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at).filter(n=>(f==='all'||(f==='pin'?n.pin:n.subj===f))&&(!q||(n.title+' '+n.body).toLowerCase().includes(q)));
+ if(!l.length)return `<div class="card empty rise" style="--i:1"><span class="sq notes lg">${ICON.notes}</span><h2>${S.nb.length?'Nothing here':'Your notebook is empty'}</h2><p class="mute" style="max-width:460px;margin:10px auto 22px">${S.nb.length?'Try a different filter or search.':'Start with a template below. Writing things in your own words is one of the best ways to remember them.'}</p>${S.nb.length?'':'<button class="btn pri" data-act="nbnew" data-t="trick">+ Memory trick</button>'}</div>`;
+ return `<div class="ggrid nbgrid">${l.map(nbCard).join('')}</div>`;
+}
+function vNotebook(){
+ const cnt=k=>k==='all'?S.nb.length:k==='pin'?S.nb.filter(n=>n.pin).length:S.nb.filter(n=>n.subj===k).length;
+ return `<div class="top rise" style="--i:0;margin-bottom:14px"><div class="subhead"><span class="sq notes">${ICON.notes}</span><div><div class="eyebrow" style="margin-bottom:2px">Your own words · saved on this device</div><h2>Notebook</h2></div></div><div class="row"><button class="btn pri" data-act="nbnew" data-t="blank">+ New note</button></div></div>
+ <div class="card rise" style="--i:1;--ac:var(--nbc)"><div class="row between" style="margin-bottom:10px"><h4 style="margin:0">Start from a template</h4><span class="tiny">Notes save as you type</span></div><div class="chips">${[['trick','Memory trick'],['formula','Formula'],['mistake','Mistake I made'],['steps','Steps'],['vocab','Vocab list']].map(([k,l])=>`<button class="chipb" data-act="nbnew" data-t="${k}">+ ${l}</button>`).join('')}</div>
+ <div class="nbsym" role="group" aria-label="Insert a symbol into the note you are editing"><span class="tiny">Symbols:</span>${NB_SYM.map(c=>`<button type="button" class="chipb sym" data-act="ins" data-c="${c}" aria-label="Insert ${c}">${c}</button>`).join('')}</div></div>
+ <div class="row rise" style="--i:2;margin:16px 0 12px;gap:10px"><div class="pills" style="flex:1 1 260px" role="group" aria-label="Filter notes">${[['all','All'],['pin','★ Pinned'],...NB_SUBJ].map(([k,l])=>`<button class="pillb${UI.nbf===k?' on':''}" data-act="nbf" data-k="${k}" aria-pressed="${UI.nbf===k}">${l} <span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
+ <label class="search" style="flex:0 1 240px;min-width:160px"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="nbq" placeholder="Search my notes" value="${esc(UI.nbq)}" aria-label="Search my notes" autocomplete="off"></label></div>
+ <div id="nbList">${nbList()}</div>`;
+}
+let nbT=0;
+const nbSave=()=>{clearTimeout(nbT);nbT=setTimeout(save,350)};
+function nbAdd(n){const note={id:uid(),title:'',body:'',subj:'general',pin:0,at:Date.now(),...n};S.nb.unshift(note);save();return note}
+Object.assign(ACT,{
+ nbnew:t=>{const tp=NB_TPL[t.dataset.t||'blank'],sj=['math','science','spanish'].includes(UI.nbf)?UI.nbf:'general',n=nbAdd({title:tp[0],body:tp[1],subj:sj});if(UI.tab!=='notes'){UI.nbf='all';go('notes')}else{UI.nbf='all';$('#nbList').innerHTML=nbList();renderNbPills()}
+  setTimeout(()=>{const c=$('.nbc[data-id="'+n.id+'"] .nbt');if(c){c.focus();c.scrollIntoView({block:'center',behavior:'smooth'})}},200);toast('New note')},
+ nbf:t=>{UI.nbf=t.dataset.k;renderMain()},
+ nbpin:t=>{const n=S.nb.find(x=>x.id===t.dataset.id);if(!n)return;n.pin=n.pin?0:1;save();renderMain()},
+ nbcopy:async t=>{const n=S.nb.find(x=>x.id===t.dataset.id);if(!n)return;const tx=(n.title?n.title+'\n\n':'')+n.body;try{await navigator.clipboard.writeText(tx);toast('Copied')}catch(e){toast('Select the text and copy it manually')}},
+ nbdel:t=>ask('Delete this note?','Delete',()=>{S.nb=S.nb.filter(x=>x.id!==t.dataset.id);save();renderMain()}),
+ nbfrom:t=>{const s=t.dataset.s,n=[...notesOf(s),...S.custom[s].notes].find(x=>x.id===t.dataset.id);if(!n)return;const title=n.title||tName(s,n.topic),idea=n.custom?n.body:plain(n.idea||n.html).slice(0,400);nbAdd({title,body:idea+'\n\nIn my own words: \n',subj:s});toast('Added to your notebook');const b=t;b.textContent='Added ✓';b.disabled=true},
+ nbmiss:t=>{const s=t.dataset.s,z=QZ[s];if(!z)return;const m=z.list.filter((q,i)=>!z.res[i]);nbAdd({title:'Missed: '+z.label,body:m.map((q,i)=>(i+1)+'. '+plain(String(q.q))+'\n   Answer: '+plain(String(ansText(q)))).join('\n\n'),subj:s});toast('Saved '+m.length+' missed question'+(m.length===1?'':'s')+' to your notebook');t.disabled=true;t.textContent='Saved ✓'}
+});
+function renderNbPills(){const p=$('.pills[aria-label="Filter notes"]');if(!p)return;const cnt=k=>k==='all'?S.nb.length:k==='pin'?S.nb.filter(n=>n.pin).length:S.nb.filter(n=>n.subj===k).length;p.querySelectorAll('.pillb').forEach(b=>{const c=b.querySelector('.cnt');if(c)c.textContent=cnt(b.dataset.k);b.classList.toggle('on',b.dataset.k===UI.nbf)})}
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='nbq'){UI.nbq=t.value;$('#nbList').innerHTML=nbList();return}
+ if(!t.dataset||t.dataset.in!=='nb')return;
+ const n=S.nb.find(x=>x.id===t.dataset.id);if(!n)return;n[t.dataset.k]=t.value;n.at=Date.now();nbSave();
+ const card=t.closest('.nbc');if(t.dataset.k==='body'){t.style.height='auto';t.style.height=Math.min(600,t.scrollHeight+4)+'px'}
+ if(t.dataset.k==='subj'&&card){card.style.setProperty('--ac',NB_COL[t.value])}
+ const m=card&&card.querySelector('.nbm');if(m)m.textContent=nbWords(n.body)+' words · saved just now';
+});
 
 const h0=location.hash.slice(1);if(TABS.includes(h0))UI.tab=h0;
 render();applyWinter(S.winter);
