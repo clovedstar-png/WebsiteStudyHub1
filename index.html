@@ -635,13 +635,133 @@ main.anim .rise{animation:none}
 .pillb{border:1px solid var(--line2,rgba(255,255,255,.14));background:var(--card2);color:inherit;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
 .pillb.on{background:rgba(var(--lr),.16);border-color:rgb(var(--lr))}.pillb .cnt{opacity:.6;font-size:12px;margin-left:4px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
+/* ================= v4 ================= */
+/* --- navigation: phone tab bar / desktop side rail --- */
+.dock.nav4{left:0;right:0;bottom:0;top:auto;transform:none;display:block;gap:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border:0;border-top:1px solid var(--line2);background:linear-gradient(180deg,rgba(18,20,25,.86),rgba(10,11,14,.95));-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.nav4 .nbar{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);max-width:620px;margin:0 auto}
+.nav4 .nind{position:absolute;left:0;top:0;bottom:0;width:calc(100% / var(--n));transform:translateX(calc(var(--ti) * 100%));transition:transform .55s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.nav4 .nind::before{content:"";position:absolute;inset:2px 6px;border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,rgba(var(--lr),.22),rgba(var(--lr),.05) 70%);border:1px solid rgba(var(--lr),.35);box-shadow:0 0 24px rgba(var(--lr),.18),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav4 .nind::after{content:"";position:absolute;left:50%;top:-8px;width:26px;height:3px;margin-left:-13px;border-radius:3px;background:var(--lime);box-shadow:0 0 12px var(--lime),0 0 2px #fff}
+.nav4 .app{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;border:0;background:none;color:var(--mute);min-height:54px;transition:color .3s}
+.nav4 .app .ico{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--c);transition:transform .45s var(--spring)}
+.nav4 .app .ico::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p) * 1%),rgba(255,255,255,.07) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));opacity:.85}
+.nav4 .app .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav4 .app .lab{display:block;font:700 10.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.nav4 .app.on{color:var(--ink)}
+.nav4 .app.on .ico{transform:translateY(-3px) scale(1.12);filter:drop-shadow(0 0 10px var(--c))}
+.nav4 .app:hover .ico{transform:translateY(-2px) scale(1.06)}
+.nav4 .app.on:hover .ico{transform:translateY(-3px) scale(1.14)}
+.nav4 .app .tip,.nav4 .app .dot,.nav4 .app .sq{display:none}
+.topbar .seg{display:none!important}
+@media(min-width:821px){
+ body{padding-left:100px}
+ .dock.nav4{left:16px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:80px;padding:10px 6px;border-radius:26px;border:1px solid var(--line2);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+ .nav4 .nbar{grid-template-columns:1fr;grid-template-rows:repeat(var(--n),1fr)}
+ .nav4 .nind{width:auto;right:0;bottom:auto;height:calc(100% / var(--n));transform:translateY(calc(var(--ti) * 100%))}
+ .nav4 .nind::before{inset:3px 2px}
+ .nav4 .nind::after{left:-8px;top:50%;width:3px;height:26px;margin:-13px 0 0}
+ .nav4 .app{padding:12px 2px 10px;min-height:74px}
+ .nav4 .app .ico{width:40px;height:40px}.nav4 .app .ico svg{width:23px;height:23px}
+}
+.winter .dock.nav4{background:linear-gradient(180deg,rgba(14,26,44,.88),rgba(6,12,22,.96))}
+.winter.frost .nav4 .app .ico::after{content:"";position:absolute;left:5px;right:5px;top:-4px;height:7px;border-radius:6px 6px 3px 3px;background:radial-gradient(ellipse 6px 4px at 4px 0,#fff 0 96%,transparent 100%) 0 0/9px 7px repeat-x;filter:drop-shadow(0 0 3px rgba(139,227,255,.7))}
+/* --- press feel --- */
+.prs{transform:scale(.94)!important;transition:transform .12s ease!important}
+.rel{animation:relb .42s cubic-bezier(.3,1.7,.5,1)}
+@keyframes relb{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+.fold.prs,.lcard.prs{transform:scale(.97)!important}
+#fxv{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0}
+#fxv.ok{animation:fxv .7s ease-out;box-shadow:inset 0 0 120px rgba(74,222,128,.45)}
+#fxv.no{animation:fxv .6s ease-out;box-shadow:inset 0 0 120px rgba(255,90,90,.42)}
+@keyframes fxv{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.shk{animation:shk .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shk .45s}
+::view-transition-old(root){animation:vto .28s ease both}
+::view-transition-new(root){animation:vtn .38s cubic-bezier(.2,.9,.3,1) both}
+@keyframes vto{to{opacity:0;transform:translateX(calc(var(--vtd,1) * -30px));filter:blur(3px)}}
+@keyframes vtn{from{opacity:0;transform:translateX(calc(var(--vtd,1) * 40px));filter:blur(4px)}}
+#dock{view-transition-name:dock}.topbar{view-transition-name:topbar}#snowBack{view-transition-name:snowb}#snowFront{view-transition-name:snowf}
+/* --- folders --- */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.fold{display:grid;gap:8px;text-align:left;color:inherit;padding:22px 20px 18px;margin-top:12px;border-radius:4px 18px 18px 18px;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .35s var(--spring),box-shadow .35s,border-color .3s}
+.fold:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ac) 25%,transparent),0 0 40px color-mix(in srgb,var(--ac) 14%,transparent)}
+.fold .ftab{position:absolute;left:-1px;top:-13px;width:96px;height:14px;border-radius:9px 12px 0 0;background:var(--card);border:1px solid var(--line);border-bottom:0}
+.fold .ftab::after{content:"";position:absolute;left:12px;top:5px;width:30px;height:3px;border-radius:2px;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.fold .fhead{display:flex;justify-content:space-between;align-items:center}
+.fold .fnum{font:800 13px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.fold .ft{font:800 21px/1.15 var(--disp);letter-spacing:.02em}
+.fmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fring{width:46px;height:46px;flex:none}
+.fring circle:last-of-type{transition:stroke-dashoffset 1.2s var(--ease)}
+.fold.latest{border-color:color-mix(in srgb,var(--ac) 60%,transparent);background:radial-gradient(130% 90% at 100% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 60%),var(--card)}
+.lbadge{position:absolute;right:14px;top:-11px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--ac);color:#0b0c0f;font:800 10.5px/1 var(--disp);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.lbadge i{width:7px;height:7px;border-radius:50%;background:#0b0c0f;animation:lbp 1.4s ease-in-out infinite}
+@keyframes lbp{50%{transform:scale(.4);opacity:.4}}
+.nowcard{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:linear-gradient(110deg,color-mix(in srgb,var(--ac) 12%,transparent),transparent 60%),var(--card)}
+.fbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fhero{margin-bottom:16px}.fhero .fring{width:64px;height:64px}
+.fcols{align-items:start;margin-bottom:8px}
+.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hstep{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.hstep>div{display:grid;gap:2px}
+.hn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--disp);background:rgba(var(--lr),.14);color:var(--lime);border:1px solid rgba(var(--lr),.4)}
+.tips,.exl{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.55}
+.exl li::marker{content:"✓  ";color:var(--lime)}
+.fsec{margin:26px 0 12px;font:800 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.lcard{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;color:inherit;padding:16px;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.lcard>div{display:grid;gap:3px}
+.lnum{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 17px/1 var(--disp);color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.lck{font-size:18px;color:var(--mute)}.lcard.done .lck{color:var(--lime)}.lcard.done .lnum{background:var(--ac);color:#0b0c0f}
+/* --- lesson player --- */
+.lsheet{max-width:680px}
+.lesson .ldots{display:flex;gap:6px}.lesson .ldots i{flex:1;height:4px;border-radius:3px;background:var(--line2);transition:background .4s}.lesson .ldots i.d{background:rgba(var(--lr),.55)}.lesson .ldots i.c{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.lesson .lh{font:800 19px/1.2 var(--disp);color:var(--lime);margin:12px 0 8px}
+.lesson .lbody{line-height:1.65;font-size:16px;animation:lin .45s var(--ease)}
+@keyframes lin{from{opacity:0;transform:translateY(10px)}}
+.lx{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--card2);border-left:3px solid var(--lime);font-family:ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.7}
+.ltry{margin-top:16px;padding:14px;border-radius:14px;border:1px dashed rgba(var(--lr),.45);background:rgba(var(--lr),.05)}
+.ltry .chs{margin-top:10px}
+.skrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sksvg{width:100%;max-width:340px;height:auto;color:var(--ink);display:block;margin:0 auto}
+.lt{margin-top:10px}.lt th,.lt td{text-align:center}
+/* --- markdown notes + AI import --- */
+.md h4.mdh,.md h5.mdh,.md h6.mdh{margin:14px 0 6px;font:800 16px/1.25 var(--disp);color:var(--lime)}.md h5.mdh{font-size:15px}.md h6.mdh{font-size:14px;color:var(--ink)}
+.md p{margin:6px 0;line-height:1.6}.md .mdl{margin:6px 0;padding-left:22px;line-height:1.6}.md code{padding:1px 6px;border-radius:5px;background:var(--card2);font-size:.92em}.md hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.mdt{margin:10px 0}
+.aip{margin-top:4px;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}.aip summary{cursor:pointer}.aip textarea{width:100%;margin:10px 0;font:13px/1.5 ui-monospace,Menlo,monospace}
+.aiprev{margin-top:12px;max-height:300px;overflow:auto;padding:12px;border-radius:12px;border:1px dashed var(--line2)}
+.aipn{padding:10px 0;border-bottom:1px solid var(--line)}.aipn:last-child{border:0}
+#sheet textarea#aiTxt{width:100%;min-height:150px}
+.cjt td:first-child{color:var(--mute)}
+/* --- winter panel + frost --- */
+#wpop{position:fixed;z-index:70;width:min(320px,calc(100vw - 20px));padding:16px;border-radius:18px;background:linear-gradient(180deg,rgba(16,30,52,.97),rgba(8,16,30,.98));border:1px solid rgba(139,227,255,.35);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(139,227,255,.15);opacity:0;transform:translateY(-8px) scale(.96);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .35s var(--spring)}
+#wpop.on{opacity:1;transform:none;pointer-events:auto}
+#wpop .wp-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}#wpop .wp-h>div{flex:1;display:grid}
+#wpop .wp-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 50% 30%,rgba(139,227,255,.4),rgba(139,227,255,.08));box-shadow:0 0 18px rgba(139,227,255,.45);animation:spinslow 10s linear infinite}
+#wpop .wp-l{font:700 11px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#9fd8f0;margin:4px 0 8px}
+#wpop .wp-seg{display:flex;width:100%}#wpop .wp-seg button{flex:1}
+#wpop .wp-t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:14px;cursor:pointer}
+#wpop .wp-t input{width:20px;height:20px;accent-color:#8be3ff}
+#wpop .wp-off{width:100%;margin-top:12px}
+.snowb{position:relative}
+.winter .snowb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px dashed rgba(139,227,255,.55);animation:spinslow 9s linear infinite reverse;pointer-events:none}
+.winter .snowb svg{filter:drop-shadow(0 0 6px #8be3ff)}
+.winter.frost .btn.pri::after{opacity:1;border-color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3'/%3E%3C/svg%3E") no-repeat right 9px top 4px/10px 10px,radial-gradient(ellipse 9px 5px at 7px 0,#fff 0 96%,transparent 100%) 0 0/16px 5px repeat-x}
+.winter.frost .chipb,.winter.frost .pillb,.winter.frost .uchip,.winter.frost .icb:not(.snowb),.winter.frost .seg button{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bfeeff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px top 3px;background-size:9px 9px}
+.winter.frost .fold .ftab{background:linear-gradient(#fff,#e6f6ff) top/100% 4px no-repeat,var(--card)}
+.winter.frost .lbadge::before{content:"❄";margin-right:2px}
+.winter.frost .hn,.winter.frost .lnum{box-shadow:0 -2px 0 #e9f8ff inset,0 0 10px rgba(139,227,255,.35)}
+@media(max-width:640px){.skrow{grid-template-columns:1fr}.hstep{grid-template-columns:auto 1fr}.hstep .btn{grid-column:2;justify-self:start}.fold .ft{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.nav4 .nind{transition:none}.rel,.shk{animation:none}}
 </style>
 </head>
 <body>
 <div class="bgart" aria-hidden="true"></div><canvas id="motes" aria-hidden="true"></canvas><canvas id="snowBack" aria-hidden="true"></canvas><canvas id="snowFront" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header class="topbar" id="topbar"></header>
 <main id="main"><p class="mute">Loading Final/Form…</p></main>
-<nav class="dock" id="dock" aria-label="Sections"></nav>
+<nav class="dock nav4" id="dock" aria-label="Sections"></nav>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1179,9 +1299,107 @@ tr('tr27','math','7.1',`Classify y = 4x + 1 and y = 4x + 7.`,[`Both have slope 4
 tr('tr28','math','7.2',`Solve x + y = 10 and x − y = 4 by elimination.`,[`Add the equations: 2x = 14.`,`x = 7.`,`Substitute: 7 + y = 10 so y = 17.`],2,[`7 + y = 10 gives <b>y = 3</b>. Check: 7 − 3 = 4 ✓.`])
 );
 
+/* ---------- v4: Unit 9 question bank (+43) ---------- */
+MATH_QS.push(
+fi('u9a1','9.1',1,`Find the mean of 4, 8, 6, 10, 12.`,8,`8`,[`Add them: 4 + 8 + 6 + 10 + 12 = 40.`,`Divide by how many there are: 40 ÷ 5 = 8.`]),
+fi('u9a2','9.1',1,`Find the median of 3, 9, 4, 7, 12, 5.`,6,`6`,[`Put them in order first: 3, 4, 5, 7, 9, 12.`,`Even count → average the two middle values: (5 + 7) ÷ 2 = 6.`]),
+mc('u9a3','9.1',1,`What is the mode of 2, 3, 3, 5, 7, 7, 7, 9?`,[`3`,`5`,`7`,`There is no mode`],2,[`Mode = the value that shows up most.`,`7 appears three times, more than anything else.`]),
+fi('u9a4','9.1',1,`Find the range of 15, 22, 8, 30, 19.`,22,`22`,[`Range = max − min.`,`30 − 8 = 22.`]),
+mc('u9a5','9.1',1,`The data 10, 12, 14, 16 gets a new value: 100. Which measure changes the MOST?`,[`Median`,`Mode`,`Mean`,`Number of values`],2,[`The mean adds every value, so one huge value drags it far (13 → 30.4).`,`The median only moves a little (13 → 14). It is <b>resistant</b> to outliers.`]),
+mc('u9a6','9.1',2,`Class A and Class B both have a mean test score of 80. Class A has σ = 3 and Class B has σ = 12. Which is true?`,[`Class B did better`,`Class A's scores are more consistent (closer together)`,`Class A has a bigger range for sure`,`You can't compare them`],1,[`Same center, different spread.`,`Smaller standard deviation = values bunched near the mean = more consistent.`]),
+fi('u9a7','9.1',2,`Find the mean absolute deviation (MAD) of 2, 4, 6, 8.`,2,`2`,[`Mean = 20 ÷ 4 = 5.`,`Distances from 5: 3, 1, 1, 3.`,`MAD = average distance = 8 ÷ 4 = 2.`]),
+fi('u9a8','9.1',3,`Find the population standard deviation σ of 2, 4, 6, 8. Round to the nearest hundredth.`,2.24,`≈ 2.24`,[`Mean = 5.`,`Squared deviations: 9, 1, 1, 9 → sum = 20.`,`Divide by n = 4 → 5 (this is the variance).`,`σ = √5 ≈ 2.24.`]),
+fi('u9a9','9.1',1,`45 of the 60 scores are below yours. What is your percentile rank?`,75,`75th percentile`,[`Percentile = (number below ÷ total) × 100.`,`45 ÷ 60 = 0.75 → 75th percentile.`]),
+mc('u9a10','9.1',2,`Every value in a data set goes up by 5. What happens to the standard deviation?`,[`It goes up by 5`,`It stays the same`,`It doubles`,`It becomes 0`],1,[`Adding 5 slides the whole data set over. The mean also goes up by 5.`,`But the distances from the mean don't change, so σ stays the same.`]),
+mc('u9a11','9.1',3,`Every value in a data set is doubled. What happens to the mean and standard deviation?`,[`Both stay the same`,`Mean doubles, σ stays the same`,`Both double`,`Mean stays the same, σ doubles`],2,[`Multiplying stretches the data. Every distance from the mean doubles too.`,`So the mean doubles and σ doubles.`]),
+fi('u9a12','9.1',2,`Your mean on 5 tests is 84. What score do you need on test 6 to raise your mean to 86?`,96,`96`,[`Total so far: 5 × 84 = 420.`,`Total needed: 6 × 86 = 516.`,`516 − 420 = 96.`]),
+mc('u9a13','9.1',1,`Which data display shows every single data value as its own mark?`,[`Histogram`,`Box plot`,`Dot plot`,`Two-way table`],2,[`A dot plot puts one dot per value.`,`A histogram groups values into bars, and a box plot only shows the five-number summary.`]),
+mc('u9a14','9.1',1,`On a histogram, the tallest bar tells you…`,[`the largest data value`,`the interval that has the most data values`,`the mean`,`an outlier`],1,[`Bar height = how many values fall in that interval.`,`Tallest bar = most common interval.`]),
+fi('u9b1','9.4',1,`Data: 3, 5, 7, 8, 10, 12, 15. Find Q<sub>3</sub>.`,12,`12`,[`Median = 8 (the middle value).`,`Upper half (don't include the median): 10, 12, 15.`,`Q<sub>3</sub> = middle of the upper half = 12.`]),
+fi('u9b2','9.4',1,`Data: 3, 5, 7, 8, 10, 12, 15. Find the IQR.`,7,`7`,[`Lower half 3, 5, 7 → Q<sub>1</sub> = 5.`,`Upper half 10, 12, 15 → Q<sub>3</sub> = 12.`,`IQR = 12 − 5 = 7.`]),
+fi('u9b3','9.4',2,`Data: 2, 4, 5, 7, 9, 10, 11, 14. Find Q<sub>1</sub>.`,4.5,`4.5`,[`8 values → the median is between 7 and 9 → 8.`,`Lower half: 2, 4, 5, 7.`,`Q<sub>1</sub> = (4 + 5) ÷ 2 = 4.5.`]),
+mc('u9b4','9.4',1,`Which is NOT part of the five-number summary?`,[`Minimum`,`Q<sub>1</sub>`,`Mean`,`Maximum`],2,[`Five-number summary: min, Q<sub>1</sub>, median, Q<sub>3</sub>, max.`,`The mean is not in it.`]),
+mc('u9b5','9.4',2,`A box plot has a long whisker on the LEFT and the median is close to Q<sub>3</sub>. The data is…`,[`skewed left`,`skewed right`,`symmetric`,`uniform`],0,[`The tail points to the side of the skew.`,`Long left tail → skewed left.`]),
+mc('u9b6','9.4',1,`In a data set, the mean is 62 and the median is 70. The data is most likely…`,[`symmetric`,`skewed right`,`skewed left`,`has no outliers`],2,[`Mean &lt; median → something low is pulling the mean down.`,`A long left tail → skewed left.`]),
+mc('u9b7','9.4',1,`For a symmetric distribution, the mean and median are…`,[`about equal`,`always 0`,`far apart`,`the same as the mode times 2`],0,[`Symmetric = both sides match, so the balance point (mean) and the middle (median) line up.`]),
+fi('u9b8','9.4',2,`Q<sub>1</sub> = 20 and Q<sub>3</sub> = 30. Find the LOWER outlier fence.`,5,`5`,[`IQR = 30 − 20 = 10.`,`1.5 × IQR = 15.`,`Lower fence = Q<sub>1</sub> − 15 = 5. Anything below 5 is an outlier.`]),
+mc('u9b9','9.4',2,`Q<sub>1</sub> = 40 and Q<sub>3</sub> = 60. Is 95 an outlier?`,[`Yes, it is above the upper fence of 90`,`No, the upper fence is 100`,`No, it's less than 2 × Q<sub>3</sub>`,`Yes, anything above Q<sub>3</sub> is an outlier`],0,[`IQR = 20, so 1.5 × IQR = 30.`,`Upper fence = 60 + 30 = 90.`,`95 &gt; 90 → outlier.`]),
+mc('u9b10','9.4',1,`What percent of the data is between Q<sub>1</sub> and Q<sub>3</sub> (inside the box)?`,[`25%`,`50%`,`75%`,`100%`],1,[`Each of the 4 sections holds 25%.`,`The box is 2 sections → 50%.`]),
+mc('u9b11','9.4',1,`What percent of the data is ABOVE Q<sub>3</sub>?`,[`25%`,`50%`,`75%`,`It depends on the whisker length`],0,[`Q<sub>3</sub> is the 75th percentile, so 25% is above it.`,`A long whisker doesn't mean more data, just more spread out data.`]),
+mc('u9b12','9.4',2,`Household incomes in a city: most are moderate, but a few are extremely high. The distribution is…`,[`skewed left`,`skewed right`,`symmetric`,`bell-shaped`],1,[`A few very large values make a long tail on the right.`,`Long right tail → skewed right (and mean &gt; median).`]),
+mc('u9b13','9.4',2,`On an easy quiz most students score 9 or 10, but a few score 2 or 3. The distribution is…`,[`skewed left`,`skewed right`,`symmetric`,`uniform`],0,[`The pile is on the high end and the tail stretches toward the low scores.`,`Tail on the left → skewed left.`]),
+mc('u9b14','9.4',2,`Two box plots both have median 70. Plot A has IQR 10 and Plot B has IQR 25. Which is true?`,[`A's middle 50% is more consistent`,`B's scores are higher`,`A has more data`,`They are the same`],0,[`Same center. Compare spread with the IQR.`,`Smaller IQR = the middle half is packed closer together.`]),
+fi('u9b15','9.4',3,`Data: 12, 15, 18, 20, 22, 25, 60. Q<sub>1</sub> = 15 and Q<sub>3</sub> = 25. What is the upper fence?`,40,`40 (so 60 is an outlier)`,[`IQR = 25 − 15 = 10.`,`Upper fence = 25 + 1.5(10) = 40.`,`60 &gt; 40, so 60 is an outlier.`]),
+fi('u9c1','9.7',1,`100 students. Grade 9: 20 basketball, 30 soccer. Grade 10: 25 basketball, 25 soccer. How many students play soccer in all?`,55,`55`,[`That's a marginal frequency: add the soccer column.`,`30 + 25 = 55.`]),
+fi('u9c2','9.7',1,`Same table (100 students; Grade 9: 20 basketball, 30 soccer). What is the joint relative frequency of "Grade 9 AND basketball"? (decimal)`,0.2,`20 ÷ 100 = 0.20`,[`Joint relative frequency = one cell ÷ grand total.`,`20 ÷ 100 = 0.2.`]),
+fi('u9c3','9.7',2,`Same table (Grade 9: 20 basketball, 30 soccer). OF the 9th graders, what fraction play soccer? (decimal)`,0.6,`30 ÷ 50 = 0.60`,[`"Of the 9th graders" → divide by the Grade 9 total: 20 + 30 = 50.`,`30 ÷ 50 = 0.6.`]),
+fi('u9c4','9.7',3,`Same table (soccer: 30 in Grade 9, 25 in Grade 10). OF the soccer players, what fraction are 9th graders? Round to the hundredths.`,0.55,`30 ÷ 55 ≈ 0.55`,[`"Of the soccer players" → divide by the soccer total: 55.`,`30 ÷ 55 ≈ 0.545 ≈ 0.55.`,`Notice this is different from the last question. The "of" part decides what you divide by.`]),
+mc('u9c5','9.7',1,`A question says "of the 10th graders, what percent…". You divide by…`,[`the grand total`,`the 10th grade total`,`the column total`,`the number of cells`],1,[`The words after "of" are your new whole.`,`Divide by the 10th grade total.`]),
+fi('u9c6','9.7',1,`Same table (45 of 100 students play basketball). What is the marginal relative frequency of basketball? (decimal)`,0.45,`45 ÷ 100 = 0.45`,[`Marginal relative frequency = a total ÷ the grand total.`,`45 ÷ 100 = 0.45.`]),
+mc('u9c7','9.7',3,`60% of 9th graders play soccer, but only 50% of 10th graders do. What can you say?`,[`There is no association`,`There is an association: 9th graders are more likely to play soccer`,`10th graders don't like sports`,`You need the mean to decide`],1,[`Compare conditional relative frequencies across groups.`,`If they're different (60% vs 50%), there is an association between grade and sport.`,`If they were about the same, there would be no association.`]),
+fi('u9c8','9.7',1,`A row total is 40. One cell in that row is 15 and the row only has 2 cells. What is the missing cell?`,25,`25`,[`Cells in a row add up to the row total.`,`40 − 15 = 25.`]),
+mc('u9c9','9.7',1,`If you add up ALL the joint relative frequencies in a table, you get…`,[`0`,`0.5`,`1`,`the grand total`],2,[`Each cell ÷ grand total, and all the cells together are the whole group.`,`So they add to 1 (or 100%).`]),
+fi('u9c10','9.7',1,`The row totals of a two-way table are 34 and 46. What is the grand total?`,80,`80`,[`Grand total = sum of row totals (or column totals).`,`34 + 46 = 80.`]),
+mc('u9c11','9.7',1,`Two-way frequency tables are used for…`,[`two categorical variables`,`one quantitative variable`,`finding the mean`,`drawing box plots`],0,[`Categories like grade level and sport, or yes/no.`,`Numbers like heights go in dot plots, histograms and box plots.`]),
+fi('u9c12','9.7',1,`18 out of 72 students said yes. What percent is that?`,25,`25%`,[`18 ÷ 72 = 0.25.`,`× 100 → 25%.`]),
+mc('u9c13','9.7',2,`Which is a CONDITIONAL relative frequency?`,[`12 ÷ 100 (cell ÷ grand total)`,`40 ÷ 100 (row total ÷ grand total)`,`12 ÷ 40 (cell ÷ row total)`,`100 ÷ 12`],2,[`Conditional = cell ÷ the total of ONE row or column.`,`12 ÷ 100 is joint, 40 ÷ 100 is marginal.`]),
+fi('u9c14','9.7',2,`Survey of 80 people: 50 have a pet. Of those with a pet, 35 have a dog. What fraction of pet owners have a dog? (decimal)`,0.7,`35 ÷ 50 = 0.70`,[`"Of those with a pet" → divide by 50, not 80.`,`35 ÷ 50 = 0.7.`]),
+fc('u9f1','9.4',`How to find Q<sub>1</sub> and Q<sub>3</sub>`,`Order the data → find the median → Q<sub>1</sub> = median of the lower half, Q<sub>3</sub> = median of the upper half.`,[`With an odd count, leave the median out of both halves.`]),
+fc('u9f2','9.4',`Which way is it skewed?`,`The TAIL tells you. Tail on the right → skewed right (mean &gt; median). Tail on the left → skewed left (mean &lt; median).`),
+fc('u9f3','9.1',`Mean vs median: which to use?`,`Symmetric, no outliers → mean &amp; σ. Skewed or outliers → median &amp; IQR.`)
+);
+TRAPS.push(
+tr('tr29','math','9.4',`Find Q<sub>1</sub> of 2, 4, 6, 8, 10, 12, 14.`,[`Median = 8.`,`Lower half: 2, 4, 6, 8.`,`Q<sub>1</sub> = (4 + 6) ÷ 2 = 5.`],1,[`With an odd number of values, the median is <b>not</b> part of either half. Lower half = 2, 4, 6 → Q<sub>1</sub> = 4.`]),
+tr('tr30','math','9.1',`Find the median of 9, 2, 7, 4, 5.`,[`The middle number is the 3rd one.`,`The 3rd number in the list is 7.`,`So the median is 7.`],1,[`You must <b>order the data first</b>: 2, 4, 5, 7, 9 → median = 5.`]),
+tr('tr31','math','9.7',`Table: 9th graders 20 basketball, 30 soccer (100 students total). Of the 9th graders, what fraction play soccer?`,[`9th grade total = 20 + 30 = 50.`,`Soccer and 9th grade = 30.`,`30 ÷ 50 = 0.6.`],3,[`No mistake. "Of the 9th graders" means divide by the Grade 9 total, 50.`]),
+tr('tr32','math','9.4',`A box plot's right whisker is very long.`,[`A long whisker means that section has more data in it.`,`The data has a long tail to the right.`,`So the data is skewed right.`],0,[`Every whisker and box section holds about <b>25%</b> of the data. A long whisker means those values are <b>spread out</b>, not that there are more of them.`])
+);
+
+/* ---------- v4: Ch 37 practice test, beyond the study guide (from the class slides) ---------- */
+SCI_QS.push(...[
+['heart',`Humans have a CLOSED circulatory system. What does that mean?`,[`Blood always stays inside vessels`,`Blood leaks into body spaces`,`There is no heart`,`Only arteries carry blood`],0,[`Closed = blood stays in a loop of vessels.`,`Open systems (insects like grasshoppers) let blood wash over organs in open spaces.`]],
+['heart',`Which animal has an OPEN circulatory system?`,[`Human`,`Dog`,`Grasshopper`,`Fish`],2,[`Insects pump blood into open spaces around their organs.`,`Vertebrates (humans, dogs, fish) have closed systems.`]],
+['heart',`The thin protective sac around the heart is the…`,[`myocardium`,`pericardium`,`septum`,`aorta`],1,[`<b>Peri</b>- = around. The pericardium wraps the heart.`]],
+['heart',`Most of the heart is made of a muscle called the…`,[`pericardium`,`myocardium`,`diaphragm`,`endothelium`],1,[`<b>Myo</b> = muscle, <b>cardi</b> = heart.`]],
+['heart',`Oxygen-poor blood from the body enters the heart through the…`,[`pulmonary veins`,`aorta`,`superior and inferior vena cava`,`pulmonary artery`],2,[`Superior vena cava = from the upper body. Inferior vena cava = from the lower body.`,`Both empty into the right atrium.`]],
+['heart',`The pulmonary ARTERY is unusual because it carries…`,[`oxygen-rich blood away from the heart`,`oxygen-poor blood away from the heart to the lungs`,`blood toward the heart`,`lymph`],1,[`Arteries go AWAY from the heart, no matter the oxygen.`,`The pulmonary artery takes oxygen-poor blood to the lungs to pick up O₂.`]],
+['heart',`Which valve does blood pass through when it leaves the right ventricle?`,[`Tricuspid`,`Bicuspid (mitral)`,`Pulmonary semilunar`,`Aortic semilunar`],2,[`Right ventricle → pulmonary semilunar valve → pulmonary artery.`]],
+['heart',`Which valve does blood pass through when it leaves the left ventricle?`,[`Aortic semilunar`,`Tricuspid`,`Pulmonary semilunar`,`Bicuspid`],0,[`Left ventricle → aortic semilunar valve → aorta → body.`]],
+['heart',`The bicuspid valve is also called the…`,[`tricuspid valve`,`mitral valve`,`semilunar valve`,`septum`],1,[`Bicuspid = mitral. It sits between the left atrium and left ventricle.`]],
+['heart',`What is the correct order of the heart's electrical signal?`,[`AV node → SA node → Purkinje fibers → bundle branches`,`SA node → AV node → bundle branches → Purkinje fibers`,`Purkinje fibers → SA node → AV node → bundle branches`,`SA node → Purkinje fibers → AV node → bundle branches`],1,[`It starts at the SA node (the pacemaker) at the top.`,`Then AV node → bundle branches down the septum → Purkinje fibers spread through the ventricles.`]],
+['heart',`The "lub-dub" sound you hear with a stethoscope is made by…`,[`blood hitting the ribs`,`the heart valves closing`,`air in the lungs`,`the SA node firing`],1,[`Lub = the tricuspid and bicuspid valves closing.`,`Dub = the semilunar valves closing.`]],
+['heart',`Which two brain parts work together to control breathing, heart rate and blood pressure?`,[`Cerebrum and cerebellum`,`Pons and medulla oblongata`,`Hypothalamus and pituitary`,`Spinal cord and cerebrum`],1,[`Both are in the brain stem: the pons and the medulla oblongata.`]],
+['heart',`Chemoreceptors that sense CO₂ levels in the blood are located in the…`,[`carotid arteries and aorta`,`alveoli`,`vena cava`,`capillaries of the skin`],0,[`They sit in the carotid arteries (neck) and the aorta and send signals to the brain.`]],
+['heart',`Do you consciously control your heart rate?`,[`Yes, like moving your arm`,`No, it is involuntary`,`Only while sleeping`,`Only during exercise`],1,[`Heart rate is automatic, controlled by the SA node and the brain stem.`]],
+['heart',`An artificial pacemaker is used when…`,[`a valve leaks`,`the heart's natural electrical signal (SA node) isn't working right`,`an artery is blocked`,`the blood is too thin`],1,[`A pacemaker sends small electrical pulses to keep a steady heartbeat.`]],
+['blood',`About how much blood is in the adult human body?`,[`0.5 liters`,`4 to 6 liters`,`15 liters`,`25 liters`],1,[`About 4–6 L, roughly the size of a large soda bottle times two or three.`]],
+['blood',`Blood is made of about…`,[`55% plasma and 45% cells`,`90% cells and 10% plasma`,`100% red blood cells`,`45% plasma and 55% water`],0,[`55% plasma (liquid) and 45% cells.`]],
+['blood',`When blood is spun in a centrifuge, which layer is on the TOP?`,[`Red blood cells`,`White blood cells and platelets`,`Plasma`,`Hemoglobin`],2,[`Plasma (yellow liquid) floats on top.`,`A thin layer of white blood cells and platelets is in the middle, and the heavy red blood cells sink to the bottom.`]],
+['blood',`Plasma is about 90% water. Which of these is NOT found dissolved in plasma?`,[`Hormones`,`Salts`,`Nutrients`,`Red blood cells`],3,[`Red blood cells are cells, not dissolved materials.`,`Plasma carries gases, salts, proteins/enzymes, nutrients, wastes and hormones.`]],
+['blood',`Which is NOT a function of blood?`,[`Regulate body temperature`,`Transport nutrients`,`Fight infection`,`Digest food`],3,[`Digestion is the job of the digestive system.`]],
+['blood',`Which blood type is the universal DONOR?`,[`AB+`,`A+`,`O−`,`B−`],2,[`O− red cells have no A, B or Rh markers, so almost anyone can receive them.`,`AB+ is the universal recipient.`]],
+['blood',`What does the lymphatic system do?`,[`Pumps blood`,`Collects fluid lost from the blood and returns it to the circulatory system`,`Makes oxygen`,`Digests fats only`],1,[`Lymph vessels collect leaked fluid and return it.`,`Lymph nodes along the way screen for pathogens (immune system).`]],
+['blood',`Swollen "glands" in your neck when you're sick are actually…`,[`lymph nodes`,`alveoli`,`valves`,`platelets`],0,[`Lymph nodes fill with immune cells fighting the infection.`]],
+['blood',`Anemia is…`,[`too many white blood cells`,`a reduced ability of the blood to carry oxygen`,`a clotting disorder`,`high blood pressure`],1,[`Often caused by a lack of iron (needed to make hemoglobin).`,`Main symptom: lack of energy.`]],
+['blood',`Leukemia is caused by…`,[`a lack of iron`,`uncontrolled production of immature white blood cells`,`a blocked artery`,`too few platelets from injury`],1,[`The immature leukocytes can't fight infection.`,`Treatments: bone marrow transplant, radiation, chemotherapy.`]],
+['blood',`Hemophilia is a disorder where…`,[`blood does not clot properly`,`red blood cells are sickle shaped`,`the heart beats too fast`,`the lungs fill with fluid`],0,[`It's a genetic blood-clotting disorder, so small cuts can keep bleeding.`]],
+['blood',`Atherosclerosis is…`,[`a hole in the septum`,`plaque (fatty deposits) building up and narrowing the arteries`,`a valve that won't close`,`a lung infection`],1,[`It is the main cause of heart attacks and strokes.`]],
+['blood',`Why are many veins located between skeletal muscles?`,[`To keep them warm`,`Muscle contractions squeeze the veins and push blood back toward the heart`,`So they can carry oxygen`,`To make them thicker`],1,[`Veins have low pressure, so they need help.`,`Squeezing muscles + one-way valves = blood moves toward the heart.`]],
+['blood',`What can happen if you sit or stand still for too long?`,[`Blood pools in your legs (swelling, risk of clots)`,`Your heart stops`,`Your arteries get thinner`,`You make more platelets`],0,[`Without muscle movement, blood in the leg veins moves slowly and pools.`]],
+['blood',`Why are arteries thick-walled and muscular?`,[`To hold valves`,`To handle the high pressure of blood pumped from the heart`,`For gas exchange`,`To slow the blood down to zero`],1,[`Each heartbeat sends a surge of pressure into the arteries.`]],
+['breath',`The nasal cavity is lined with ___ that trap dust and germs.`,[`alveoli`,`cilia (tiny hairs) and mucus`,`cartilage rings`,`capillaries only`],1,[`Mucus traps particles and cilia sweep them away.`]],
+['breath',`Why do boys usually have a larger Adam's apple?`,[`They breathe faster`,`Testosterone makes the thyroid cartilage of the larynx grow larger`,`Their trachea is longer`,`They have more alveoli`],1,[`The Adam's apple is the thyroid cartilage of the larynx (voice box).`]],
+['breath',`What controls the size of the airways in the bronchi and bronchioles?`,[`Smooth muscle around them`,`The epiglottis`,`The diaphragm`,`The pericardium`],0,[`Smooth muscle squeezes or relaxes the airways (this is what tightens in an asthma attack).`]],
+['breath',`About how many alveoli are in each healthy lung?`,[`150`,`15,000`,`150 million`,`150 billion`],2,[`About 150 million each, giving a huge surface area for gas exchange.`]],
+['breath',`In the alveoli, oxygen first ___ before diffusing into the capillaries.`,[`turns into CO₂`,`dissolves in the moisture lining the alveoli`,`binds to platelets`,`goes to the stomach`],1,[`O₂ dissolves in the thin wet layer, then diffuses across into the blood.`]],
+['breath',`How is the respiratory system connected to CELLULAR respiration?`,[`It isn't`,`It brings in the O₂ that mitochondria use to make ATP and removes the CO₂ they produce`,`It makes glucose`,`It digests food for the cells`],1,[`Lungs → blood → cells: O₂ is used in the mitochondria to release energy (ATP).`,`CO₂ waste goes back to the lungs to be exhaled.`]],
+['breath',`Your breathing rate is mainly controlled by the level of ___ in your blood.`,[`oxygen`,`carbon dioxide`,`glucose`,`iron`],1,[`The medulla oblongata watches CO₂. More CO₂ → faster, deeper breathing.`]],
+['breath',`Which is the correct order, getting smaller?`,[`Bronchioles → bronchi → alveoli`,`Trachea → bronchi → bronchioles → alveoli`,`Alveoli → bronchi → trachea`,`Trachea → alveoli → bronchi`],1,[`Windpipe splits into 2 bronchi, which branch into bronchioles, which end in alveoli.`]]
+].map((x,i)=>Object.assign(mc('pt'+(i+1),x[0],2,x[1],x[2],x[3],x[4]),{pt:1})));
+
 /* ---------- state ---------- */
 const LS='finalsStudyHub.v1';
-const DEF=()=>({v:1,custom:{math:{notes:[],qs:[]},science:{notes:[],qs:[]},spanish:{notes:[],vocab:[],qs:[]}},done:{},mastered:{},flash:{},scores:{},hist:[],xp:0,streak:{n:0,last:''},att:[],sound:false,blitzBest:{},nb:[],winter:false,fx:true});
+const DEF=()=>({v:1,custom:{math:{notes:[],qs:[]},science:{notes:[],qs:[]},spanish:{notes:[],vocab:[],qs:[]}},done:{},mastered:{},flash:{},scores:{},hist:[],xp:0,streak:{n:0,last:''},att:[],sound:false,blitzBest:{},nb:[],latest:{},learn:{},snowAmt:1,snowPile:true,frost:true,winter:false,fx:true});
 const merge=(d,o)=>{for(const k in o){const a=d[k],b=o[k];if(b&&typeof b==='object'&&!Array.isArray(b)&&a&&typeof a==='object'&&!Array.isArray(a))merge(a,b);else d[k]=b}return d};
 let S=DEF();
 try{const raw=localStorage.getItem(LS);if(raw)S=merge(DEF(),JSON.parse(raw))}catch(e){}
@@ -1189,18 +1407,18 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const TABS=['overview','math','science','spanish','notes'];
 const NAMES={overview:'Overview',math:'Math',science:'Science',spanish:'Spanish',notes:'Notebook'};
 const ACC={overview:'var(--ov)',math:'var(--math)',science:'var(--sci)',spanish:'var(--spa)'};
-const SUBTITLE={math:'Integrated Math 1 · Modules 6–9',science:'9th Grade Honors Biology',spanish:'Your own units, vocab and quiz questions'};
+const SUBTITLE={math:'Integrated Math 1 · Modules 6–9',science:'9th Grade Honors Biology',spanish:'Spanish 2 · notes, vocab, conjugation & quizzes'};
 const UI={tab:'overview',anim:true,gf:{math:'all',science:'all'},slide:0,search:'',pq:'week',sub:{math:'guide',science:'guide',spanish:'guide'},open:{'n7.5':1,'sn-water':1},qset:{},deck:{science:{i:0,only:false,unit:'all'},spanish:{i:0,only:false,unit:'all'}}};
 const QZ={math:null,science:null,spanish:null};
 
 /* ---------- content access ---------- */
-const topicsOf=s=>s==='math'?MATH_TOPICS:s==='science'?SCI_TOPICS:Object.fromEntries(spUnits().map(u=>[u,u]));
+const topicsOf=s=>s==='math'?MATH_TOPICS:s==='science'?SCI_TOPICS:{...SP_TOPICS,...Object.fromEntries(spUnits().filter(u=>!SP_TOPICS[u]).map(u=>[u,u]))};
 const spUnits=()=>{const c=S.custom.spanish;return[...new Set([...c.notes,...c.vocab,...c.qs].map(x=>x.topic||'General'))]};
 const isPlain=q=>!!q.custom;
 const hx=(q,s)=>isPlain(q)?esc(s).replace(/\n/g,'<br>'):s;
-function vocabQs(){const out=[];for(const v of S.custom.spanish.vocab){const en=v.en.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean),es=v.es.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean);out.push({id:'v'+v.id+'a',topic:v.topic||'General',d:1,t:'in',q:'Translate to English: '+v.es,a:en,show:v.en,s:['"'+v.es+'" means "'+v.en+'".'],custom:1,vocab:1});out.push({id:'v'+v.id+'b',topic:v.topic||'General',d:1,t:'in',q:'Translate to Spanish: '+v.en,a:es,show:v.es,s:['"'+v.en+'" in Spanish is "'+v.es+'". Accents are optional when you type.'],custom:1,vocab:1})}return out}
-const allQs=s=>s==='math'?[...MATH_QS,...S.custom.math.qs]:s==='science'?[...SCI_QS,...S.custom.science.qs]:[...S.custom.spanish.qs,...vocabQs()];
-const notesOf=s=>s==='math'?MATH_NOTES:s==='science'?SCI_NOTES:[];
+function vocabQs(){const out=[];for(const v of [...SP_VOCAB,...S.custom.spanish.vocab]){const en=v.en.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean),es=v.es.split(/[\/,;]/).map(x=>x.trim()).filter(Boolean);out.push({id:'v'+v.id+'a',topic:v.topic||'General',d:1,t:'in',q:'Translate to English: '+v.es,a:en,show:v.en,s:['"'+v.es+'" means "'+v.en+'".'],custom:1,vocab:1});out.push({id:'v'+v.id+'b',topic:v.topic||'General',d:1,t:'in',q:'Translate to Spanish: '+v.en,a:es,show:v.es,s:['"'+v.en+'" in Spanish is "'+v.es+'". Accents are optional when you type.'],custom:1,vocab:1})}return out}
+const allQs=s=>s==='math'?[...MATH_QS,...S.custom.math.qs]:s==='science'?[...SCI_QS,...S.custom.science.qs]:[...SP_QS,...S.custom.spanish.qs,...vocabQs()];
+const notesOf=s=>s==='math'?MATH_NOTES:s==='science'?SCI_NOTES:SP_NOTES;
 function filters(s){
  if(s==='math')return[['all','Mixed Finals Practice (Modules 6–9)',()=>1],['75','Lesson 7-5 Only',q=>q.topic==='7.5'],['75up','Lesson 7-5 & After',q=>parseFloat(q.topic)>=7.5],['m6','Module 6 · Inequalities',q=>q.topic[0]==='6'],['m7','Module 7 · Systems',q=>q.topic[0]==='7'],['m8','Module 8 · Exponentials & Sequences',q=>q.topic[0]==='8'],['m9','Module 9 · Statistics',q=>q.topic[0]==='9'],...Object.entries(MATH_TOPICS).map(([k,v])=>['t'+k,'Lesson '+v,q=>q.topic===k]),['mine','My custom questions',q=>q.custom]];
  if(s==='science')return[['all','Mixed Finals Practice (all units)',()=>1],['cr','Cells & Respiration',q=>['cells','membrane','resp'].includes(q.topic)],['bio','Biochemistry (Water + Macromolecules)',q=>['water','macro'].includes(q.topic)],...Object.entries(SCI_TOPICS).map(([k,v])=>['t'+k,v,q=>q.topic===k]),['mine','My custom questions',q=>q.custom]];
@@ -1265,15 +1483,17 @@ function slidesFor(t){
   s75:{eye:'Featured · Module 7',title:'Lesson 7-5 · Systems of Linear Inequalities',badges:['★ Top priority','Finals','Math · '+mm('7.5')+'% mastered'],syn:'The answer is the double-shaded overlap. Solid-line points can count; dashed-line points never do.',acts:[['goex','Jump to 7-5 Grapher',1,'math','g75'],['blitz','Start Blitz Quiz',0,'math']],art:ART.sys},
   sexp:{eye:'Module 8',title:'Exponentials & Geometric Sequences',badges:['★ High yield',mm('8')+'% mastered','8-1 to 8-6'],syn:'Growth vs. decay, asymptote y = k, compound interest, and geometric sequences as dots on a curve.',acts:[['goex','Open Sequence Explorer',1,'math','gexp'],['quizf','Quiz Module 8',0,'math','m8']],art:ART.exp},
   sstat:{eye:'Module 9',title:'Statistics, Spread & Outliers',badges:['★ High yield',mm('9')+'% mastered','9-1 to 9-7'],syn:'Mean vs. median, IQR fences, box plots and two-way tables. Add an outlier and watch the mean run.',acts:[['goex','Open Outlier Sandbox',1,'math','gout'],['quizf','Quiz Module 9',0,'math','m9']],art:ART.stat},
+  s37:{eye:'Latest · Ch 37 Benchmark',title:'Heart, Blood & Lungs',badges:['★ Studying now','30-Q practice test','5 lessons from zero'],syn:'Your study guide covers part of the test. The practice test adds 20 questions from the class slides that aren\'t on it.',acts:[['ptest','Take the practice test',1,'science',''],['fopen','Open Ch 37 folder',0,'science','ch37']],art:ART.bio},
+  s9:{eye:'Latest · Unit 9',title:'Statistics from zero',badges:['★ Studying now','6 lessons',MATH_QS.filter(q=>q.topic[0]==='9').length+' questions'],syn:'Mean, median, box plots, skew, outliers and two-way tables explained step by step, with pictures.',acts:[['fopen','Open Unit 9',1,'math','m9'],['lesson','Learn skew',0,'math','l9d']],art:ART.stat},
   sbio:{eye:'Honors Biology',title:'Cellular Respiration & the Cell',badges:['★ Finals core',sp.qm+' / '+sp.qt+' mastered','6 units'],syn:'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ~36 ATP — plus buffers, enzymes, transport and the protein pathway.',acts:[['go','Open Biology Guide',1,'science','guide'],['blitz','Start Blitz Quiz',0,'science']],art:ART.bio},
   sgen:{eye:'Honors Biology · Unit 6',title:'Cell Cycle & Nondisjunction',badges:['★ Trap-heavy','Monosomy 2n − 1','Trisomy 2n + 1'],syn:'SA:V ratio, PMAT, cytokinesis, and what happens when chromosomes fail to separate.',acts:[['quizf','Quiz Cell Cycle',1,'science','tcycle'],['trap','Spot the Trap',0,'science']],art:ART.bio},
   strap:{eye:'New mode',title:'Spot the Trap',badges:['★ '+TRAPS.length+' traps','Math + Bio','Worked solutions'],syn:'Worked solutions with one planted mistake — a missed sign flip, a dashed-line point, hydrolysis vs. condensation.',acts:[['trap','Math traps',1,'math'],['trap','Biology traps',0,'science']],art:ART.trap},
-  sspa:{eye:'Spanish',title:'Build your Spanish deck',badges:['Empty — ready for you','Vocab → flashcards','Auto quizzes'],syn:'Paste a vocab list or add notes and questions. Vocab becomes flashcards and translation quizzes.',acts:[['add','+ Add Note / Vocab',1,'spanish','vocab'],['add','+ Add Quiz Question',0,'spanish','q']],art:ART.spa}
+  sspa:{eye:'Spanish 2',title:'Preterite, reflexives & more',badges:['7 units ready','Vocab → flashcards','Auto quizzes'],syn:'Spanish 2 units with notes, conjugation tables, vocab and quizzes. Add your own class notes or paste them from AI.',acts:[['fopen','Open latest unit',1,'spanish','sp_preti'],['aiimp','✦ Paste from AI',0,'spanish','']],art:ART.spa}
  };
- return({overview:['s75','sbio','strap'],math:['s75','sexp','sstat'],science:['sbio','sgen','strap'],spanish:['sspa']})[t].map(k=>A[k]);
+ return({overview:['s9','s37','sspa','s75'],math:['s9','s75','sexp','sstat'],science:['s37','sbio','sgen','strap'],spanish:['sspa']})[t].map(k=>A[k]);
 }
 function heroHTML(t){const sl=slidesFor(t),k=UI.slide%sl.length;
- return `<section class="hero rise" style="--i:0" aria-roledescription="carousel" aria-label="Featured">${sl.map((x,i)=>`<div class="hslide${i===k?' on':''}" aria-hidden="${i!==k}"><div class="hart">${x.art}</div><div class="hc"><div class="eyebrow">${x.eye}</div><h1>${x.title}</h1><div class="badges">${x.badges.slice(0,2).map((b,j)=>`<span class="bdg${j?'':' star'}">${b}</span>`).join('')}</div><p class="syn">${x.syn}</p><div class="row">${x.acts.map(([a,l,p,s,v])=>`<button class="btn${p?' pri':''}" data-act="${a}" data-s="${s||''}" data-v="${v||''}" data-k="${v||''}"${i!==k?' tabindex="-1"':''}>${l}</button>`).join('')}</div></div></div>`).join('')}${sl.length>1?`<div class="hdots">${sl.map((_,i)=>`<button data-act="slide" data-i="${i}" class="${i===k?'on':''}" aria-label="Show slide ${i+1}"><span></span></button>`).join('')}</div>`:''}</section>`}
+ return `<section class="hero rise" style="--i:0" aria-roledescription="carousel" aria-label="Featured">${sl.map((x,i)=>`<div class="hslide${i===k?' on':''}" aria-hidden="${i!==k}"><div class="hart">${x.art}</div><div class="hc"><div class="eyebrow">${x.eye}</div><h1>${x.title}</h1><div class="badges">${x.badges.slice(0,2).map((b,j)=>`<span class="bdg${j?'':' star'}">${b}</span>`).join('')}</div><p class="syn">${x.syn}</p><div class="row">${x.acts.map(([a,l,p,s,v])=>`<button class="btn${p?' pri':''}" data-act="${a}" data-s="${s||''}" data-v="${v||''}" data-k="${v||''}" data-f="${v||''}"${i!==k?' tabindex="-1"':''}>${l}</button>`).join('')}</div></div></div>`).join('')}${sl.length>1?`<div class="hdots">${sl.map((_,i)=>`<button data-act="slide" data-i="${i}" class="${i===k?'on':''}" aria-label="Show slide ${i+1}"><span></span></button>`).join('')}</div>`:''}</section>`}
 function setSlide(i){UI.slide=i;$$('.hslide').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-hidden',j!==i);e.querySelectorAll('button').forEach(b=>b.tabIndex=j===i?0:-1)});$$('.hdots button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 const TIPS=['Dashed line = excluded. Solid line = included, but only inside the other region.','Multiplying or dividing by a negative? Flip the sign first.','Condensation builds and releases water; hydrolysis breaks and uses water.','Monosomy = 2n − 1 = 45. Trisomy = 2n + 1 = 47.','Skewed data or outliers? Report the median and IQR, not the mean.','|x| < negative → no solution. |x| > negative → all real numbers.','Hypertonic outside → water leaves → the cell shrinks.','Compound interest: divide r by n and multiply t by n.'];
 function stripHTML(){const n=streakNow();return `<div class="strip rise" style="--i:1" role="note"><b class="tag">${n?n+'-day streak':'Finals focus'}</b><span>${n?'':'Answer one question today to start a streak. '}${TIPS[new Date().getDate()%TIPS.length]}</span></div>`}
@@ -1324,11 +1544,11 @@ function vSearch(){
 }
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
 function vSubject(s){
- if(s==='spanish'){const c=S.custom.spanish;if(!c.notes.length&&!c.vocab.length&&!c.qs.length&&UI.sub.spanish!=='tools')return subHead(s,SP_TABS)+`<div class="card empty rise" style="--i:1"><span class="sq spanish lg">${ICON.spanish}</span><h2>Your Spanish section is empty</h2><p class="mute" style="max-width:480px;margin:10px auto 22px">Add a unit's vocab (paste a whole list at once), notes, or your own quiz questions. Vocab turns into flashcards and translation quizzes automatically.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="add" data-s="spanish" data-k="vocab">+ Add Note / Vocab</button><button class="btn" data-act="add" data-s="spanish" data-k="q">+ Add Quiz Question</button></div></div>`}
+ if(false){const c=S.custom.spanish;if(!c.notes.length&&!c.vocab.length&&!c.qs.length&&UI.sub.spanish!=='tools')return subHead(s,SP_TABS)+`<div class="card empty rise" style="--i:1"><span class="sq spanish lg">${ICON.spanish}</span><h2>Your Spanish section is empty</h2><p class="mute" style="max-width:480px;margin:10px auto 22px">Add a unit's vocab (paste a whole list at once), notes, or your own quiz questions. Vocab turns into flashcards and translation quizzes automatically.</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="add" data-s="spanish" data-k="vocab">+ Add Note / Vocab</button><button class="btn" data-act="add" data-s="spanish" data-k="q">+ Add Quiz Question</button></div></div>`}
  const tabs=s==='math'?[['guide','Study Guide'],['explore','Explorers'],['quiz','Self-Quiz']]:s==='science'?[['guide','Study Guide'],['cards','Flashcards'],['explore','Explorers'],['quiz','Self-Quiz']]:SP_TABS;
  const v=UI.sub[s];
  let body='';
- if(v==='guide')body=s==='spanish'?vSpanishGuide():vGuide(s);
+ if(v==='guide')body=UI.folder[s]?vFolder(s,UI.folder[s]):vFolders(s);
  else if(v==='explore')body=s==='science'?vExploreSci():vExplore();
  else if(v==='tools')body=vSpTools();
  else if(v==='cards')body=`<div id="deck" class="rise" style="--i:1">${deckHTML(s)}</div>`;
@@ -1338,7 +1558,7 @@ function vSubject(s){
 function accHTML(s,n,i){
  const open=UI.open[n.id],done=S.done[n.id];
  const title=n.title||(s==='math'?tName(s,n.topic):topicLabel(s,n.topic)),pv=n.custom?n.body:plain(n.idea||n.html),tag=s==='math'&&!n.custom?tTag(n.topic):'';
- return `<section class="card acc rise${open?' open':''}" style="--i:${i};--ac:${ACC[s]}" data-id="${n.id}"><div class="acc-h"><button class="acc-t" data-act="acc" aria-expanded="${!!open}">${CHEV}<span><b>${esc(title)}</b><span class="row" style="gap:6px;margin-top:${n.hot||n.custom?4:0}px">${tag?`<span class="pill gray">${tag}</span>`:''}${n.hot?'<span class="pill">★ High priority</span>':''}${n.custom?'<span class="pill gray">Mine</span>':''}</span></span></button><button class="chk${done?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${done?'Reviewed':'Mark reviewed'}</button></div><div class="prev">${esc(pv.slice(0,170))}</div><div class="acc-b"><div class="acc-in"><div class="notes">${n.custom?esc(n.body).replace(/\n/g,'<br>')+`<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delnote" data-s="${s}" data-id="${n.id}">Delete note</button></div>`:n.html+`<div class="row" style="margin-top:14px"><button class="btn sm" data-act="nbfrom" data-s="${s}" data-id="${n.id}">+ Copy to my notebook</button></div>`}</div></div></div></section>`;
+ return `<section class="card acc rise${open?' open':''}" style="--i:${i};--ac:${ACC[s]}" data-id="${n.id}"><div class="acc-h"><button class="acc-t" data-act="acc" aria-expanded="${!!open}">${CHEV}<span><b>${esc(title)}</b><span class="row" style="gap:6px;margin-top:${n.hot||n.custom?4:0}px">${tag?`<span class="pill gray">${tag}</span>`:''}${n.hot?'<span class="pill">★ High priority</span>':''}${n.custom?'<span class="pill gray">Mine</span>':''}</span></span></button><button class="chk${done?' on':''}" data-act="done" data-id="${n.id}">${CHECK}${done?'Reviewed':'Mark reviewed'}</button></div><div class="prev">${esc(pv.slice(0,170))}</div><div class="acc-b"><div class="acc-in"><div class="notes">${n.custom?(n.md?mdHTML(n.body):esc(n.body).replace(/\n/g,'<br>'))+`<div class="row" style="margin-top:12px"><button class="btn sm danger" data-act="delnote" data-s="${s}" data-id="${n.id}">Delete note</button></div>`:n.html+`<div class="row" style="margin-top:14px"><button class="btn sm" data-act="nbfrom" data-s="${s}" data-id="${n.id}">+ Copy to my notebook</button></div>`}</div></div></div></section>`;
 }
 const GPILLS={math:[['all','All'],['6','Module 6'],['7','Module 7'],['8','Module 8'],['9','Module 9'],['75up','★ 7-5 & after']],science:[['all','All'],['ch37','Ch 37 Benchmark'],...Object.entries(SCI_TOPICS).map(([k,v])=>[k,v.split(/,| & /)[0]])]};
 const gmatch=(s,n,f)=>f==='all'||(f==='ch37'?['heart','blood','breath','bench'].includes(n.topic):s==='math'?(f==='75up'?parseFloat(n.topic)>=7.5:String(n.topic)[0]===f):n.topic===f);
@@ -1462,7 +1682,7 @@ function drawOD(){
 }
 
 /* ---------- flashcards ---------- */
-function deckCards(s){const d=UI.deck[s];let c=s==='science'?SCI_CARDS:S.custom.spanish.vocab.map(v=>({id:'fv'+v.id,topic:v.topic||'General',f:v.es,b:v.en}));if(d.unit!=='all')c=c.filter(x=>x.topic===d.unit);if(d.only)c=c.filter(x=>S.flash[x.id]!=='got');return c}
+function deckCards(s){const d=UI.deck[s];let c=s==='science'?SCI_CARDS:[...SP_VOCAB,...S.custom.spanish.vocab].map(v=>({id:'fv'+v.id,topic:v.topic||'General',f:v.es,b:v.en}));if(d.unit!=='all')c=c.filter(x=>x.topic===d.unit);if(d.only)c=c.filter(x=>S.flash[x.id]!=='got');return c}
 function deckHTML(s){
  const d=UI.deck[s],all=s==='science'?SCI_CARDS:S.custom.spanish.vocab.map(v=>({id:'fv'+v.id})),cards=deckCards(s);
  const got=all.filter(c=>S.flash[c.id]==='got').length,ag=all.filter(c=>S.flash[c.id]==='again').length;
@@ -1526,7 +1746,7 @@ function renderQuiz(s,scroll){const el=$('#qz-'+s);if(!el)return;el.innerHTML=qu
 
 /* ---------- builder & dialogs ---------- */
 function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('on');setTimeout(()=>{const f=$('#sheet input:not([type=hidden]),#sheet textarea,#sheet select');if(f)f.focus()},80)}
-function closeModal(){$('#modal').classList.remove('on')}
+function closeModal(){$('#modal').classList.remove('on');$('#sheet').classList.remove('lsheet')}
 function ask(text,btn,fn){openModal(`<h3>${text}</h3><div class="row" style="justify-content:flex-end;margin-top:20px"><button class="btn" data-act="close">Cancel</button><button class="btn danger" id="askOk">${btn}</button></div>`);$('#askOk').onclick=()=>{closeModal();fn()}}
 let B={s:'spanish',k:'vocab',qt:'mc'};
 function builder(){
@@ -1572,7 +1792,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ---------- render ---------- */
 let ro;
 function animBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>{root.querySelectorAll('.bar i[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');root.querySelectorAll('.ring .fg[data-off]').forEach(c=>c.style.strokeDashoffset=c.dataset.off)}))}
-function render(){$('#dock').innerHTML=dockHTML();$('#topbar').innerHTML=topHTML();renderMain()}
+function render(){updDock();$('#topbar').innerHTML=topHTML();renderMain()}
 function renderMain(){
  const t=UI.tab,m=$('#main');
  m.style.setProperty('--ac',ACC[t]);
@@ -1715,19 +1935,19 @@ const Snow=(()=>{
  }
  function floors(){ // dock acts as a ledge snow can sit on
   const d=$('#dock'),dr=d?d.getBoundingClientRect():null;floor=[];
-  for(let i=0;i<COLS;i++){const x=i*CW+CW/2;floor.push(dr&&dr.width&&x>=dr.left+6&&x<=dr.right-6?dr.top+2:H)}
+  for(let i=0;i<COLS;i++){const x=i*CW+CW/2;floor.push(dr&&dr.width&&dr.width>dr.height&&x>=dr.left+6&&x<=dr.right-6?dr.top+2:H)}
  }
  function size(){
   D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   [bc,fc].forEach(c=>{c.width=W*D;c.height=H*D});b.setTransform(D,0,0,D,0,0);f.setTransform(D,0,0,D,0,0);
   const oc=COLS;COLS=Math.ceil(W/CW)+1;if(COLS!==oc){const n=new Array(COLS).fill(0);for(let i=0;i<COLS;i++)n[i]=h[Math.min(i,h.length-1)]||0;h=n}
   maxH=Math.max(26,Math.min(58,H*.07));floors();
-  const nb=Math.round(Math.max(55,Math.min(190,W*H/8500))),nf=Math.round(Math.max(9,Math.min(30,W*H/52000)));
+  const SA=S.snowAmt||1,nb=Math.round(Math.max(55,Math.min(190,W*H/8500))*SA),nf=Math.round(Math.max(9,Math.min(30,W*H/52000))*Math.sqrt(SA));
   while(B.length<nb)B.push(flake(false));B.length=nb;while(F.length<nf)F.push(flake(true));F.length=nf;
   add=(.55*COLS)/Math.max(1,(nb*60*.9/H));add=Math.min(add,14);
  }
  function flake(front,top){const z=Math.random();return front?{x:R(0,W),y:top?R(-60,-10):R(-40,H),s:R(11,26),vy:R(.7,1.7),vx:R(-.25,.25),ph:R(0,6.3),k:R(.6,1.4),sp:Math.random()*3|0,rot:R(0,6.3),vr:R(-.02,.02),a:R(.5,.9)}:{x:R(0,W),y:top?R(-30,-4):R(-10,H),s:z<.12?R(7,10):z<.55?R(3.5,6):R(2,3.6),vy:R(.45,1.25),vx:R(-.15,.15),ph:R(0,6.3),k:R(.4,1.2),sp:z<.12?2:z<.55?1:0,a:R(.45,.95)}}
- function land(x){const i=Math.max(0,Math.min(COLS-1,x/CW|0)),cap=floor[i]<H?Math.min(maxH,16):maxH;
+ function land(x){if(S.snowPile===false)return;const i=Math.max(0,Math.min(COLS-1,x/CW|0)),cap=floor[i]<H?Math.min(maxH,16):maxH;
   for(let k=-3;k<=3;k++){const j=i+k;if(j<0||j>=COLS)continue;const w=(4-Math.abs(k))/16,cp=floor[j]<H?Math.min(maxH,16):maxH;h[j]=Math.min(cp,h[j]+add*w)}}
  function relax(){for(let i=0;i<COLS-1;i++){const d=h[i]-h[i+1];if(Math.abs(d)>1.3){const m=d*.28;h[i]-=m;h[i+1]+=m}}}
  function drawPile(){
@@ -2083,13 +2303,13 @@ const MOD_NAMES={6:'Module 6 · Inequalities',7:'Module 7 · Systems',8:'Module 
 function unitGroups(s){
  if(s==='math')return [6,7,8,9].map(m=>({t:MOD_NAMES[m],keys:Object.keys(MATH_TOPICS).filter(k=>k[0]==m)}));
  if(s==='science')return [{t:'Cells & Energy',keys:['cells','membrane','resp']},{t:'Biochemistry',keys:['water','macro']},{t:'Cell Division',keys:['cycle']},{t:'Body Systems · Ch 37 Benchmark',keys:['heart','blood','breath']}];
- const u=spUnits();return u.length?[{t:'Your units',keys:u}]:[];
+ const u=spUnits().filter(x=>!SP_TOPICS[x]);return [{t:'Spanish 2',keys:Object.keys(SP_TOPICS)},...(u.length?[{t:'Your units',keys:u}]:[])];
 }
 const allKeys=s=>unitGroups(s).flatMap(g=>g.keys);
 function presets(s){
  if(s==='math')return[['All units',[]],['Lesson 7-5 only',['7.5']],['7-5 and after',['7.5','8.1','8.3','8.5','9.1','9.4','9.7']],['Statistics (Module 9)',['9.1','9.4','9.7']]];
  if(s==='science')return[['All units',[]],['Ch 37 Benchmark',['heart','blood','breath']],['Heart only',['heart']],['Respiratory only',['breath']],['Cells & energy',['cells','membrane','resp']]];
- return[['All units',[]]];
+ return[['All units',[]],['Preterite (all)',['pret','preti']],['Preterite vs. imperfect',['pret','preti','imp']],['Reflexives & routine',['refl']]];
 }
 function legacyUnits(s,v){
  if(!v||v==='all')return[];
@@ -2196,6 +2416,425 @@ document.addEventListener('input',e=>{
  if(t.dataset.k==='subj'&&card){card.style.setProperty('--ac',NB_COL[t.value])}
  const m=card&&card.querySelector('.nbm');if(m)m.textContent=nbWords(n.body)+' words · saved just now';
 });
+
+/* ================= Spanish 2 (built-in) ================= */
+const SP_TOPICS={rep:'Spanish 1 Review',refl:'Reflexive Verbs & Daily Routine',pret:'Preterite: Regular Verbs',preti:'Preterite: Irregular Verbs',imp:'Imperfect vs. Preterite',obj:'Object Pronouns',cmd:'Commands & Present Progressive'};
+const CJ=(h,inf,rows)=>Raw(h,`<table class="vt cjt"><thead><tr><th colspan="2">${inf}</th></tr></thead><tbody>${rows.map(([p,f])=>`<tr><td>${p}</td><td><b>${f}</b></td></tr>`).join('')}</tbody></table>`);
+const P6=f=>['yo','tú','él / ella / Ud.','nosotros','vosotros','ellos / ellas / Uds.'].map((p,i)=>[p,f[i]]);
+const SP_NOTES=[
+{id:'sp-rep',topic:'rep',idea:'Spanish 2 builds on Spanish 1. If the <b>present tense</b>, <b>ser vs. estar</b> and <b>gustar</b> are solid, everything else gets easier.',b:[
+ Fx('Present tense endings',['-ar','o · as · a · amos · áis · an'],['-er','o · es · e · emos · éis · en'],['-ir','o · es · e · imos · ís · en']),
+ Tl('Stem-changers ("boot verbs")',['e→ie','querer','quiero, quieres, quiere, queremos'],['o→ue','poder, dormir','puedo, duermo (nosotros: podemos, dormimos)'],['e→i','pedir, servir','pido, sirves'],['u→ue','jugar','juego, juegas, jugamos']),
+ Mem('Boot verbs: the stem changes everywhere <b>except nosotros and vosotros</b>. Draw a boot around yo, tú, él, ellos.'),
+ Tl('Irregular "yo" forms',['-go','hacer, poner, salir, tener, venir, decir, traer','hago, pongo, salgo, tengo, vengo, digo, traigo'],['-zco','conocer, conducir','conozco, conduzco'],['other','saber, ver, dar, estar, ir, ser','sé, veo, doy, estoy, voy, soy']),
+ Vs('Ser vs. estar',['SER (DOCTOR)','Description, Occupation, Characteristic, Time, Origin, Relationship · <i>Soy alto. Es lunes. Somos de Anaheim.</i>'],['ESTAR (PLACE)','Position, Location, Action (-ndo), Condition, Emotion · <i>Estoy cansado. Está en la clase.</i>']),
+ Fx('Gustar',['One thing','me / te / le / nos / les <b>gusta</b> + singular noun or verb'],['Many things','me / te / le / nos / les <b>gustan</b> + plural noun']),
+ Trap('With gustar, the verb agrees with the THING liked, not the person: <i>Me gustan los tacos</i> (not "me gusto").'),
+ Qc('How do you say "We sleep 8 hours"?','<b>Dormimos ocho horas.</b> Nosotros does not stem-change.')]},
+{id:'sp-refl',topic:'refl',idea:'A reflexive verb means you do the action <b>to yourself</b>. The pronoun matches the subject: <i>yo me lavo</i>.',b:[
+ Fx('Reflexive pronouns',['yo / tú / él','me · te · se'],['nosotros / vosotros / ellos','nos · os · se']),
+ CJ('Example: levantarse (to get up)','levantarse',P6(['me levanto','te levantas','se levanta','nos levantamos','os levantáis','se levantan'])),
+ Cheat('Daily routine verbs',['despertarse (e→ie)','to wake up'],['levantarse','to get up'],['ducharse / bañarse','to shower / to bathe'],['cepillarse los dientes','to brush your teeth'],['lavarse la cara','to wash your face'],['peinarse','to comb your hair'],['vestirse (e→i)','to get dressed'],['maquillarse','to put on makeup'],['afeitarse','to shave'],['acostarse (o→ue)','to go to bed'],['dormirse (o→ue)','to fall asleep'],['secarse','to dry off']),
+ St('Where does the pronoun go?','Before a conjugated verb: <i>Me ducho.</i>','Attached to an infinitive: <i>Voy a ducharme.</i> (or <i>Me voy a duchar.</i>)','Attached to -ndo: <i>Estoy duchándome.</i>'),
+ Trap('With body parts, use <b>el / la / los</b>, not "mi": <i>Me lavo <b>el</b> pelo</i> (not "mi pelo").'),
+ Qc('Translate: "She goes to bed at ten."','<b>Ella se acuesta a las diez.</b> (acostarse is o→ue)')]},
+{id:'sp-pret',topic:'pret',idea:'The <b>preterite</b> is for actions that are <b>finished</b>, with a clear start or end: <i>Ayer comí pizza.</i>',b:[
+ Fx('Regular preterite endings',['-ar','é · aste · ó · amos · asteis · aron'],['-er / -ir','í · iste · ió · imos · isteis · ieron']),
+ CJ('Example: hablar','hablar',P6(['hablé','hablaste','habló','hablamos','hablasteis','hablaron'])),
+ Tl('Spelling changes (yo only)',['-car','buscar, tocar, practicar','c → qu: busqué, toqué, practiqué'],['-gar','llegar, jugar, pagar','g → gu: llegué, jugué, pagué'],['-zar','empezar, almorzar','z → c: empecé, almorcé']),
+ Mem('Car-Gar-Zar only changes in the <b>yo</b> form. <i>Tú buscaste</i> is normal.'),
+ Cheat('Preterite signal words',['ayer','yesterday'],['anoche','last night'],['anteayer','the day before yesterday'],['la semana pasada','last week'],['el año pasado','last year'],['hace dos días','two days ago'],['una vez','one time']),
+ Trap('Accents matter: <i>hablo</i> = I speak (present), <i>habló</i> = he spoke (preterite).'),
+ Qc('Yo ____ (jugar) al fútbol ayer.','<b>jugué</b> (gar → gué)')]},
+{id:'sp-preti',topic:'preti',idea:'The most common verbs are irregular in the preterite. Learn them as <b>groups</b>, not one by one.',b:[
+ CJ('Ir and ser are the same!','ir / ser',P6(['fui','fuiste','fue','fuimos','fuisteis','fueron'])),
+ Mem('<i>Fui al cine</i> (I went) vs. <i>Fui actor</i> (I was): use the rest of the sentence to tell which one.'),
+ Tl('"Stem" irregulars: no accents! Endings: e · iste · o · imos · isteis · ieron',['U','tener, estar, poder, poner, saber','tuve, estuve, pude, puse, supe'],['I','hacer, venir, querer','hice, vine, quise (él: hizo)'],['J','decir, traer, conducir','dije, traje, conduje (ellos: dijeron, trajeron)']),
+ CJ('Example: tener','tener',P6(['tuve','tuviste','tuvo','tuvimos','tuvisteis','tuvieron'])),
+ Tl('Other patterns',['i→y','leer, creer, oír','él leyó, ellos leyeron'],['-ir stem','pedir, dormir, servir','él pidió, ellos durmieron (3rd person only)'],['dar / ver','-er endings, no accents','di, diste, dio · vi, viste, vio']),
+ Trap('Irregular preterite stems have <b>no accent marks</b>: <i>tuve, hizo, puso</i> (not "tuvé").'),
+ Qc('Ellos ____ (decir) la verdad.','<b>dijeron</b> (J-stems drop the i: -eron)')]},
+{id:'sp-imp',topic:'imp',idea:'Imperfect = <b>background</b>, habits and descriptions in the past. Preterite = the <b>events</b> that happened.',b:[
+ Fx('Imperfect endings',['-ar','aba · abas · aba · ábamos · abais · aban'],['-er / -ir','ía · ías · ía · íamos · íais · ían']),
+ Tl('Only 3 irregulars',['ir','iba','iba, ibas, iba, íbamos, ibais, iban'],['ser','era','era, eras, era, éramos, erais, eran'],['ver','veía','veía, veías, veía…']),
+ Vs('When to use which',['IMPERFECT','Used to / was -ing / habits / time, age, weather, feelings, descriptions · <i>siempre, todos los días, de niño</i>'],['PRETERITE','Finished, one-time events · a specific moment · <i>ayer, una vez, de repente</i>']),
+ Ex('Interrupted action','I was watching TV when my friend called.',['"was watching" = background → imperfect: miraba','"called" = the event that interrupted → preterite: llamó'],'<b>Miraba la tele cuando mi amigo llamó.</b>'),
+ Mem('Imperfect = the movie\'s <b>scenery</b>. Preterite = the <b>action</b> that happens in it.'),
+ Qc('De niño, yo ____ (jugar) en el parque todos los días.','<b>jugaba</b> (a habit → imperfect)')]},
+{id:'sp-obj',topic:'obj',idea:'Object pronouns replace nouns so you don\'t repeat them. Direct = <b>what</b>. Indirect = <b>to/for whom</b>.',b:[
+ Fx('Pronouns',['Direct (what?)','me · te · lo / la · nos · os · los / las'],['Indirect (to whom?)','me · te · le · nos · os · les']),
+ Ex('Direct object','¿Compraste <b>el libro</b>?',['"el libro" is masculine singular → lo','Put it before the conjugated verb'],'<b>Sí, lo compré.</b>'),
+ Ex('Indirect object','I give my mom a gift.',['to whom? → my mom → le','Spanish often keeps both: le … a mi mamá'],'<b>Le doy un regalo a mi mamá.</b>'),
+ St('Order with both: I.D. (Indirect before Direct)','<i>Me lo das</i> = You give it to me.','<b>le / les + lo / la → se lo / se la</b>: <i>Se lo doy</i> (not "le lo").'),
+ Trap('"Le lo" is never correct. It always becomes <b>se lo</b>.'),
+ Qc('Replace the noun: Ella lee <b>las revistas</b>.','<b>Ella las lee.</b>')]},
+{id:'sp-cmd',topic:'cmd',idea:'Commands tell someone what to do. Affirmative tú commands look like the <b>él form</b> of the present.',b:[
+ Fx('Tú commands',['Affirmative','él form: <i>¡Habla! ¡Come! ¡Escribe!</i>'],['Negative','no + yo form, drop -o, add the "opposite" ending: <i>¡No hables! ¡No comas!</i>']),
+ Mem('Irregular affirmative tú commands: <b>Vin Diesel has ten weapons</b> → ven, di, sal, haz, ten, ve, pon, sé.'),
+ Tl('Pronouns with commands',['Affirmative','attach','¡Levántate! ¡Dímelo! (add an accent to keep the stress)'],['Negative','before the verb','¡No te levantes! ¡No me lo digas!']),
+ Fx('Present progressive (is ___ing right now)',['Formula','estar + -ando / -iendo'],['Example','<i>Estoy estudiando.</i> <i>Están comiendo.</i>']),
+ Tl('Irregular -ndo forms',['i→y','leer, traer, oír','leyendo, trayendo, oyendo'],['stem','pedir, dormir, decir','pidiendo, durmiendo, diciendo']),
+ Qc('Tell your friend: "Don\'t eat the cake!"','<b>¡No comas el pastel!</b>')]}
+];
+SP_NOTES.forEach(n=>{n.html=`<div class="nt"><p class="idea"><span class="lbl">Big idea</span>${n.idea}</p>${n.b.map(blockHTML).join('')}</div>`});
+const SP_VOCAB=[['refl','despertarse','to wake up'],['refl','levantarse','to get up'],['refl','ducharse','to shower'],['refl','bañarse','to bathe'],['refl','cepillarse los dientes','to brush one\'s teeth'],['refl','lavarse la cara','to wash one\'s face'],['refl','peinarse','to comb one\'s hair'],['refl','vestirse','to get dressed'],['refl','acostarse','to go to bed'],['refl','dormirse','to fall asleep'],['refl','afeitarse','to shave'],['refl','maquillarse','to put on makeup'],['refl','el champú','shampoo'],['refl','el jabón','soap'],['refl','la toalla','towel'],['refl','el cepillo','brush'],['refl','el espejo','mirror'],['refl','temprano','early'],['refl','tarde','late'],
+['pret','ayer','yesterday'],['pret','anoche','last night'],['pret','anteayer','the day before yesterday'],['pret','la semana pasada','last week'],['pret','el año pasado','last year'],['pret','hace dos días','two days ago'],['pret','de repente','suddenly'],['pret','primero','first'],['pret','luego','then / later'],['pret','después','afterward'],['pret','finalmente','finally'],
+['preti','fui','I went / I was'],['preti','hice','I did / I made'],['preti','tuve','I had'],['preti','estuve','I was (estar)'],['preti','pude','I could / managed to'],['preti','puse','I put'],['preti','dije','I said'],['preti','traje','I brought'],['preti','vine','I came'],['preti','supe','I found out'],
+['imp','de niño / de niña','as a child'],['imp','siempre','always'],['imp','todos los días','every day'],['imp','a menudo','often'],['imp','a veces','sometimes'],['imp','mientras','while'],['imp','cuando','when'],['imp','era','it was / I was'],['imp','iba','I used to go'],
+['rep','querer (e→ie)','to want'],['rep','poder (o→ue)','to be able to'],['rep','pedir (e→i)','to ask for / order'],['rep','jugar (u→ue)','to play (a sport/game)'],['rep','conocer','to know (a person/place)'],['rep','saber','to know (a fact / how to)'],['rep','tener que + inf.','to have to'],['rep','ir a + inf.','to be going to'],
+['cmd','¡Ven!','Come!'],['cmd','¡Di!','Say!'],['cmd','¡Sal!','Leave!'],['cmd','¡Haz!','Do / Make!'],['cmd','¡Ten!','Have!'],['cmd','¡Ve!','Go!'],['cmd','¡Pon!','Put!'],['cmd','¡Sé!','Be!']
+].map((v,i)=>({id:'spv'+i,topic:v[0],es:v[1],en:v[2],builtin:1}));
+const SP_QS=[
+['rep',`Yo ____ (querer) ir al cine.`,[`quero`,`quiero`,`queremos`,`quiere`],1,[`querer is e→ie. Yo is inside the boot → quiero.`]],
+['rep',`Nosotros ____ (dormir) mucho.`,[`duermimos`,`duermemos`,`dormimos`,`dormemos`],2,[`Nosotros is outside the boot: no stem change → dormimos.`]],
+['rep',`Yo ____ (hacer) la tarea.`,[`hace`,`hago`,`haco`,`hice`],1,[`hacer has an irregular yo form in the present: hago.`]],
+['rep',`Which uses ESTAR?`,[`___ de México.`,`___ las tres.`,`___ muy cansado hoy.`,`___ estudiante.`],2,[`Feelings/conditions → estar: Estoy muy cansado.`,`Origin, time and occupation use ser.`]],
+['rep',`A mí me ____ los perros.`,[`gusta`,`gusto`,`gustan`,`gustamos`],2,[`The verb agrees with "los perros" (plural) → gustan.`]],
+['rep',`Which means "I know how to swim"?`,[`Conozco nadar.`,`Sé nadar.`,`Sabo nadar.`,`Estoy nadar.`],1,[`saber = facts / how to do something. Yo form = sé.`]],
+['refl',`Yo ____ a las siete. (levantarse)`,[`levanto`,`me levanto`,`se levanta`,`te levantas`],1,[`Reflexive: the pronoun matches yo → me levanto.`]],
+['refl',`Ellos ____ los dientes. (cepillarse)`,[`se cepillan`,`nos cepillamos`,`me cepillo`,`cepillan`],0,[`ellos → se + -an form.`]],
+['refl',`Which is correct?`,[`Me lavo mi pelo.`,`Me lavo el pelo.`,`Lavo me el pelo.`,`Me lava el pelo.`],1,[`With body parts use el/la, not mi.`]],
+['refl',`"Voy a ducharme" means…`,[`I showered.`,`I am going to shower.`,`Shower me!`,`I shower every day.`],1,[`ir a + infinitive = going to. The pronoun can attach to the infinitive.`]],
+['refl',`Nosotros ____ temprano. (acostarse, o→ue)`,[`nos acostamos`,`nos acuestamos`,`se acuestan`,`nos acostan`],0,[`Nosotros doesn't stem-change → nos acostamos.`]],
+['refl',`What does "vestirse" mean?`,[`to wake up`,`to get dressed`,`to comb hair`,`to shave`],1,[`vestir = to dress. vestirse = to dress yourself.`]],
+['pret',`Ayer yo ____ (hablar) con mi abuela.`,[`hablo`,`hablé`,`habló`,`hablaba`],1,[`Finished action, yo, -ar → -é: hablé.`]],
+['pret',`Ella ____ (comer) pizza anoche.`,[`comió`,`comé`,`comía`,`come`],0,[`-er preterite él/ella ending: -ió → comió.`]],
+['pret',`Yo ____ (llegar) tarde.`,[`llegé`,`llegué`,`llegó`,`llege`],1,[`-gar → -gué in the yo form.`]],
+['pret',`Yo ____ (empezar) la tarea.`,[`empezé`,`empecé`,`empiezé`,`empezó`],1,[`-zar → -cé in the yo form. No stem change in the preterite for -ar verbs.`]],
+['pret',`Yo ____ (buscar) mis llaves.`,[`buscé`,`busqué`,`buscó`,`busco`],1,[`-car → -qué.`]],
+['pret',`Nosotros ____ (escribir) un ensayo la semana pasada.`,[`escribimos`,`escribemos`,`escribieron`,`escribí`],0,[`-ir nosotros preterite = -imos (same as present; context tells you).`]],
+['pret',`Which word signals the PRETERITE?`,[`siempre`,`todos los días`,`anoche`,`mientras`],2,[`anoche = last night, a specific finished time.`]],
+['preti',`Ayer nosotros ____ al parque. (ir)`,[`fuimos`,`íbamos`,`vamos`,`fueron`],0,[`ir preterite: fui, fuiste, fue, fuimos, fueron.`]],
+['preti',`Yo ____ (tener) un examen ayer.`,[`tení`,`tuvé`,`tuve`,`tenía`],2,[`U-stem: tuv- + e (no accent) → tuve.`]],
+['preti',`Él ____ (hacer) la cama.`,[`hació`,`hizo`,`hice`,`hacía`],1,[`hacer → hic-, but the él form is spelled hizo (to keep the sound).`]],
+['preti',`Ellos ____ (decir) que sí.`,[`decieron`,`dijieron`,`dijeron`,`dicieron`],2,[`J-stems drop the i: dijeron.`]],
+['preti',`Tú ____ (estar) en casa toda la noche.`,[`estuviste`,`estaste`,`estabas`,`estuvo`],0,[`estar → estuv- + iste.`]],
+['preti',`Ella ____ (leer) el libro.`,[`leió`,`leyó`,`leó`,`lió`],1,[`i→y between vowels: leyó.`]],
+['preti',`Ellos ____ (dormir) ocho horas.`,[`dormieron`,`durmieron`,`duermieron`,`dormaron`],1,[`-ir stem-changers change o→u in the 3rd person preterite: durmieron.`]],
+['preti',`"Fue increíble" most likely means…`,[`It went incredible`,`It was incredible`,`I go incredibly`,`He goes`],1,[`fue = ser or ir. With an adjective, it's ser → "it was".`]],
+['imp',`De niña, ella ____ (jugar) con muñecas.`,[`jugó`,`jugaba`,`jugaría`,`juega`],1,[`"As a child" = a habit → imperfect.`]],
+['imp',`Cuando yo ____ (ser) pequeño, vivía en Anaheim.`,[`fui`,`era`,`soy`,`iba`],1,[`Age/description in the past → imperfect of ser: era.`]],
+['imp',`Yo ____ la tele cuando sonó el teléfono.`,[`miré`,`miraba`,`miro`,`miraré`],1,[`Background action interrupted → imperfect.`]],
+['imp',`Which uses the IMPERFECT?`,[`Ayer fui al cine.`,`Siempre íbamos a la playa.`,`De repente, llovió.`,`Anoche comí tacos.`],1,[`"Siempre" = habit → imperfect.`]],
+['imp',`Nosotros ____ (ir) a la escuela a pie todos los días.`,[`fuimos`,`íbamos`,`ibamos`,`vamos`],1,[`ir in the imperfect: iba, ibas, iba, íbamos (with an accent).`]],
+['obj',`Replace the noun: Yo compro <b>la camisa</b>.`,[`Yo lo compro.`,`Yo la compro.`,`Yo le compro.`,`Yo compro la.`],1,[`la camisa is feminine singular → la, placed before the verb.`]],
+['obj',`¿Tienes los libros? Sí, ____ tengo.`,[`los`,`las`,`les`,`lo`],0,[`los libros → masculine plural → los.`]],
+['obj',`I write a letter TO HIM: Yo ____ escribo una carta.`,[`lo`,`le`,`se`,`la`],1,[`"to him" = indirect object → le.`]],
+['obj',`Le doy el regalo → replace both objects.`,[`Le lo doy.`,`Se lo doy.`,`Lo le doy.`,`Se le doy.`],1,[`le + lo → se lo. Indirect comes before direct.`]],
+['obj',`Where does the pronoun go? "Quiero comprarlo" can also be…`,[`Lo quiero comprar.`,`Quiero lo comprar.`,`Quiero comprar lo.`,`Comprarlo quiero.`],0,[`With verb + infinitive: attach it, or put it before the conjugated verb.`]],
+['cmd',`Affirmative tú command of "hablar":`,[`¡Hablas!`,`¡Habla!`,`¡Hable!`,`¡Hablé!`],1,[`Affirmative tú command = él form: habla.`]],
+['cmd',`Negative tú command: "Don't run!" (correr)`,[`¡No corre!`,`¡No corras!`,`¡No corres!`,`¡No corrí!`],1,[`yo form corro → drop -o → add the opposite ending -as: no corras.`]],
+['cmd',`Affirmative tú command of "poner":`,[`¡Pone!`,`¡Pon!`,`¡Pones!`,`¡Puse!`],1,[`Vin Diesel Has Ten Weapons: ven, di, sal, haz, ten, ve, pon, sé.`]],
+['cmd',`"Get up!" (levantarse, tú)`,[`¡Te levanta!`,`¡Levántate!`,`¡Levantate!`,`¡No te levantes!`],1,[`Attach the pronoun to affirmative commands and add an accent: levántate.`]],
+['cmd',`"We are eating right now."`,[`Comemos ahora.`,`Estamos comiendo.`,`Estamos comendo.`,`Somos comiendo.`],1,[`Present progressive = estar + -iendo.`]],
+['cmd',`-ndo form of "leer":`,[`leiendo`,`leyendo`,`leendo`,`lendo`],1,[`i→y between vowels: leyendo.`]]
+].map((x,i)=>Object.assign(mc('spq'+(i+1),x[0],x[3]>=0?1:1,x[1],x[2],x[3],x[4]),{bi:1}));
+SP_QS.push(...[['pret','Conjugate in the preterite: yo (practicar)',['practiqué','practique'],'practiqué'],['preti','Conjugate in the preterite: yo (ir)',['fui'],'fui'],['preti','Conjugate in the preterite: ella (poder)',['pudo'],'pudo'],['preti','Conjugate in the preterite: nosotros (traer)',['trajimos'],'trajimos'],['imp','Conjugate in the imperfect: yo (ver)',['veía','veia'],'veía'],['refl','Translate: I brush my teeth.',['me cepillo los dientes','yo me cepillo los dientes'],'Me cepillo los dientes.']].map((x,i)=>({id:'spi'+(i+1),topic:x[0],d:2,t:'in',q:x[1],a:x[2],show:x[3],s:['Answer: '+x[3]+'. Accents are optional when you type.'],bi:1})));
+
+/* ================= Learn-from-zero lessons ================= */
+const SKSVG=(k,lbl)=>{const W=260,H=120,raw=[];for(let i=0;i<=80;i++){const x=i/80;let y;if(k==='sym')y=Math.exp(-Math.pow((x-.5)/.15,2)/2);else{const u=k==='right'?x:1-x;y=Math.pow(u,2)*Math.exp(-10*u)}raw.push([x,y])}const mxy=Math.max(...raw.map(r=>r[1]));const pts=raw.map(([x,y])=>[14+x*(W-28),H-22-y/mxy*(H-46)]);
+ const mx=k==='sym'?[.5,.5]:k==='right'?[.3,.267]:[.7,.733];const X=v=>14+v*(W-28);
+ return `<svg viewBox="0 0 ${W} ${H}" class="sksvg" role="img" aria-label="${lbl}"><path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}L${W-14} ${H-22}L14 ${H-22}Z" fill="rgba(var(--lr),.16)" stroke="rgb(var(--lr))" stroke-width="2.5"/><line x1="14" x2="${W-14}" y1="${H-22}" y2="${H-22}" stroke="currentColor" opacity=".4"/>
+ <line x1="${X(mx[0])}" x2="${X(mx[0])}" y1="14" y2="${H-22}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/><line x1="${X(mx[1])}" x2="${X(mx[1])}" y1="24" y2="${H-22}" stroke="#60a5fa" stroke-width="2"/>
+ <text x="${X(mx[0])+(k==='left'?-4:4)}" y="12" fill="#fbbf24" font-size="11" text-anchor="${k==='left'?'end':'start'}">mean</text><text x="${X(mx[1])+(k==='left'?4:-4)}" y="22" fill="#60a5fa" font-size="11" text-anchor="${k==='left'?'start':'end'}">median</text>
+ <text x="${W/2}" y="${H-5}" fill="currentColor" font-size="12" text-anchor="middle" font-weight="700">${lbl}</text></svg>`};
+const BOXSVG=(a,lbl,k=1)=>{const [mn,q1,md,q3,mx]=a,X=v=>20+v*k*2.2;return `<svg viewBox="0 0 260 70" class="sksvg" role="img" aria-label="${lbl}"><line x1="${X(mn)}" x2="${X(q1)}" y1="30" y2="30" stroke="currentColor" stroke-width="2"/><line x1="${X(q3)}" x2="${X(mx)}" y1="30" y2="30" stroke="currentColor" stroke-width="2"/><line x1="${X(mn)}" x2="${X(mn)}" y1="22" y2="38" stroke="currentColor" stroke-width="2"/><line x1="${X(mx)}" x2="${X(mx)}" y1="22" y2="38" stroke="currentColor" stroke-width="2"/><rect x="${X(q1)}" y="16" width="${X(q3)-X(q1)}" height="28" fill="rgba(var(--lr),.18)" stroke="rgb(var(--lr))" stroke-width="2" rx="3"/><line x1="${X(md)}" x2="${X(md)}" y1="16" y2="44" stroke="#fbbf24" stroke-width="3"/>${[mn,q1,md,q3,mx].map(v=>`<text x="${X(v)}" y="60" font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">${v}</text>`).join('')}</svg>`};
+const L=(id,unit,t,mins,steps)=>({id,unit,t,mins,steps});
+const S_=(h,html,tr)=>({h,html,tr});
+const LEARN=[
+L('l9a','m9','What "center" means: mean, median, mode',6,[
+ S_('The idea','Statistics is just <b>describing a bunch of numbers</b> with a few useful numbers. The first question is always: <i>what\'s a typical value?</i> That is called the <b>center</b>.'),
+ S_('Mean = fair share','Add everything and divide by how many there are. If 3 friends have $2, $4 and $9, the mean is (2 + 4 + 9) ÷ 3 = <b>$5</b>, which is what each would get if they split it evenly.',['Find the mean of 3, 5, 10.',['5','6','10','18'],1,'(3 + 5 + 10) ÷ 3 = 18 ÷ 3 = 6.']),
+ S_('Median = the middle','<b>Put the numbers in order first</b>, then take the middle one. With an even amount, average the two middle numbers.<div class="lx">2, 3, <b>7</b>, 8, 20 → median 7<br>2, 3, <b>7, 9</b>, 20, 30 → median (7 + 9) ÷ 2 = 8</div>',['Median of 9, 1, 4?',['1','4','9','4.7'],1,'Order: 1, 4, 9. The middle is 4.']),
+ S_('Mode = most common','The value that shows up the most. There can be one mode, several, or none.'),
+ S_('Which one should I use?','An <b>outlier</b> (a value way off from the rest) drags the mean toward it, but barely moves the median.<div class="lx">Scores: 80, 82, 85, 88, 5 → mean 68, median 82</div>The median (82) describes the class better. <b>Outliers or skew → use the median.</b>',['Home prices with one mansion: which is better for "typical"?',['Mean','Median','Range','It doesn\'t matter'],1,'The mansion is an outlier, so the median is the better center.'])]),
+L('l9b','m9','What "spread" means: range, MAD, standard deviation',7,[
+ S_('The idea','Two classes can both average 80 but be totally different: one has everyone at 78–82, the other has scores from 40 to 100. <b>Spread</b> measures how far apart the data is.'),
+ S_('Range','Range = max − min. Quick, but one weird value can wreck it.',['Range of 4, 9, 2, 15?',['11','13','15','2'],1,'15 − 2 = 13.']),
+ S_('MAD (mean absolute deviation)','The average distance from the mean.<ol class="steps"><li>Find the mean.</li><li>Find how far each value is from it (always positive).</li><li>Average those distances.</li></ol><div class="lx">2, 4, 6, 8 → mean 5 → distances 3, 1, 1, 3 → MAD = 8 ÷ 4 = <b>2</b></div>'),
+ S_('Standard deviation (σ)','Like MAD, but you <b>square</b> the distances, average them, then square-root at the end. You mostly need to <b>understand</b> it: <b>small σ = bunched together, big σ = spread out.</b> Calculators do the work.',['Class A: σ = 2. Class B: σ = 15. Which is more consistent?',['A','B','Same','Need the mean'],0,'Smaller σ = values closer to the mean = more consistent.']),
+ S_('Shifting vs. stretching','Add 5 to every value → the mean goes up 5 but the <b>spread stays the same</b>. Multiply every value by 2 → the mean <b>and</b> σ double.')]),
+L('l9c','m9','Quartiles & box plots from scratch',8,[
+ S_('Cut the data into 4 equal parts','Order the data. The <b>median</b> cuts it in half. The median of the lower half is <b>Q₁</b>, and the median of the upper half is <b>Q₃</b>. Each piece holds about <b>25%</b> of the data.'),
+ S_('Five-number summary','Min, Q₁, median, Q₃, max.<div class="lx">3, 5, 7, <b>8</b>, 10, 12, 15<br>Lower half 3, 5, 7 → Q₁ = 5 · Upper half 10, 12, 15 → Q₃ = 12<br>Summary: 3, 5, 8, 12, 15</div>Odd count? Leave the median out of both halves.',['Data 1, 2, 4, 6, 9, 11, 13. What is Q₁?',['2','3','4','1.5'],0,'Median 6. Lower half 1, 2, 4 → Q₁ = 2.']),
+ S_('Draw the box plot','Box from Q₁ to Q₃, a line at the median, whiskers out to min and max.'+BOXSVG([3,5,8,12,15],'',7)+'<span class="tiny">Box = the middle 50%. Each whisker = 25%.</span>'),
+ S_('IQR','IQR = Q₃ − Q₁ = the width of the box = how spread out the middle half is.',['Q₁ = 12, Q₃ = 30. IQR?',['18','42','21','12'],0,'30 − 12 = 18.']),
+ S_('Read it like a pro','A long whisker does <b>not</b> mean more data. Every section is still 25%. Long = those values are more <b>spread out</b>.')]),
+L('l9d','m9','Skew: what shape is the data?',7,[
+ S_('Shape','If you drew the data as a hill (a histogram), what does it look like? There are 3 shapes to know.'+`<div class="skrow">${SKSVG('left','Skewed left')}${SKSVG('sym','Symmetric')}${SKSVG('right','Skewed right')}</div>`),
+ S_('The trick: follow the tail','<b>Skew is named after the TAIL, not the hump.</b> If the long thin tail stretches to the right, it\'s skewed <b>right</b>. Tail to the left → skewed <b>left</b>.',['Most people earn a normal salary, a few earn millions. The tail goes…',['Left (skewed left)','Right (skewed right)','Nowhere (symmetric)','Up'],1,'A few huge values make a long tail on the right → skewed right.']),
+ S_('Mean chases the tail','The mean gets pulled toward the tail. The median stays with the crowd.<div class="lx">Skewed right → <b>mean &gt; median</b><br>Skewed left → <b>mean &lt; median</b><br>Symmetric → mean ≈ median</div>',['Mean 40, median 55. Shape?',['Skewed left','Skewed right','Symmetric','Can\'t tell'],0,'Mean &lt; median → the mean got dragged left → skewed left.']),
+ S_('Skew on a box plot','Look for the longer whisker and where the median sits in the box.'+BOXSVG([10,20,25,40,95],'')+'<span class="tiny">Long right whisker, median near the left of the box → skewed right.</span>'),
+ S_('Why the test cares','Skewed data → report the <b>median and IQR</b>. Symmetric data → report the <b>mean and standard deviation</b>.',['Data is strongly skewed. Best summary?',['Mean & σ','Median & IQR','Mode only','Range only'],1,'Median and IQR are not dragged by the tail.'])]),
+L('l9e','m9','Outliers: the 1.5 × IQR rule',5,[
+ S_('What is an outlier?','A value that is unusually far from the rest. The test wants a <b>rule</b>, not a feeling.'),
+ S_('The fences','<div class="lx">Lower fence = Q₁ − 1.5 × IQR<br>Upper fence = Q₃ + 1.5 × IQR</div>Anything outside the fences is an outlier.',['Q₁ = 20, Q₃ = 30. Upper fence?',['35','45','40','60'],1,'IQR = 10. 1.5 × 10 = 15. 30 + 15 = 45.']),
+ S_('Full example','Data: 12, 15, 18, 20, 22, 25, 60. Q₁ = 15, Q₃ = 25.<div class="lx">IQR = 10 → 1.5 × IQR = 15<br>Fences: 15 − 15 = 0 and 25 + 15 = 40<br>60 &gt; 40 → <b>60 is an outlier</b></div>')]),
+L('l9f','m9','Two-way tables: joint, marginal, conditional',8,[
+ S_('What it is','A table that counts people in <b>two categories at once</b>.<table class="vt lt"><tr><th></th><th>Basketball</th><th>Soccer</th><th>Total</th></tr><tr><th>Grade 9</th><td>20</td><td>30</td><td><b>50</b></td></tr><tr><th>Grade 10</th><td>25</td><td>25</td><td><b>50</b></td></tr><tr><th>Total</th><td><b>45</b></td><td><b>55</b></td><td><b>100</b></td></tr></table>'),
+ S_('Joint vs. marginal','<b>Joint</b> = an inside cell (Grade 9 AND soccer = 30). <b>Marginal</b> = a total on the edge (all soccer = 55). Divide either by the grand total for a <b>relative</b> frequency.',['Joint relative frequency of Grade 10 AND basketball?',['0.25','0.5','0.45','25'],0,'25 ÷ 100 = 0.25.']),
+ S_('Conditional = "OF the ___"','When the question says "<b>of the</b> 9th graders" or "<b>given</b> they play soccer", that group becomes your new whole. Divide by <b>that row or column total</b>.<div class="lx">Of the 9th graders, what fraction play soccer? → 30 ÷ <b>50</b> = 0.6</div>',['Of the soccer players, what fraction are in Grade 10?',['25/100','25/50','25/55','30/55'],2,'"Of the soccer players" → divide by the soccer total, 55.']),
+ S_('Is there an association?','Compare the conditional percents for each group. 60% of 9th graders play soccer vs. 50% of 10th graders → <b>different</b> → there is an association. About the same → no association.')]),
+L('l37a','ch37','The big picture: why you need blood and lungs',5,[
+ S_('Every cell needs energy','Your cells make energy (ATP) by <b>cellular respiration</b>: glucose + O₂ → CO₂ + water + ATP. So every cell needs O₂ delivered and CO₂ taken away.'),
+ S_('Two systems, one team','The <b>respiratory system</b> gets O₂ into the blood and CO₂ out. The <b>circulatory system</b> carries the blood to every cell.<div class="lx">Lungs → blood picks up O₂ → heart pumps → cells use O₂ → CO₂ back to the lungs → exhaled</div>',['Which system brings O₂ INTO the body?',['Circulatory','Respiratory','Digestive','Lymphatic'],1,'Respiratory brings it in, circulatory delivers it.']),
+ S_('Closed system','Humans have a <b>closed</b> circulatory system: blood always stays in vessels. Insects have an <b>open</b> one.')]),
+L('l37b','ch37','The heart from zero: chambers, valves, path',9,[
+ S_('4 rooms','Top rooms = <b>atria</b> (receive blood). Bottom rooms = <b>ventricles</b> (pump blood out). The <b>right side</b> handles oxygen-poor blood and the <b>left side</b> handles oxygen-rich blood. The wall between them is the <b>septum</b>.'),
+ S_('Doors = valves','Valves are one-way doors so blood can\'t flow backward.<div class="lx">Right atrium → <b>tricuspid</b> → right ventricle → <b>pulmonary semilunar</b> → lungs<br>Left atrium → <b>bicuspid (mitral)</b> → left ventricle → <b>aortic semilunar</b> → aorta</div>Mnemonic: "<b>Tri</b> before you <b>bi</b>": right before left.',['Valve between the left atrium and left ventricle?',['Tricuspid','Bicuspid (mitral)','Aortic','Pulmonary'],1,'Left side = bicuspid / mitral.']),
+ S_('Follow one blood cell','Body → vena cava → <b>right atrium</b> → right ventricle → pulmonary artery → <b>lungs</b> (gets O₂) → pulmonary veins → <b>left atrium</b> → left ventricle → aorta → <b>body</b>.',['Right after the lungs, blood goes to the…',['Right atrium','Left atrium','Aorta','Vena cava'],1,'Pulmonary veins bring O₂-rich blood to the left atrium.']),
+ S_('Arteries vs. veins trap','<b>Arteries = Away</b> from the heart. Veins = toward the heart. That\'s why the pulmonary <i>artery</i> carries O₂-<b>poor</b> blood (to the lungs) and the pulmonary <i>veins</i> carry O₂-<b>rich</b> blood.'),
+ S_('Why the left ventricle is thickest','It pumps blood to the <b>whole body</b>, so it needs the most muscle.')]),
+L('l37c','ch37','Heartbeat & control',5,[
+ S_('The pacemaker','The <b>SA node</b> (sinoatrial node) in the right atrium fires the signal that starts each beat. Then: SA node → AV node → bundle branches → Purkinje fibers.',['What starts each heartbeat?',['The brain','The SA node','The aorta','The lungs'],1,'The SA node is the natural pacemaker.']),
+ S_('Lub-dub','The sounds are the <b>valves closing</b>.'),
+ S_('Brain control','The <b>medulla oblongata</b> and pons (brain stem) adjust heart rate and breathing. Sensors in the carotid arteries and aorta detect <b>CO₂</b>. It\'s involuntary: you don\'t choose your heart rate.')]),
+L('l37d','ch37','Blood & blood vessels',7,[
+ S_('3 kinds of vessels','<b>Arteries</b>: thick, muscular, high pressure, away from the heart. <b>Veins</b>: thinner, low pressure, have <b>valves</b>, toward the heart. <b>Capillaries</b>: one cell thick, where exchange happens.',['Where do O₂ and nutrients pass into cells?',['Arteries','Veins','Capillaries','Aorta'],2,'Capillary walls are one cell thick so things can diffuse through.']),
+ S_('What blood is made of','55% <b>plasma</b> (90% water + dissolved stuff) and 45% cells:<div class="lx"><b>Red blood cells</b>: carry O₂ with hemoglobin (iron)<br><b>White blood cells</b>: fight infection<br><b>Platelets</b>: clot blood</div>',['Which carries oxygen?',['Platelets','White blood cells','Red blood cells','Plasma'],2,'RBCs use hemoglobin.']),
+ S_('Lymph & disorders','The <b>lymphatic system</b> returns leaked fluid and filters germs in lymph nodes. Anemia = low O₂ carrying. Leukemia = too many immature white blood cells. Hemophilia = blood won\'t clot.'),
+ S_('Heart disease','<b>Atherosclerosis</b>: plaque narrows the arteries → less blood to the heart → heart attack. Causes: high blood pressure, high cholesterol, smoking. Fixes: a <b>stent</b> (a tiny mesh tube that props the artery open) or bypass surgery.')]),
+L('l37e','ch37','Breathing & gas exchange',7,[
+ S_('Air path','Nose → pharynx → larynx → trachea → bronchi → bronchioles → <b>alveoli</b>.<br>Nose: warms, moistens, filters (cilia + mucus). Epiglottis: covers the trachea when you swallow. Larynx: voice box.',['Which flap stops food from going down your windpipe?',['Larynx','Epiglottis','Pharynx','Diaphragm'],1,'The epiglottis covers the trachea when you swallow.']),
+ S_('Inhale / exhale','<b>Inhale</b>: diaphragm contracts and moves <b>down</b> → chest gets bigger → air rushes in. <b>Exhale</b>: diaphragm relaxes and moves <b>up</b> → air pushed out.'),
+ S_('Diffusion in the alveoli','Diffusion = moving from <b>high concentration to low</b>. The alveoli have lots of O₂, so O₂ moves into the blood. The blood has lots of CO₂, so CO₂ moves into the alveoli to be exhaled. 150 million alveoli per lung = huge surface area.',['In the alveoli, CO₂ moves…',['from air into blood','from blood into air','nowhere','into the heart'],1,'High CO₂ in blood → low in the alveoli.']),
+ S_('Breathing ≠ cellular respiration','<b>Breathing</b> = moving air in and out of the lungs. <b>Cellular respiration</b> = mitochondria using O₂ to make ATP. Your breathing rate is set by the <b>medulla oblongata</b>, which watches CO₂ levels.')])
+];
+
+/* ================= v4: unit folders, lessons, AI import, nav, polish ================= */
+UI.folder={};UI.gview={};
+const FOLDERS={
+ math:[
+  {id:'m6',n:'6',t:'Inequalities',sub:'Lessons 6-1 to 6-5',keys:['6.1','6.4','6.5'],
+   tips:['Start with the sign-flip rule: multiply or divide by a negative → flip the sign. Most mistakes on this unit are this one rule.','Always <b>check</b> a number from your answer in the original inequality. It takes 10 seconds and catches flips.','For absolute value: "less" = <b>and</b> (between), "greater" = <b>or</b> (outside). Draw it on a number line every time.'],
+   exam:['Solve and graph a compound inequality','Absolute value inequality → two cases','Which point is a solution to y &gt; 2x − 1?','Write an inequality from a word problem']},
+  {id:'m7',n:'7',t:'Systems',sub:'Lessons 7-1 to 7-5',keys:['7.1','7.2','7.5'],
+   tips:['Learn to spot the 3 cases fast: different slopes = one solution, same slope different intercept = none, same line = infinite.','Pick the method by the problem: a variable already alone → substitution; matching coefficients → elimination.','For systems of inequalities, the answer is the <b>overlap</b>. Use the 7-5 grapher in Explorers to see it.'],
+   exam:['Classify a system (one / none / infinite)','Solve by substitution or elimination','Word problem: tickets, coins, mixtures','Is this point in the overlap of two inequalities?']},
+  {id:'m8',n:'8',t:'Exponentials & Sequences',sub:'Lessons 8-1 to 8-6',keys:['8.1','8.3','8.5'],
+   tips:['Everything is <b>y = a · bˣ</b>: a is the start, b is what you multiply by each step.','Growth: b = 1 + r. Decay: b = 1 − r. Turn the percent into a decimal first.','Arithmetic = add the same number. Geometric = multiply by the same number. Check by dividing two neighbors.'],
+   exam:['Is it growth or decay? What is the rate?','Write y = a · bˣ from a table or word problem','Compound interest','Find the nth term of a geometric sequence']},
+  {id:'m9',n:'9',t:'Statistics',sub:'Lessons 9-1 to 9-7',keys:['9.1','9.4','9.7'],learn:['l9a','l9b','l9c','l9d','l9e','l9f'],
+   tips:['If you have <b>never seen this before</b>, do the "Learn it from zero" lessons below in order. Each one is 5–8 minutes and ends with quick checks.','Most points come from <b>procedures</b>: ordering data, finding Q₁ / Q₃, IQR, fences and conditional frequencies. Practice those until they\'re automatic.','Words matter on this test: "of the ___" changes what you divide by, and "skewed right" means the tail is on the right.','Do the quiz for this unit only, then retry your misses right away while they\'re fresh.'],
+   exam:['Find mean / median and pick the better center (outliers!)','Five-number summary, IQR, and box plot reading','Outliers with the 1.5 × IQR rule','Skew: name the shape, compare mean vs. median','Two-way table: joint, marginal, conditional, association','Standard deviation: which set is more spread out?']}
+ ],
+ science:[
+  {id:'ch37',n:'37',t:'Circulatory & Respiratory',sub:'Ch 37 · Physiology I Benchmark',keys:['heart','blood','breath'],notes:['bench'],learn:['l37a','l37b','l37c','l37d','l37e'],pt:1,
+   tips:['Your teacher\'s study guide covers maybe a third of the test. The <b>Practice Test</b> mixes 10 study-guide-style questions with 20 others pulled from the class slides.','Learn the blood path through the heart until you can say it without looking. It\'s the #1 tested thing.','Know the "why" questions: why capillaries are thin, why arteries are muscular, why veins have valves, why the left ventricle is thickest.','Make a notebook page of every disorder: anemia, leukemia, hemophilia, atherosclerosis.'],
+   exam:['Blood flow through the heart, valves and chambers','Arteries vs. veins vs. capillaries','Parts of blood and what each does','Air path, alveoli, diffusion','Diaphragm and inhale / exhale','SA node, medulla, CO₂ control','Heart disease, stents, blood disorders','Open vs. closed systems, lymphatic system']},
+  {id:'cells',n:'C',t:'Cells & Energy',sub:'Organelles, transport, respiration',keys:['cells','membrane','resp'],
+   tips:['Draw a cell and label it from memory, then check.','For osmosis, ask "where is more solute?" Water moves toward it.','Cellular respiration: glycolysis → Krebs → ETC. Know where each happens and what it makes.'],
+   exam:['Organelle functions','Hypertonic / hypotonic / isotonic','Passive vs. active transport','Stages of cellular respiration']},
+  {id:'bio',n:'B',t:'Biochemistry',sub:'Water, pH, macromolecules, enzymes',keys:['water','macro'],
+   tips:['Make a 4-row table: carbs, lipids, proteins, nucleic acids → monomer, function, example.','Enzymes: lower activation energy and are denatured by heat or pH.'],
+   exam:['Properties of water','pH and buffers','Macromolecule monomers','Enzyme graphs']},
+  {id:'div',n:'D',t:'Cell Division',sub:'Cell cycle, mitosis, nondisjunction',keys:['cycle'],
+   tips:['PMAT: say what happens to the chromosomes in each phase.','Use the mitosis stepper in Explorers.'],
+   exam:['Order of the cell cycle','What happens in each phase','Nondisjunction: monosomy / trisomy']}
+ ],
+ spanish:Object.entries({rep:['R','Review the present tense and ser / estar before anything else. Spanish 2 assumes you know them.'],refl:['1','Say your morning routine out loud in Spanish: me despierto, me levanto, me ducho…'],pret:['2','Write 5 sentences about what you did yesterday. Car-gar-zar only changes in the yo form.'],preti:['3','Sort the irregulars into U / I / J groups and drill them with the Conjugator in Tools.'],imp:['4','Ask: background/habit (imperfect) or a finished event (preterite)?'],obj:['5','Find the noun, decide if it\'s "what" or "to whom", then swap in the pronoun.'],cmd:['6','Memorize "Vin Diesel has ten weapons" for irregular commands.']}).map(([k,[n,tip]])=>({id:'sp_'+k,n,t:SP_TOPICS[k],sub:'Spanish 2',keys:[k],tips:[tip,'Use Flashcards for the vocab, then take the quiz for this unit only.','Say every answer out loud. Speaking makes it stick much faster than reading.'],exam:[]}))
+};
+const LATEST_DEF={math:'m9',science:'ch37',spanish:'sp_preti'};
+const latestOf=s=>(S.latest&&S.latest[s])||LATEST_DEF[s];
+const lessonsOf=f=>(f.learn||[]).map(id=>LEARN.find(l=>l.id===id)).filter(Boolean);
+function folderNotes(s,f){const ks=[...f.keys,...(f.notes||[])];return [...notesOf(s),...S.custom[s].notes].filter(n=>ks.includes(n.topic))}
+function folderQs(s,f){return allQs(s).filter(q=>f.keys.includes(q.topic))}
+function folderProg(s,f){const ns=folderNotes(s,f),qs=folderQs(s,f).filter(q=>q.t!=='flip'),ls=lessonsOf(f);const tot=ns.length+qs.length+ls.length*2;if(!tot)return 0;return Math.round((ns.filter(n=>S.done[n.id]).length+qs.filter(q=>S.mastered[q.id]).length+ls.filter(l=>S.learn&&S.learn[l.id]).length*2)/tot*100)}
+function spFolders(){const user=spUnits().filter(u=>!SP_TOPICS[u]);return [...FOLDERS.spanish,...user.map(u=>({id:'spu_'+u,n:'★',t:u,sub:'Your unit',keys:[u],tips:['This is a unit you added. Add notes, vocab and questions with + Add.'],exam:[]}))]}
+const foldersOf=s=>s==='spanish'?spFolders():FOLDERS[s];
+function ringSVG(p,c){const C=2*Math.PI*18;return `<svg viewBox="0 0 44 44" class="fring"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">${p}%</text></svg>`}
+function folderCard(s,f,i){
+ const lt=latestOf(s)===f.id,p=folderProg(s,f),nq=folderQs(s,f).length,nn=folderNotes(s,f).length,nl=lessonsOf(f).length;
+ return `<button class="card fold lift rise${lt?' latest':''}" style="--i:${i};--ac:${ACC[s]}" data-act="fopen" data-s="${s}" data-f="${f.id}" aria-label="Open ${esc(f.t)}">
+ <span class="ftab" aria-hidden="true"></span>${lt?'<span class="lbadge"><i></i>Latest · studying now</span>':''}
+ <div class="fhead"><span class="fnum">${s==='math'?'Unit '+f.n:esc(f.n)}</span>${ringSVG(p,ACC[s])}</div>
+ <b class="ft">${esc(f.t)}</b><span class="tiny">${esc(f.sub)}</span>
+ <div class="fmeta">${nl?`<span class="pill">${nl} lessons from zero</span>`:''}<span class="pill gray">${nn} notes</span><span class="pill gray">${nq} questions</span>${f.pt?'<span class="pill">30-Q practice test</span>':''}</div></button>`;
+}
+function vFolders(s){
+ const fs=foldersOf(s),lt=fs.find(f=>f.id===latestOf(s));let i=3;
+ const view=UI.gview[s]||'units';
+ const head=`<div class="row between rise" style="--i:2;margin-bottom:14px;gap:10px"><div class="seg sm" role="tablist" aria-label="View"><button role="tab" class="${view==='units'?'on':''}" aria-selected="${view==='units'}" data-act="gview" data-s="${s}" data-v="units">Unit folders</button><button role="tab" class="${view==='all'?'on':''}" aria-selected="${view==='all'}" data-act="gview" data-s="${s}" data-v="all">All notes</button></div><div class="row" style="gap:8px"><button class="btn sm" data-act="aiimp" data-s="${s}">✦ Paste from AI</button><button class="btn sm pri" data-act="add" data-s="${s}" data-k="note">+ Note</button></div></div>`;
+ if(view==='all')return head+(s==='spanish'?vSpanishAll():vGuide(s));
+ return head+(lt?`<div class="card nowcard rise" style="--i:3;--ac:${ACC[s]}"><div><span class="eyebrow">Latest · what class is on now</span><h3 style="margin:6px 0 4px">${esc(s==='math'?'Unit '+lt.n+' · '+lt.t:lt.t)}</h3><p class="mute small">Guessed from your materials. Wrong one? Open any folder and tap "Mark as latest".</p></div><div class="row" style="gap:8px"><button class="btn pri" data-act="fopen" data-s="${s}" data-f="${lt.id}">Open folder</button><button class="btn" data-act="fquiz" data-s="${s}" data-f="${lt.id}">Quiz me</button></div></div>`:'')+
+ `<div class="fgrid">${fs.map(f=>folderCard(s,f,i++)).join('')}</div>`;
+}
+function vFolder(s,id){
+ const f=foldersOf(s).find(x=>x.id===id);if(!f){UI.folder[s]=null;return vFolders(s)}
+ const lt=latestOf(s)===f.id,ls=lessonsOf(f),ns=folderNotes(s,f),qs=folderQs(s,f),p=folderProg(s,f),tr=s!=='spanish'&&TRAPS.some(t=>t.subj===s&&f.keys.includes(t.topic));let i=2;
+ const voc=s==='spanish'?[...SP_VOCAB,...S.custom.spanish.vocab].filter(v=>f.keys.includes(v.topic||'General')):[];
+ const step=(n,t,d,btn)=>`<li class="hstep"><span class="hn">${n}</span><div><b>${t}</b><span class="tiny">${d}</span></div>${btn}</li>`;
+ let k=1;const plan=[
+  ls.length?step(k++,'Learn it from zero',ls.length+' short lessons with pictures and quick checks. Start here if this is new to you.',`<button class="btn sm pri" data-act="lesson" data-id="${ls.find(l=>!(S.learn||{})[l.id])?.id||ls[0].id}">${ls.every(l=>(S.learn||{})[l.id])?'Review':'Start'}</button>`):'',
+  ns.length?step(k++,'Read the notes',ns.length+(ns.length===1?' note':' notes')+' below. Tap "Mark reviewed" as you finish each.',`<button class="btn sm" data-act="fscroll">Go</button>`):'',
+  voc.length?step(k++,'Learn the vocab',voc.length+' words. Flip through them as flashcards.',`<button class="btn sm" data-act="fcards" data-s="${s}" data-k="${f.keys[0]}">Cards</button>`):'',
+  qs.length?step(k++,'Quiz this unit only',qs.length+' questions. Nothing from other units.',`<button class="btn sm pri" data-act="fquiz" data-s="${s}" data-f="${f.id}">Quiz</button>`):'',
+  tr?step(k++,'Spot the Trap','Find the mistake in a worked solution. This is where tests catch people.',`<button class="btn sm" data-act="ftrap" data-s="${s}" data-f="${f.id}">Traps</button>`):'',
+  f.pt?step(k++,'Take the practice test','30 questions: 10 like the study guide + 20 from the slides that weren\'t on it.',`<button class="btn sm pri" data-act="ptest">Start</button>`):'',
+  step(k++,'Save what you missed','After a quiz, tap "Save misses to notebook" and rewrite them in your own words.',`<button class="btn sm" data-act="tab" data-tab="notes">Notebook</button>`)].join('');
+ return `<div class="fbar rise" style="--i:0"><button class="btn sm ghost" data-act="fback" data-s="${s}">← All units</button><button class="btn sm${lt?' pri':''}" data-act="flatest" data-s="${s}" data-f="${f.id}" aria-pressed="${lt}">${lt?'★ Latest':'☆ Mark as latest'}</button></div>
+ <div class="card fhero rise" style="--i:1;--ac:${ACC[s]}"><div class="row between" style="gap:14px;align-items:center"><div><span class="eyebrow">${s==='math'?'Unit '+f.n:esc(f.sub)}${lt?' · Latest':''}</span><h2 style="margin:6px 0 4px">${esc(f.t)}</h2><span class="tiny">${esc(f.sub)}</span></div>${ringSVG(p,ACC[s])}</div></div>
+ <div class="g2 fcols"><div class="card rise" style="--i:${i++}"><h3 style="margin-bottom:4px">New to this? Study it in this order</h3><p class="tiny" style="margin-bottom:10px">Made for someone starting from nothing.</p><ol class="hsteps">${plan}</ol></div>
+ <div class="stack" style="margin-top:0"><div class="card rise" style="--i:${i++}"><h3 style="margin-bottom:8px">How to study this unit</h3><ul class="tips">${f.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ ${f.exam.length?`<div class="card rise" style="--i:${i++}"><h3 style="margin-bottom:8px">What the test will probably ask</h3><ul class="exl">${f.exam.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div></div>
+ ${ls.length?`<h3 class="fsec rise" style="--i:${i++}">Learn it from zero</h3><div class="lgrid">${ls.map((l,j)=>`<button class="card lcard lift rise${(S.learn||{})[l.id]?' done':''}" style="--i:${i++};--ac:${ACC[s]}" data-act="lesson" data-id="${l.id}"><span class="lnum">${j+1}</span><div><b>${esc(l.t)}</b><span class="tiny">${l.mins} min · ${l.steps.length} steps${l.steps.some(x=>x.tr)?' · quick checks':''}</span></div><span class="lck">${(S.learn||{})[l.id]?'✓':'→'}</span></button>`).join('')}</div>`:''}
+ <h3 class="fsec rise" id="fnotes" style="--i:${i++}">Notes</h3><div class="ggrid">${ns.map(n=>accHTML(s,n,i++)).join('')||'<p class="mute">No notes in this unit yet. Use + Note or ✦ Paste from AI.</p>'}</div>
+ ${voc.length?`<h3 class="fsec">Vocabulary</h3><div class="card"><table class="vt"><thead><tr><th>Español</th><th>English</th></tr></thead><tbody>${voc.map(v=>`<tr><td><b>${esc(v.es)}</b></td><td>${esc(v.en)}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+}
+function vSpanishAll(){const all=[...SP_NOTES,...S.custom.spanish.notes];let i=3;return `<div class="ggrid">${all.map(n=>accHTML('spanish',n,i++)).join('')}</div>`}
+const fjump=sel=>setTimeout(()=>{const e=$(sel);if(!e)return;const y=e.getBoundingClientRect().top+scrollY-(innerWidth>640?90:20);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})},120);
+/* lesson player */
+UI.ls=null;
+function lessonHTML(){const z=UI.ls,l=LEARN.find(x=>x.id===z.id),st=l.steps[z.i],last=z.i===l.steps.length-1,tr=st.tr,picked=z.pk[z.i];
+ return `<div class="lesson"><div class="row between" style="margin-bottom:10px"><span class="eyebrow">Learn it from zero · ${z.i+1} / ${l.steps.length}</span><button class="icb sm" data-act="close" aria-label="Close lesson">✕</button></div>
+ <div class="ldots">${l.steps.map((_,j)=>`<i class="${j<z.i?'d':j===z.i?'c':''}"></i>`).join('')}</div>
+ <h3 style="margin:14px 0 4px">${esc(l.t)}</h3><h4 class="lh">${st.h}</h4><div class="lbody">${st.html}</div>
+ ${tr?`<div class="ltry"><span class="lbl">Try it</span><p class="exq">${tr[0]}</p><div class="chs">${tr[1].map((c,j)=>`<button class="ch${picked==null?'':j===tr[2]?' right':j===picked?' wrong':' dim'}" data-act="lpick" data-c="${j}"${picked!=null?' disabled':''}><span class="k">${'ABCD'[j]}</span><span>${c}</span></button>`).join('')}</div>${picked!=null?`<div class="fb ${picked===tr[2]?'ok':'no'}"><div class="v">${picked===tr[2]?'Nice!':'Not quite.'}</div><div style="margin-top:4px">${tr[3]}</div></div>`:''}</div>`:''}
+ <div class="row between" style="margin-top:18px"><button class="btn ghost" data-act="lprev"${z.i?'':' disabled'}>Back</button><button class="btn pri" data-act="lnext" id="lnextB">${last?'Finish lesson ✓':'Next →'}</button></div></div>`}
+function showLesson(){openModal(lessonHTML());$('#sheet').classList.add('lsheet')}
+Object.assign(ACT,{
+ gview:t=>{UI.gview[t.dataset.s]=t.dataset.v;UI.folder[t.dataset.s]=null;renderMain()},
+ fopen:t=>{const s=t.dataset.s;UI.folder[s]=t.dataset.f;UI.gview[s]='units';if(UI.tab!==s||UI.sub[s]!=='guide')go(s,'guide');else{UI.anim=true;renderMain()}fjump('.fbar')},
+ fback:t=>{UI.folder[t.dataset.s]=null;UI.anim=true;renderMain();fjump('.fgrid')},
+ flatest:t=>{S.latest=S.latest||{};S.latest[t.dataset.s]=t.dataset.f;save();renderMain();toast('Marked as the latest unit');FX.at('[data-act=flatest]',24,.6)},
+ fscroll:()=>{const e=$('#fnotes');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},
+ fquiz:t=>{const s=t.dataset.s,f=foldersOf(s).find(x=>x.id===t.dataset.f),o=qset(s);o.u=[...f.keys];o.kind='all';o.m='mixed';o.n='10';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})},
+ ftrap:t=>{const s=t.dataset.s,f=foldersOf(s).find(x=>x.id===t.dataset.f),o=qset(s);o.u=[...f.keys];o.kind='all';o.m='trap';QZ[s]=null;go(s,'quiz');ACT.qstart({dataset:{s}})},
+ fcards:t=>{const s=t.dataset.s;UI.deck[s].unit=t.dataset.k;UI.deck[s].i=0;go(s,'cards')},
+ ptest:()=>{const s='science',all=SCI_QS.filter(q=>['heart','blood','breath'].includes(q.topic)),pt=shuffle(all.filter(q=>q.pt)).slice(0,20),gd=shuffle(all.filter(q=>!q.pt)).slice(0,10);QZ.science=null;go('science','quiz');startQuiz(s,shuffle([...pt,...gd]),'Ch 37 Practice Test','ptest37','mixed')},
+ lesson:t=>{UI.ls={id:t.dataset.id||t.dataset.v,i:0,pk:{}};showLesson()},
+ lpick:t=>{const z=UI.ls,l=LEARN.find(x=>x.id===z.id),tr=l.steps[z.i].tr;if(z.pk[z.i]!=null)return;const c=+t.dataset.c;z.pk[z.i]=c;$('#sheet').innerHTML=lessonHTML();beep(c===tr[2]?1:0);if(c===tr[2]){FX.at('.lesson .ch.right',30,.7);award(3)}else{const e=$('.lesson .ch.wrong');if(e){e.classList.add('shake')}}},
+ lnext:()=>{const z=UI.ls,l=LEARN.find(x=>x.id===z.id);if(z.i<l.steps.length-1){z.i++;$('#sheet').innerHTML=lessonHTML();$('#sheet').scrollTop=0;return}
+  S.learn=S.learn||{};const first=!S.learn[l.id];S.learn[l.id]=1;if(first)award(20);save();closeModal();FX.rain(120);toast('Lesson complete'+(first?' · +20 XP':''));renderMain()},
+ lprev:()=>{const z=UI.ls;if(z.i){z.i--;$('#sheet').innerHTML=lessonHTML()}}
+});
+/* ================= Paste from AI (Gemini / ChatGPT) ================= */
+const AI_PROMPT=s=>`You are making study notes for a 9th grader. Topic: [TYPE YOUR TOPIC HERE].
+Use EXACTLY this format so it can be imported into a study website. Use plain text and Markdown, no LaTeX.
+
+# NOTE: <short title>
+UNIT: <${s==='math'?'lesson number, like 9-4':s==='science'?'topic, like Heart or Respiratory':'unit name'}>
+<explanation in simple words. Use ## for small headings, - for bullet points, **bold** for key words, and one worked example>
+
+(repeat # NOTE: for 2–4 notes)
+
+# QUESTION
+Q: <question>
+A) <choice>
+B) <choice>
+C) <choice>
+D) <choice>
+ANSWER: <letter>
+WHY: <one-sentence explanation>
+
+(write 8–10 questions in that format)${s==='spanish'?`
+
+# VOCAB
+<español> = <English>
+(15–20 words, one per line)`:''}`;
+function mdInline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\^(\d+|\(.+?\))/g,(m,p)=>'<sup>'+p.replace(/[()]/g,'')+'</sup>').replace(/\$([^$]+)\$/g,'$1').replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\le(q)?/g,'≤').replace(/\\ge(q)?/g,'≥').replace(/\\cdot/g,'·').replace(/\\sqrt\{(.+?)\}/g,'√($1)').replace(/\\frac\{(.+?)\}\{(.+?)\}/g,'($1)/($2)')}
+function mdHTML(src){const L=String(src||'').replace(/\r/g,'').split('\n');let o='',list=null,tbl=null,para=[];
+ const fp=()=>{if(para.length){o+='<p>'+para.map(mdInline).join('<br>')+'</p>';para=[]}},fl=()=>{if(list){o+=`<${list.t} class="mdl">${list.i.map(x=>'<li>'+mdInline(x)+'</li>').join('')}</${list.t}>`;list=null}},ft=()=>{if(tbl){const r=tbl.filter(x=>!/^\s*\|?\s*:?-{2,}/.test(x)).map(x=>x.replace(/^\s*\||\|\s*$/g,'').split('|').map(c=>c.trim()));o+=`<table class="vt mdt">${r.map((row,i)=>'<tr>'+row.map(c=>i?`<td>${mdInline(c)}</td>`:`<th>${mdInline(c)}</th>`).join('')+'</tr>').join('')}</table>`;tbl=null}},fa=()=>{fp();fl();ft()};
+ for(const raw of L){const l=raw.trimEnd();let m;
+  if(!l.trim()){fa();continue}
+  if(/^\s*\|/.test(l)){fp();fl();(tbl=tbl||[]).push(l);continue}else ft();
+  if(m=l.match(/^\s*(#{1,6})\s+(.*)/)){fa();o+=`<h${Math.min(6,m[1].length+3)} class="mdh">${mdInline(m[2])}</h${Math.min(6,m[1].length+3)}>`;continue}
+  if(m=l.match(/^\s*[-*•]\s+(.*)/)){fp();if(!list||list.t!=='ul'){fl();list={t:'ul',i:[]}}list.i.push(m[1]);continue}
+  if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){fp();if(!list||list.t!=='ol'){fl();list={t:'ol',i:[]}}list.i.push(m[1]);continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){fa();o+='<hr>';continue}
+  fl();para.push(l.trim())}
+ fa();return `<div class="md">${o}</div>`}
+function guessTopic(s,txt,fallback){const t=(txt||'').toLowerCase();
+ if(s==='math'){const m=t.match(/(\d)\s*[-.]\s*(\d)/);if(m){const v=+m[1]+(+m[2])/10;let best=null;for(const k of Object.keys(MATH_TOPICS))if(+k<=v+1e-9&&k[0]===m[1])best=k;if(best)return best}}
+ if(s==='science'){const map={heart:/heart|valve|atri|ventric|circulat/,blood:/blood|vessel|arter|vein|capillar|plasma|platelet/,breath:/respir|lung|alveol|breath|diaphragm|trachea/,water:/water|ph\b|acid|base/,macro:/macromolec|enzyme|protein|lipid|carbo/,cells:/organelle|cell struct|nucleus/,membrane:/membrane|osmosis|diffusion|transport/,resp:/cellular respiration|atp|glycolysis|krebs/,cycle:/mitosis|cell cycle|nondisjunction/};for(const k in map)if(map[k].test(t))return k}
+ if(s==='spanish'){const map={refl:/reflex|routine|rutina/,pret:/preterite|pretérito/,imp:/imperfect/,obj:/object|pronoun/,cmd:/command|mandato|progressive/,rep:/review|repaso|present/};for(const k in map)if(map[k].test(t))return k}
+ return fallback}
+function parseAI(s,text,fb){const out={notes:[],qs:[],vocab:[]};const src=String(text||'').replace(/\r/g,'');
+ const blocks=src.split(/\n(?=\s*#{1,3}\s*(?:NOTE|QUESTION|VOCAB)\b)/i);const loose=[];
+ for(const b of blocks){const head=(b.match(/^\s*#{1,3}\s*(NOTE|QUESTION|VOCAB)\b:?\s*(.*)/i)||[]);
+  if(!head[1]){loose.push(b);continue}const kind=head[1].toUpperCase(),body=b.split('\n').slice(1).join('\n');
+  if(kind==='NOTE'){const um=body.match(/^\s*UNIT:\s*(.+)$/im);const bd=body.replace(/^\s*UNIT:.*$/im,'').trim();out.notes.push({title:head[2].trim()||'Untitled note',body:bd,topic:guessTopic(s,(um?um[1]:'')+' '+head[2]+' '+(um?'':bd.slice(0,200)),fb)})}
+  else if(kind==='QUESTION')parseQs(s,body,fb,out);
+  else body.split('\n').forEach(l=>{const m=l.replace(/^\s*[-*•\d.)]+\s*/,'').split(/\s*(?:=|\t|\s[-–—]\s)\s*/);if(m.length>=2&&m[0].trim()&&m[1].trim())out.vocab.push({es:m[0].trim().replace(/\*\*/g,''),en:m.slice(1).join(' ').trim().replace(/\*\*/g,''),topic:fb})})}
+ const structured=out.notes.length+out.qs.length+out.vocab.length>0;
+ if(loose.join('').trim()&&!(structured&&!/^\s*#{1,2}\s/m.test(loose.join('\n')))){const tx=loose.join('\n');const qpart=tx.search(/^\s*(?:\*\*)?(?:Q\d*[:.)]|Question\s*\d*[:.)])/im);
+  let notePart=tx;if(qpart>=0&&/^\s*(?:\*\*)?(?:answer|correct answer)\s*[:\-]/im.test(tx)){parseQs(s,tx.slice(qpart),fb,out);notePart=tx.slice(0,qpart)}
+  if(notePart.trim()){const secs=notePart.split(/\n(?=\s*#{1,2}\s+)/);const t0=(notePart.match(/^\s*#\s+(.+)/m)||[])[1];
+   const parts=secs.filter(x=>x.trim());if(parts.length>1&&parts.length<=8){parts.forEach(p=>{const h=(p.match(/^\s*#{1,2}\s+(.+)/)||[])[1];const bd=p.replace(/^\s*#{1,2}\s+.+\n?/,'').trim();if(bd||h)out.notes.push({title:(h||t0||'Imported note').replace(/[*#]/g,'').trim(),body:bd,topic:guessTopic(s,(h||'')+' '+bd.slice(0,300),fb)})})}
+   else out.notes.push({title:(t0||notePart.trim().split('\n')[0]).replace(/[*#]/g,'').trim().slice(0,80)||'Imported note',body:t0?notePart.replace(/^\s*#\s+.+\n?/m,'').trim():notePart.trim(),topic:guessTopic(s,notePart.slice(0,400),fb)})}}
+ return out}
+function parseQs(s,body,fb,out){const chunks=body.split(/\n(?=\s*(?:\*\*)?(?:Q\d*\s*[:.)]|Question\s*\d*\s*[:.)]|\d+[.)]\s))/i);
+ for(const c of chunks){const qm=c.match(/^\s*(?:\*\*)?(?:Q\d*\s*[:.)]|Question\s*\d*\s*[:.)]|\d+[.)])\s*(?:\*\*)?\s*([\s\S]*?)(?=\n\s*\(?[A-Da-d][).:]\s|\n\s*(?:\*\*)?(?:ANSWER|Correct)|$)/i);if(!qm||!qm[1].trim())continue;
+  const ch=[...c.matchAll(/^\s*\(?([A-Da-d])[).:]\s+(.+)$/gm)].map(m=>m[2].trim().replace(/\*\*/g,''));const am=c.match(/(?:ANSWER|Correct answer)\s*[:\-]?\s*\**\s*\(?([A-Da-d])\b/i);const am2=c.match(/(?:ANSWER|Correct answer)\s*[:\-]\s*\**\s*(.+)/i);const wm=c.match(/(?:WHY|Explanation)\s*[:\-]\s*(.+)/i);
+  const q=qm[1].trim().replace(/\*\*/g,'').replace(/\n+/g,' ');
+  if(ch.length>=2&&am){out.qs.push({t:'mc',q,c:ch,a:Math.max(0,'abcd'.indexOf(am[1].toLowerCase())),s:wm?[wm[1].trim()]:[],topic:guessTopic(s,q,fb)})}
+  else if(am2){const a=am2[1].replace(/\*\*/g,'').trim();out.qs.push({t:'in',q,a:[a],show:a,s:wm?[wm[1].trim()]:[],topic:guessTopic(s,q,fb)})}}}
+function aiTopicOpts(s,sel){const tp=s==='spanish'?{...SP_TOPICS,...Object.fromEntries(spUnits().map(u=>[u,u]))}:topicsOf(s);return Object.entries(tp).map(([k,v])=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(s==='math'?tName(s,k)+' ('+tTag(k)+')':v)}</option>`).join('')}
+let AIS='math';
+function aiPreview(){const tx=$('#aiTxt').value,fb=$('#aiTopic').value,r=parseAI(AIS,tx,fb),el=$('#aiPrev');if(!el)return r;
+ if(!tx.trim()){el.innerHTML='<p class="tiny">Paste the AI\'s answer above and a preview will show here.</p>';$('#aiGo').disabled=true;return r}
+ const n=r.notes.length,q=r.qs.length,v=r.vocab.length;$('#aiGo').disabled=!(n+q+v);
+ el.innerHTML=`<div class="row" style="gap:6px;margin-bottom:10px"><span class="pill">${n} note${n===1?'':'s'}</span><span class="pill">${q} question${q===1?'':'s'}</span>${AIS==='spanish'?`<span class="pill">${v} words</span>`:''}</div>${r.notes.slice(0,3).map(x=>`<div class="aipn"><div class="row between"><b>${esc(x.title)}</b><span class="pill gray">${esc(AIS==='math'?tName('math',x.topic):topicLabel(AIS,x.topic))}</span></div>${mdHTML(x.body.slice(0,700))}</div>`).join('')}${r.qs.slice(0,2).map(x=>`<div class="aipn"><b>Q:</b> ${esc(x.q)}${x.c?`<ol type="A" class="mdl">${x.c.map((c,i)=>`<li${i===x.a?' class="okc"':''}>${esc(c)}</li>`).join('')}</ol>`:` <span class="okc">→ ${esc(x.show)}</span>`}</div>`).join('')}`;return r}
+Object.assign(ACT,{
+ aiimp:t=>{const s=t.dataset.s||(['math','science','spanish'].includes(UI.tab)?UI.tab:'math');AIS=s;const f=foldersOf(s).find(x=>x.id===(UI.folder[s]||latestOf(s)));const fb=f?f.keys[0]:Object.keys(topicsOf(s))[0];
+  openModal(`<div class="row between" style="margin-bottom:6px"><h3>✦ Paste from AI</h3><button class="icb sm" data-act="close" aria-label="Close">✕</button></div><p class="tiny" style="margin-bottom:14px">Ask Gemini, ChatGPT or any AI for notes, paste the answer here, and it gets sorted into titles, headings, bullet points and quiz questions automatically.</p>
+  <details class="aip"><summary><b>Step 1 · Copy this prompt into the AI</b> <span class="tiny">(gives the cleanest result)</span></summary><textarea id="aiPrompt" readonly rows="8">${esc(AI_PROMPT(s))}</textarea><button class="btn sm" data-act="aicopy">Copy prompt</button></details>
+  <label class="f" style="margin-top:14px">Step 2 · Paste the AI's answer<textarea id="aiTxt" rows="9" placeholder="Paste here. Any format works: headings, bullets, numbered questions with A) B) C) D) and Answer: B…"></textarea></label>
+  <label class="f">If a unit can't be detected, put it in<select id="aiTopic">${aiTopicOpts(s,fb)}</select></label>
+  <div id="aiPrev" class="aiprev"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn pri" id="aiGo" data-act="aido" disabled>Import</button></div>`);aiPreview()},
+ aicopy:async()=>{const t=$('#aiPrompt');try{await navigator.clipboard.writeText(t.value);toast('Prompt copied. Paste it into Gemini.')}catch(e){t.select();toast('Select all and copy')}},
+ aido:()=>{const s=AIS,r=aiPreview(),C=S.custom[s];
+  r.notes.forEach(n=>C.notes.push({id:'cn'+uid(),topic:n.topic,title:n.title,body:n.body,custom:1,md:1}));
+  r.qs.forEach(q=>C.qs.push({id:'cq'+uid(),d:1,custom:1,...q}));
+  if(s==='spanish')r.vocab.forEach(v=>C.vocab.push({id:uid(),...v}));
+  save();closeModal();toast(`Imported ${r.notes.length} notes · ${r.qs.length} questions${s==='spanish'?' · '+r.vocab.length+' words':''}`);FX.rain(90);render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='aiTxt'||e.target.id==='aiTopic')aiPreview()});
+document.addEventListener('change',e=>{if(e.target.id==='aiTopic')aiPreview()});
+
+/* ================= v4: navigation bar, press feel, VFX, winter panel ================= */
+function tabProg(t){if(t==='notes')return Math.min(100,S.nb.length*10);if(t==='overview'){const a=['math','science','spanish'].map(tabProg);return Math.round(a.reduce((x,y)=>x+y,0)/3)}const q=allQs(t).filter(x=>x.t!=='flip');return q.length?Math.round(q.filter(x=>S.mastered[x.id]).length/q.length*100):0}
+function dock4HTML(){const i=Math.max(0,TABS.indexOf(UI.tab));return `<div class="nbar" style="--n:${TABS.length};--ti:${i}"><span class="nind" aria-hidden="true"></span>${TABS.map(t=>`<button class="app${UI.tab===t?' on':''}" data-act="tab" data-tab="${t}" aria-label="${NAMES[t]}"${UI.tab===t?' aria-current="page"':''} style="--c:${ACC[t]}"><span class="ico" style="--p:${tabProg(t)}">${ICON[t]}</span><span class="lab">${NAMES[t]}</span></button>`).join('')}</div>`}
+function updDock(){const d=$('#dock'),nb=d&&d.querySelector('.nbar');if(!nb){d.innerHTML=dock4HTML();return}
+ nb.style.setProperty('--ti',Math.max(0,TABS.indexOf(UI.tab)));nb.querySelectorAll('.app').forEach(b=>{const on=b.dataset.tab===UI.tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');b.querySelector('.ico').style.setProperty('--p',tabProg(b.dataset.tab))})}
+/* press + release feel */
+const PRESS='.btn,.chipb,.pillb,.uchip,.icb,.app,.ch,.fold,.lcard,.chk,.acc-t,.seg button';
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(PRESS);if(!b||b.disabled)return;b.classList.remove('rel');b.classList.add('prs');
+ const up=()=>{b.classList.remove('prs');void b.offsetWidth;b.classList.add('rel');setTimeout(()=>b.classList.remove('rel'),420);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.btn.pri,.chipb,.pillb,.uchip,.fold,.lcard,.app');if(!b||b.disabled||!e.clientX)return;
+ if(document.documentElement.classList.contains('winter')&&FX.flakes)FX.flakes(e.clientX,e.clientY,b.matches('.btn.pri,.fold')?14:7);else FX.burst(e.clientX,e.clientY,b.matches('.btn.pri,.fold')?12:6,.45);vib(8)},true);
+/* tilt on folder + lesson cards */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.fold,.lcard');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');c.style.setProperty('--ry',(x*9).toFixed(2)+'deg')},{passive:true});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.fold,.lcard');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}},{passive:true});
+/* answer flash */
+const fxv=document.createElement('div');fxv.id='fxv';fxv.setAttribute('aria-hidden','true');document.body.appendChild(fxv);
+function flashAns(ok){fxv.className='';void fxv.offsetWidth;fxv.className=ok?'ok':'no';if(!ok){const c=document.querySelector('#qz-'+UI.tab+' .card');if(c){c.classList.remove('shk');void c.offsetWidth;c.classList.add('shk')}}}
+{const _a=answer;answer=function(s,ok,val){const z=QZ[s],was=z&&z.res[z.i];_a(s,ok,val);if(was===undefined)flashAns(ok)}}
+/* page transitions */
+{const _g=go;go=function(tab,sub){const ch=tab!==UI.tab;if(ch&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const d=TABS.indexOf(tab)>TABS.indexOf(UI.tab)?1:-1;document.documentElement.style.setProperty('--vtd',d);document.startViewTransition(()=>_g(tab,sub))}else _g(tab,sub)}}
+/* ---- winter panel ---- */
+function frostSync(){document.documentElement.classList.toggle('frost',S.frost!==false)}
+frostSync();
+function wpopHTML(){const a=S.snowAmt||1;return `<div class="wp-h"><span class="wp-ico">${'❄'}</span><div><b>Winter mode</b><span class="tiny">Snow settings</span></div><button class="icb sm" data-act="wclose" aria-label="Close snow settings">✕</button></div>
+ <div class="wp-l">Snowfall</div><div class="seg sm wp-seg">${[[.45,'Light'],[1,'Normal'],[1.9,'Blizzard']].map(([v,l])=>`<button class="${Math.abs(a-v)<.01?'on':''}" data-act="wamt" data-v="${v}">${l}</button>`).join('')}</div>
+ <label class="wp-t"><span>Snow piles up at the bottom</span><input type="checkbox" data-wc="pile"${S.snowPile!==false?' checked':''}></label>
+ <label class="wp-t"><span>Frosty snowflake buttons</span><input type="checkbox" data-wc="frost"${S.frost!==false?' checked':''}></label>
+ <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm" data-act="wclear">Clear the pile</button><button class="btn sm" data-act="wgust">Gust of wind</button></div>
+ <button class="btn sm danger wp-off" data-act="woff">Turn winter mode off</button>`}
+function wpop(open){let p=$('#wpop');if(!open){if(p)p.classList.remove('on');return}if(!p){p=document.createElement('div');p.id='wpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Snow settings');document.body.appendChild(p)}
+ p.innerHTML=wpopHTML();const b=$('#snowBtn');if(b){const r=b.getBoundingClientRect();p.style.top=(r.bottom+10)+'px';p.style.right=Math.max(10,innerWidth-r.right-60)+'px'}requestAnimationFrame(()=>p.classList.add('on'))}
+const WTOG=ACT.winter;ACT.winter=t=>{const open=!!($('#wpop')&&$('#wpop').classList.contains('on'));if(S.winter){wpop(!open);return}WTOG(t);setTimeout(()=>{if(S.winter)toast('Tap the snowflake again for snow settings')},1600)};
+Object.assign(ACT,{
+ wclose:()=>wpop(false),
+ woff:()=>{wpop(false);if(S.winter)WTOG()},
+ wamt:t=>{S.snowAmt=+t.dataset.v;save();dispatchEvent(new Event('resize'));Snow.gust(1.2);$('#wpop').innerHTML=wpopHTML()},
+ wclear:()=>{Snow.clear();toast('Snow pile cleared')},
+ wgust:()=>{Snow.gust(3);const b=$('#snowBtn');if(b){const r=b.getBoundingClientRect();FX.flakes(r.left,r.bottom,40)}}
+});
+document.addEventListener('click',e=>{const p=$('#wpop');if(!p||!p.classList.contains('on'))return;const path=e.composedPath();if(path.includes(p)||path.some(x=>x.id==='snowBtn'))return;wpop(false)});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.wc;if(!k)return;if(k==='pile'){S.snowPile=e.target.checked;if(!e.target.checked)Snow.clear()}else{S.frost=e.target.checked;frostSync()}save()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')wpop(false)});
 
 const h0=location.hash.slice(1);if(TABS.includes(h0))UI.tab=h0;
 render();applyWinter(S.winter);
